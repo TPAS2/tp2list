@@ -2108,6 +2108,14 @@
           <span>Spent today</span>
           <span id="sumToday" class="sum-expense">€0.00</span>
         </div>
+        <div class="expense-summary-row" id="cashBalRow" style="display:none;">
+          <span>Cash balance</span>
+          <span id="sumCashBal">€0.00</span>
+        </div>
+        <div class="expense-summary-row" id="revBalRow" style="display:none;">
+          <span>Revolut balance</span>
+          <span id="sumRevBal">€0.00</span>
+        </div>
         <div class="expense-summary-row total" id="balanceRow">
           <span>Balance</span>
           <span id="sumBalance">€0.00</span>
@@ -2814,10 +2822,11 @@ function formatSigned(n){
    income, expenses or spent today. exp.adj = +1 adds, −1 takes away (from the −/+ toggle when added; older ones without adj count as −). */
 function expAdjSign(e){ return e.adj === 1 ? 1 : -1; }
 function expAdjSum(tx){ return tx.filter(e => e.type === 'none').reduce((s, e) => s + expAdjSign(e) * (Number(e.amount) || 0), 0); }
-function computeMonthStats(targetKey){
-  const allKeys = [...new Set(expList().map(e => e.month))].filter(Boolean).sort();
+function computeMonthStats(targetKey, only){   // only: optional filter (e.g. Revolut entries) to work out one pot's balance
+  const list = only ? expList().filter(only) : expList();
+  const allKeys = [...new Set(list.map(e => e.month))].filter(Boolean).sort();
   if(allKeys.length === 0 || targetKey < allKeys[0]){
-    const tx = expList().filter(e => e.month === targetKey);
+    const tx = list.filter(e => e.month === targetKey);
     const income = tx.filter(e => e.type === 'income').reduce((s,e) => s + (Number(e.amount)||0), 0);
     const expense = tx.filter(e => e.type === 'expense').reduce((s,e) => s + (Number(e.amount)||0), 0);
     return { income, expense, carryIn: 0, balance: income - expense + expAdjSum(tx) };
@@ -2827,7 +2836,7 @@ function computeMonthStats(targetKey){
   let result = null;
   let guard = 0;
   while(guard < 3000){
-    const tx = expList().filter(e => e.month === cursor);
+    const tx = list.filter(e => e.month === cursor);
     const income = tx.filter(e => e.type === 'income').reduce((s,e) => s + (Number(e.amount)||0), 0);
     const expense = tx.filter(e => e.type === 'expense').reduce((s,e) => s + (Number(e.amount)||0), 0);
     const carryIn = running > 0 ? running : 0;
@@ -2916,6 +2925,16 @@ function renderExpenses(){
   document.getElementById('todayRow').style.display = expSavings ? 'none' : '';
   const revSum = expSavings ? 0 : expList().filter(e => e.month === monthKey && e.type === 'expense' && e.revolut).reduce((n, e) => n + (Number(e.amount) || 0), 0);
   document.getElementById('revolutRow').style.display = revSum ? '' : 'none';
+  // Full mode, main wallet: the balance split into what's in cash and what's on Revolut (Revolut = entries marked R, with
+  // its own carry-over like the whole wallet; cash = the rest, so the two always add up to Balance)
+  const split = etExpOnly();
+  document.getElementById('cashBalRow').style.display = split ? '' : 'none';
+  document.getElementById('revBalRow').style.display = split ? '' : 'none';
+  if(split){
+    const rev = computeMonthStats(monthKey, e => !!e.revolut).balance, cash = stats.balance - rev;
+    const show = (id, v) => { const el = document.getElementById(id); el.textContent = formatSigned(v); el.style.color = v < 0 ? 'var(--danger)' : 'var(--success)'; };
+    show('sumCashBal', cash); show('sumRevBal', rev);
+  }
   document.getElementById('sumRevolut').textContent = '−' + formatCurrency(revSum);   // Savings: no Spent today
   const todayKey = dateKey(new Date());
   const spentToday = expList()

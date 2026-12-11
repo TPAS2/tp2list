@@ -917,6 +917,11 @@
   .expense-type-toggle.tr-btn.on{ border-color: #f0a020; color: #1a1205; background: linear-gradient(135deg, #f5b942, #f0a020); font-size: .62rem; line-height: 1.05; }
   .expense-amount.transfer{ color: #e0a030; font-style: italic; }
   .expense-item .text{ min-width: 70px; }
+  .tr-icon{ flex: 0 0 auto; align-self: center; font-size: .72rem; font-weight: 800; padding: 1px 6px; border-radius: 10px;
+    border: 1px solid var(--line); color: var(--text-faint); background: transparent; cursor: pointer; line-height: 1.3; }
+  .tr-icon:hover{ color: #e0a030; border-color: #e0a030; }
+  html.et-sav .tr-icon{ display: none !important; }
+  .tr-chip{ cursor: pointer; background: transparent; font-family: inherit; }
   .tr-chip{ flex: 0 0 auto; align-self: center; font-size: .62rem; font-weight: 800; padding: 2px 6px; border-radius: 10px; border: 1px solid #e0a030; color: #e0a030; line-height: 1.3; white-space: nowrap; }
   .expense-type-toggle.rev-btn{ border-color: var(--line); color: var(--text-dim); background: transparent; font-family: inherit; font-weight: 800; }
   .expense-type-toggle.rev-btn.on{ border-color: #4f7dff; color: #fff; background: linear-gradient(135deg, #2b59ff, #4f7dff); }
@@ -2876,7 +2881,38 @@ const TR_LABEL = { '': '⇄', r2c: 'R→<br>Cash', c2r: 'Cash<br>→R' };
 function setTrBtn(dir){ expenseTransfer.dataset.dir = dir; expenseTransfer.innerHTML = TR_LABEL[dir]; expenseTransfer.classList.toggle('on', !!dir); }
 expenseTransfer.addEventListener('click', () => setTrBtn({ '': 'r2c', r2c: 'c2r', c2r: '' }[expenseTransfer.dataset.dir || '']));
 const trText = (e) => e.dir === 'c2r' ? 'Cash → Revolut' : 'Revolut → Cash';
-function trChip(exp){ const c = document.createElement('div'); c.className = 'tr-chip'; c.textContent = exp.dir === 'c2r' ? 'Cash → R' : 'R → Cash'; c.title = 'Transfer ' + trText(exp); return c; }
+/* On a row: the small ⇄ icon turns an entry already added into a transfer (direction guessed from the entry: a Revolut
+   expense or a cash income = Revolut → cash, otherwise cash → Revolut; what it was is kept in wasType / wasRev).
+   Tapping the transfer chip then flips the direction, and the next tap turns it back into the entry it was. */
+function makeTransfer(exp){
+  const rev = !!exp.revolut, inc = exp.type === 'income';
+  exp.wasType = exp.type; if(rev) exp.wasRev = true;
+  exp.dir = (rev && !inc) || (!rev && inc) ? 'r2c' : 'c2r';
+  exp.type = 'transfer'; delete exp.revolut;
+}
+function undoTransfer(exp){
+  exp.type = exp.wasType === 'income' || exp.wasType === 'none' ? exp.wasType : 'expense';
+  if(exp.wasRev) exp.revolut = true;
+  delete exp.dir; delete exp.wasType; delete exp.wasRev; delete exp.trFlip;
+}
+function trChip(exp){   // tap 1: switch the direction · tap 2: a normal entry again
+  const c = document.createElement('button'); c.type = 'button'; c.className = 'tr-chip';
+  c.textContent = exp.dir === 'c2r' ? 'Cash → R' : 'R → Cash';
+  c.title = 'Transfer ' + trText(exp) + ' · tap to ' + (exp.trFlip ? 'make it a normal entry again' : 'switch the direction');
+  c.onclick = (e) => {
+    e.stopPropagation();
+    if(exp.trFlip){ delete exp.trFlip; if(exp.wasType) undoTransfer(exp); else { exp.type = 'expense'; delete exp.dir; } }
+    else { exp.dir = exp.dir === 'c2r' ? 'r2c' : 'c2r'; exp.trFlip = true; }
+    saveTasks(); renderExpenses();
+  };
+  return c;
+}
+function trToggle(exp){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tr-icon'; b.textContent = '⇄';
+  b.title = 'Make this a transfer between Revolut and cash (not an expense or income)';
+  b.onclick = (e) => { e.stopPropagation(); makeTransfer(exp); saveTasks(); renderExpenses(); };
+  return b;
+}
 function revChip(exp){
   const b = document.createElement('button');
   b.type = 'button';
@@ -3014,7 +3050,10 @@ function renderExpenseItemsCompact(){
     };
     li.appendChild(ts);
     const isTr = exp.type === 'transfer';
-    if(!expSavings) li.appendChild(isTr ? trChip(exp) : revChip(exp));
+    if(!expSavings){
+      if(isTr) li.appendChild(trChip(exp));
+      else { li.appendChild(revChip(exp)); if(!etSimple && exp.type !== 'none') li.appendChild(trToggle(exp)); }
+    }
 
     const isIncome = exp.type === 'income', isNone = exp.type === 'none';
     const amount = document.createElement('div');
@@ -3092,7 +3131,10 @@ function renderExpenseItemsDetailed(){
     };
     li.appendChild(ts);
     const isTr = exp.type === 'transfer';
-    if(!expSavings) li.appendChild(isTr ? trChip(exp) : revChip(exp));
+    if(!expSavings){
+      if(isTr) li.appendChild(trChip(exp));
+      else { li.appendChild(revChip(exp)); if(!etSimple && exp.type !== 'none') li.appendChild(trToggle(exp)); }
+    }
 
     const isIncome = exp.type === 'income', isNone = exp.type === 'none';
     const amount = document.createElement('div');

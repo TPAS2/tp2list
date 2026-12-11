@@ -912,6 +912,12 @@
     #expenseForm .expense-type-toggle{ flex-basis: 36px; width: 36px; } #expenseForm .expense-type-toggle.rev-btn.on{ font-size: .8rem; }
     #expenseForm input#expenseDesc{ padding-left: 8px; padding-right: 6px; } #expenseForm button.add{ padding-left: 12px; padding-right: 12px; } }
   html.et-sav #expenseRevolut, html.et-sav .rev-chip{ display: none !important; }
+  html.et-sav #expenseTransfer, html.et-simple #expenseTransfer{ display: none !important; }
+  .expense-type-toggle.tr-btn{ border-color: var(--line); color: var(--text-dim); background: transparent; font-family: inherit; font-weight: 800; font-size: .95rem; }
+  .expense-type-toggle.tr-btn.on{ border-color: #f0a020; color: #1a1205; background: linear-gradient(135deg, #f5b942, #f0a020); font-size: .62rem; line-height: 1.05; }
+  .expense-amount.transfer{ color: #e0a030; font-style: italic; }
+  .expense-item .text{ min-width: 70px; }
+  .tr-chip{ flex: 0 0 auto; align-self: center; font-size: .62rem; font-weight: 800; padding: 2px 6px; border-radius: 10px; border: 1px solid #e0a030; color: #e0a030; line-height: 1.3; white-space: nowrap; }
   .expense-type-toggle.rev-btn{ border-color: var(--line); color: var(--text-dim); background: transparent; font-family: inherit; font-weight: 800; }
   .expense-type-toggle.rev-btn.on{ border-color: #4f7dff; color: #fff; background: linear-gradient(135deg, #2b59ff, #4f7dff); }
   .rev-chip{ flex: 0 0 auto; align-self: center; font-size: .62rem; font-weight: 800; letter-spacing: .03em; padding: 2px 6px; border-radius: 10px;
@@ -2082,6 +2088,7 @@
       </div>
       <form class="add-row expense-row no-generic-add" id="expenseForm">
         <button type="button" class="expense-type-toggle" id="expenseTypeToggle" data-type="expense" title="Tap to switch between expense and income">−</button>
+        <button type="button" class="expense-type-toggle tr-btn" id="expenseTransfer" data-dir="" title="Transfer between Revolut and cash: tap once for Revolut → cash, twice for cash → Revolut, a third time to switch off. A transfer is no expense or income and leaves the Balance as it is; only the Cash and Revolut balances change">⇄</button>
         <button type="button" class="expense-type-toggle rev-btn" id="expenseRevolut" aria-pressed="false" title="Revolut: tap so the next entries are marked as paid with Revolut (tap again for cash / other)">R</button>
         <input type="text" id="expenseDesc" placeholder="Description…" autocomplete="off">
         <input type="number" id="expenseAmount" placeholder="0.00" step="0.01" inputmode="decimal">
@@ -2733,7 +2740,7 @@ function expTitle(){ const n = data.etNames || {}; return expSavings ? (n.saving
    (synced, so every device publishes to the same place). Each total (all income − all expenses of that tracker) is PUT to
    FB_DB/lists/<key>/total.json (a bare number), which =IMPORTDATA() in a Google Sheet reads */
 const SHEET_LINKS = { m: { key: 'mainLink', list: () => data.expenses, prefix: 'et_' }, s: { key: 'savingsLink', list: () => data.savings, prefix: 'sav_' } };
-function trackerTotal(k){ return Math.round((SHEET_LINKS[k].list() || []).reduce((n, e) => n + (e.type === 'income' ? 1 : e.type === 'expense' ? -1 : expAdjSign(e)) * (Number(e.amount) || 0), 0) * 100) / 100; }
+function trackerTotal(k){ return Math.round((SHEET_LINKS[k].list() || []).reduce((n, e) => n + (e.type === 'income' ? 1 : e.type === 'expense' ? -1 : e.type === 'none' ? expAdjSign(e) : 0) * (Number(e.amount) || 0), 0) * 100) / 100; }
 function trackerSheetUrl(k){ const id = data[SHEET_LINKS[k].key]; return id ? FB_DB + '/lists/' + id + '/total.json' : ''; }
 const savingsTotal = () => trackerTotal('s');
 let sheetPubTimer = null;
@@ -2822,14 +2829,16 @@ function formatSigned(n){
    income, expenses or spent today. exp.adj = +1 adds, −1 takes away (from the −/+ toggle when added; older ones without adj count as −). */
 function expAdjSign(e){ return e.adj === 1 ? 1 : -1; }
 function expAdjSum(tx){ return tx.filter(e => e.type === 'none').reduce((s, e) => s + expAdjSign(e) * (Number(e.amount) || 0), 0); }
-function computeMonthStats(targetKey, only){   // only: optional filter (e.g. Revolut entries) to work out one pot's balance
-  const list = only ? expList().filter(only) : expList();
+function computeMonthStats(targetKey, only, revPot){   // only: optional filter (e.g. Revolut entries) to work out one pot's balance
+  // revPot: also count transfers (type 'transfer', dir 'r2c' = Revolut → cash takes money off the Revolut pot, 'c2r' adds it)
+  const list = only ? expList().filter(e => only(e) || (revPot && e.type === 'transfer')) : expList();
+  const trSum = (tx) => revPot ? tx.filter(e => e.type === 'transfer').reduce((s, e) => s + (e.dir === 'c2r' ? 1 : -1) * (Number(e.amount) || 0), 0) : 0;
   const allKeys = [...new Set(list.map(e => e.month))].filter(Boolean).sort();
   if(allKeys.length === 0 || targetKey < allKeys[0]){
     const tx = list.filter(e => e.month === targetKey);
     const income = tx.filter(e => e.type === 'income').reduce((s,e) => s + (Number(e.amount)||0), 0);
     const expense = tx.filter(e => e.type === 'expense').reduce((s,e) => s + (Number(e.amount)||0), 0);
-    return { income, expense, carryIn: 0, balance: income - expense + expAdjSum(tx) };
+    return { income, expense, carryIn: 0, balance: income - expense + expAdjSum(tx) + trSum(tx) };
   }
   let cursor = allKeys[0];
   let running = 0;
@@ -2840,7 +2849,7 @@ function computeMonthStats(targetKey, only){   // only: optional filter (e.g. Re
     const income = tx.filter(e => e.type === 'income').reduce((s,e) => s + (Number(e.amount)||0), 0);
     const expense = tx.filter(e => e.type === 'expense').reduce((s,e) => s + (Number(e.amount)||0), 0);
     const carryIn = running > 0 ? running : 0;
-    const balance = carryIn + income - expense + expAdjSum(tx);
+    const balance = carryIn + income - expense + expAdjSum(tx) + trSum(tx);
     running = balance;
     if(cursor === targetKey){ result = { income, expense, carryIn, balance }; break; }
     cursor = nextMonthKey(cursor);
@@ -2859,6 +2868,15 @@ expenseRevolut.addEventListener('click', () => {
   setRevBtn(on);
   try{ localStorage.setItem('tpas2:exp:revolut', on ? '1' : '0'); }catch(e){}
 });
+/* Transfer (⇄): money moved between Revolut and cash, e.g. cash taken out with the card. One entry, then the button
+   switches off. Stored as type 'transfer' with dir 'r2c' (Revolut → cash) or 'c2r' (cash → Revolut): no expense, no income,
+   no change to the Balance; the Revolut balance goes down / up by it and the Cash balance the other way. */
+const expenseTransfer = document.getElementById('expenseTransfer');
+const TR_LABEL = { '': '⇄', r2c: 'R→<br>Cash', c2r: 'Cash<br>→R' };
+function setTrBtn(dir){ expenseTransfer.dataset.dir = dir; expenseTransfer.innerHTML = TR_LABEL[dir]; expenseTransfer.classList.toggle('on', !!dir); }
+expenseTransfer.addEventListener('click', () => setTrBtn({ '': 'r2c', r2c: 'c2r', c2r: '' }[expenseTransfer.dataset.dir || '']));
+const trText = (e) => e.dir === 'c2r' ? 'Cash → Revolut' : 'Revolut → Cash';
+function trChip(exp){ const c = document.createElement('div'); c.className = 'tr-chip'; c.textContent = exp.dir === 'c2r' ? 'Cash → R' : 'R → Cash'; c.title = 'Transfer ' + trText(exp); return c; }
 function revChip(exp){
   const b = document.createElement('button');
   b.type = 'button';
@@ -2931,7 +2949,7 @@ function renderExpenses(){
   document.getElementById('cashBalRow').style.display = split ? '' : 'none';
   document.getElementById('revBalRow').style.display = split ? '' : 'none';
   if(split){
-    const rev = computeMonthStats(monthKey, e => !!e.revolut).balance, cash = stats.balance - rev;
+    const rev = computeMonthStats(monthKey, e => !!e.revolut, true).balance, cash = stats.balance - rev;
     const show = (id, v) => { const el = document.getElementById(id); el.textContent = formatSigned(v); el.style.color = v < 0 ? 'var(--danger)' : 'var(--success)'; };
     show('sumCashBal', cash); show('sumRevBal', rev);
   }
@@ -2995,13 +3013,15 @@ function renderExpenseItemsCompact(){
       startTimestampEdit(ts, exp, () => renderExpenses());
     };
     li.appendChild(ts);
-    if(!expSavings) li.appendChild(revChip(exp));
+    const isTr = exp.type === 'transfer';
+    if(!expSavings) li.appendChild(isTr ? trChip(exp) : revChip(exp));
 
     const isIncome = exp.type === 'income', isNone = exp.type === 'none';
     const amount = document.createElement('div');
-    amount.className = 'expense-amount' + (isIncome ? ' income' : '') + (isNone ? ' nocount' : '');
-    amount.textContent = (isNone ? '⊘ ' + (expAdjSign(exp) > 0 ? '+' : '−') : isIncome ? '+' : '−') + formatCurrency(exp.amount);
+    amount.className = 'expense-amount' + (isIncome ? ' income' : '') + (isNone ? ' nocount' : '') + (isTr ? ' transfer' : '');
+    amount.textContent = (isTr ? '⇄ ' : isNone ? '⊘ ' + (expAdjSign(exp) > 0 ? '+' : '−') : isIncome ? '+' : '−') + formatCurrency(exp.amount);
     if(isNone) amount.title = 'Balance fix: changes only the balance, not income, expenses or spent today';
+    if(isTr) amount.title = 'Transfer ' + trText(exp) + ': not an expense or income, the Balance stays the same';
     amount.onclick = () => {
       startInlineEdit(amount, String(exp.amount), (newVal) => {
         if(newVal !== null){
@@ -3071,13 +3091,15 @@ function renderExpenseItemsDetailed(){
       startTimestampEdit(ts, exp, () => renderExpenses());
     };
     li.appendChild(ts);
-    if(!expSavings) li.appendChild(revChip(exp));
+    const isTr = exp.type === 'transfer';
+    if(!expSavings) li.appendChild(isTr ? trChip(exp) : revChip(exp));
 
     const isIncome = exp.type === 'income', isNone = exp.type === 'none';
     const amount = document.createElement('div');
-    amount.className = 'expense-amount' + (isIncome ? ' income' : '') + (isNone ? ' nocount' : '');
-    amount.textContent = (isNone ? '⊘ ' + (expAdjSign(exp) > 0 ? '+' : '−') : isIncome ? '+' : '−') + formatCurrency(exp.amount);
+    amount.className = 'expense-amount' + (isIncome ? ' income' : '') + (isNone ? ' nocount' : '') + (isTr ? ' transfer' : '');
+    amount.textContent = (isTr ? '⇄ ' : isNone ? '⊘ ' + (expAdjSign(exp) > 0 ? '+' : '−') : isIncome ? '+' : '−') + formatCurrency(exp.amount);
     if(isNone) amount.title = 'Balance fix: changes only the balance, not income, expenses or spent today';
+    if(isTr) amount.title = 'Transfer ' + trText(exp) + ': not an expense or income, the Balance stays the same';
     amount.onclick = () => {
       startInlineEdit(amount, String(exp.amount), (newVal) => {
         if(newVal !== null){
@@ -3292,7 +3314,9 @@ function addExpense(){
   const desc = expenseDescInput.value.trim();
   const amount = parseFloat(expenseAmountInput.value);
   if(!desc || isNaN(amount)) return;
-  const type = expenseTypeToggle.dataset.type === 'income' ? 'income' : 'expense';
+  const dir = !expSavings && !etSimple ? (expenseTransfer.dataset.dir || '') : '';
+  const type = dir ? 'transfer' : expenseTypeToggle.dataset.type === 'income' ? 'income' : 'expense';
+  if(dir) setTrBtn('');   // one transfer at a time
   const monthKey = expenseMonthKey(expenseViewDate);
   // dated now when this month is on screen, otherwise the 1st of the month on screen, so the
   // entry is listed in the same month its money counts in
@@ -3304,7 +3328,7 @@ function addExpense(){
     id: Date.now() + Math.random().toString(36).slice(2),
     desc, amount: Math.abs(amount), type,
     month: monthKey, createdAt,
-    ...(!expSavings && expenseRevolut.getAttribute('aria-pressed') === 'true' ? { revolut: true } : {})
+    ...(dir ? { dir } : !expSavings && expenseRevolut.getAttribute('aria-pressed') === 'true' ? { revolut: true } : {})
   });
   expenseDescInput.value = '';
   expenseAmountInput.value = '';
@@ -3347,8 +3371,8 @@ function archiveLabel(a){
     case 'recurring': return [it.text, 'Calendar · repeating ' + (REPEAT_LABELS[it.repeat] || '').toLowerCase()];
     case 'span': return [it.text, 'Calendar · ' + date(it.startDate) + '–' + date(it.endDate)];
     case 'skip': return [it.text, 'Calendar · one date of a series · ' + date(a.key)];
-    case 'saving': return [it.desc, 'Savings · ' + (it.type === 'income' ? '+' : it.type === 'none' ? '⊘ ' + (expAdjSign(it) > 0 ? '+' : '−') : '−') + formatCurrency(it.amount) + ' · ' + formatExpenseTimestamp(it.createdAt)];
-    case 'expense': return [it.desc, 'ETracker · ' + (it.type === 'income' ? '+' : it.type === 'none' ? '⊘ ' + (expAdjSign(it) > 0 ? '+' : '−') : '−') + formatCurrency(it.amount) + ' · ' + formatExpenseTimestamp(it.createdAt)];
+    case 'saving': return [it.desc, 'Savings · ' + (it.type === 'income' ? '+' : it.type === 'transfer' ? '⇄ ' + trText(it) + ' ' : it.type === 'none' ? '⊘ ' + (expAdjSign(it) > 0 ? '+' : '−') : '−') + formatCurrency(it.amount) + ' · ' + formatExpenseTimestamp(it.createdAt)];
+    case 'expense': return [it.desc, 'ETracker · ' + (it.type === 'income' ? '+' : it.type === 'transfer' ? '⇄ ' + trText(it) + ' ' : it.type === 'none' ? '⊘ ' + (expAdjSign(it) > 0 ? '+' : '−') : '−') + formatCurrency(it.amount) + ' · ' + formatExpenseTimestamp(it.createdAt)];
     case 'wish': return [it.desc, 'Wishlist · ' + (it.cur === 'GBP' ? '£' : '€') + (Number(it.amount) || 0).toFixed(2)];
     case 'other': return [it.name, 'Other list · ' + (it.items || []).filter(x => (x.text || '').trim()).length + ' lines'];
   }

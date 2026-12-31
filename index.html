@@ -2016,6 +2016,7 @@
   <span class="page-dot active" data-page="0">List</span>
   <span class="page-dot" data-page="1">Calendar</span>
   <span class="page-dot" data-page="2">ETracker</span>
+  <button type="button" class="page-dot" id="dashNavBtn">Dashboard</button>
   <button type="button" class="page-dot" id="businessNavBtn">Business</button>
   <button type="button" class="page-dot" id="otherNavBtn">Other</button>
 </div>
@@ -2210,6 +2211,121 @@
   </div>
   <div class="biz-panel" id="bizPanel"></div>
   <div class="sheet-tabs" id="bizTabs"></div>
+</div>
+
+<div class="restaurants-page dash-page" id="dashPage">
+<style>
+  /* ---------- Dashboard (a calm full-screen home view, Dec 2026) ---------- */
+  .restaurants-page.dash-page.active{ display: block; position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #0d1422; color: #f2f5fa;
+    max-width: none; width: 100vw; height: 100vh; height: 100dvh; margin: 0; padding: 0; }
+  .dash-scene{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .dash-scene .mist{ animation: dashMist 38s ease-in-out infinite alternate; }
+  .dash-scene .mist2{ animation: dashMist 52s ease-in-out infinite alternate-reverse; }
+  @keyframes dashMist{ from{ transform: translateX(-3%); } to{ transform: translateX(3%); } }
+  @media (prefers-reduced-motion: reduce){ .dash-scene .mist, .dash-scene .mist2{ animation: none; } }
+  .dash-shade{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,22,.45) 0%, rgba(8,12,22,.05) 35%, rgba(8,12,22,.05) 55%, rgba(8,12,22,.6) 100%); pointer-events: none; }
+  .dash-wrap{ position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 72px 1fr; }
+  .dash-side{ display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 0; background: rgba(10,14,24,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-right: 1px solid rgba(255,255,255,.08); }
+  .dash-side button{ width: 58px; padding: 8px 0 6px; border: 0; border-radius: 12px; background: transparent; color: rgba(240,244,250,.72); font: 600 10.5px/1.2 -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  .dash-side button .ic{ font-size: 17px; line-height: 1; }
+  .dash-side button.on, .dash-side button:hover{ background: rgba(255,255,255,.12); color: #fff; }
+  .dash-side .grow{ flex: 1; }
+  .dash-main{ position: relative; overflow-y: auto; padding: 26px clamp(16px, 3vw, 40px) 22px; display: flex; flex-direction: column; min-height: 0; }
+  .dash-date{ font: 500 13px/1.3 -apple-system, system-ui, sans-serif; color: rgba(240,244,250,.75); }
+  .dash-hello{ font: 300 clamp(34px, 5vw, 56px)/1.1 -apple-system, 'SF Pro Display', system-ui, sans-serif; letter-spacing: -.01em; margin: 4px 0 16px; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+  .dash-ask{ display: flex; align-items: center; gap: 8px; max-width: 640px; padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .dash-ask input{ flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font: 15px -apple-system, system-ui, sans-serif; padding: 9px 0; }
+  .dash-ask input::placeholder{ color: rgba(240,244,250,.62); }
+  .dash-ask button{ border: 0; border-radius: 999px; padding: 9px 18px; background: rgba(255,255,255,.88); color: #142033; font: 700 13px -apple-system, system-ui, sans-serif; cursor: pointer; }
+  .dash-added{ min-height: 22px; margin: 10px 4px 0; font: 13px -apple-system, system-ui, sans-serif; color: rgba(240,244,250,.85); }
+  .dash-added a{ color: #fff; text-decoration: underline; cursor: pointer; margin-left: 6px; }
+  .dash-bubbles{ position: relative; height: 0; }
+  .dash-bubble{ position: absolute; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font: 600 14px -apple-system, system-ui, sans-serif; color: #fff; white-space: nowrap; animation: dashFloat 4.2s ease-out forwards; pointer-events: none; }
+  @keyframes dashFloat{ 0%{ opacity: 0; transform: translateY(18px) scale(.85); } 15%{ opacity: 1; transform: translateY(0) scale(1); } 80%{ opacity: 1; } 100%{ opacity: 0; transform: translateY(-40px); } }
+  .dash-space{ flex: 1; min-height: 24px; }
+  .dash-cards{ display: grid; grid-template-columns: minmax(220px, 1.5fr) minmax(190px, 1fr) minmax(190px, 1fr) minmax(190px, 1fr); gap: 14px; align-items: end; }
+  .dash-card{ background: rgba(14,20,34,.42); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 16px; backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); font: 13px/1.35 -apple-system, system-ui, sans-serif; min-height: 140px; }
+  .dash-card h4{ margin: 0 0 8px; font: 700 13px -apple-system, system-ui, sans-serif; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .dash-card h4 small{ font-weight: 500; color: rgba(240,244,250,.6); font-size: 11.5px; }
+  .dash-card .muted{ color: rgba(240,244,250,.6); }
+  .dash-row{ display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .dash-row .t{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dash-row .tm{ color: rgba(240,244,250,.6); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .dash-tick{ flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.7); background: transparent; cursor: pointer; padding: 0; }
+  .dash-tick.on{ background: #9fd1ff; border-color: #9fd1ff; box-shadow: inset 0 0 0 3px rgba(14,20,34,.6); }
+  .dash-row.done .t{ text-decoration: line-through; color: rgba(240,244,250,.5); }
+  .dash-water{ display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .dash-water > div{ flex: 1; min-width: 110px; }
+  .dash-glass{ width: 62px; height: 92px; flex: 0 0 auto; }
+  .dash-big{ font: 300 34px/1 -apple-system, system-ui, sans-serif; }
+  .dash-btns{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .dash-btns button{ border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; border-radius: 999px; padding: 4px 10px; font: 600 12px -apple-system, system-ui, sans-serif; cursor: pointer; }
+  .dash-btns button:hover{ background: rgba(255,255,255,.2); }
+  .dash-focus-time{ font: 300 30px/1 -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+  .dash-week{ display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; margin-top: 14px; padding: 10px; border-radius: 16px; background: rgba(14,20,34,.38); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .dash-day{ border: 0; background: transparent; color: #fff; border-radius: 10px; padding: 6px 2px; text-align: center; cursor: pointer; font: 11px -apple-system, system-ui, sans-serif; }
+  .dash-day b{ display: block; font: 600 17px/1.2 -apple-system, system-ui, sans-serif; }
+  .dash-day .dots{ display: block; height: 8px; letter-spacing: 1px; font-size: 7px; color: #cfe6ff; }
+  .dash-day.today{ background: rgba(255,255,255,.16); }
+  .dash-day:hover{ background: rgba(255,255,255,.1); }
+  .dash-panel{ max-width: 720px; margin-top: 18px; background: rgba(14,20,34,.5); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 18px 20px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font: 14px/1.4 -apple-system, system-ui, sans-serif; }
+  .dash-panel h3{ margin: 0 0 10px; font: 600 18px -apple-system, system-ui, sans-serif; }
+  .dash-panel h5{ margin: 14px 0 4px; font: 700 12px -apple-system, system-ui, sans-serif; color: rgba(240,244,250,.7); text-transform: uppercase; letter-spacing: .06em; }
+  .dash-addrow{ display: flex; gap: 8px; margin-top: 10px; }
+  .dash-addrow input{ flex: 1; min-width: 0; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; color: #fff; padding: 8px 12px; font: 14px -apple-system, system-ui, sans-serif; outline: 0; }
+  .dash-addrow button, .dash-x{ border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; border-radius: 10px; padding: 7px 14px; font: 600 13px -apple-system, system-ui, sans-serif; cursor: pointer; }
+  .dash-x{ padding: 2px 8px; border-radius: 8px; background: transparent; border-color: transparent; color: rgba(240,244,250,.5); }
+  .dash-x:hover{ color: #ff9aa8; }
+  .dash-journal{ width: 100%; min-height: 260px; resize: vertical; box-sizing: border-box; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: #fff; padding: 12px 14px; font: 15px/1.5 -apple-system, system-ui, sans-serif; outline: 0; }
+  .dash-close{ position: absolute; top: 16px; right: 18px; z-index: 3; border: 1px solid rgba(255,255,255,.25); background: rgba(14,20,34,.4); color: #fff; border-radius: 999px; padding: 6px 14px; font: 600 13px -apple-system, system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(10px); }
+  @media (max-width: 980px){ .dash-cards{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px){
+    .dash-wrap{ grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .dash-side{ flex-direction: row; justify-content: space-around; padding: 6px 4px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); padding-top: max(6px, env(safe-area-inset-top)); }
+    .dash-side .grow{ display: none; }
+    .dash-side button{ width: auto; flex: 1; font-size: 10px; }
+    .dash-main{ padding-top: 18px; }
+    .dash-close{ top: auto; bottom: 14px; right: 14px; }
+    .dash-cards{ grid-template-columns: 1fr; }
+    .dash-week{ grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
+</style>
+<svg class="dash-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="dsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4f6e"/><stop offset=".55" stop-color="#9fb2c7"/><stop offset="1" stop-color="#d7dee6"/></linearGradient>
+    <linearGradient id="dsFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8099"/><stop offset="1" stop-color="#9eaec0"/></linearGradient>
+    <linearGradient id="dsMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34445c"/><stop offset="1" stop-color="#5c6d84"/></linearGradient>
+    <linearGradient id="dsNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2536"/><stop offset="1" stop-color="#2b384c"/></linearGradient>
+    <linearGradient id="dsSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f8" stop-opacity=".9"/><stop offset="1" stop-color="#eef3f8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dsFog" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f1f4f8" stop-opacity=".95"/><stop offset="1" stop-color="#f1f4f8" stop-opacity="0"/></radialGradient>
+    <filter id="dsBlur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#dsSky)"/>
+  <g fill="#fff" opacity=".5"><circle cx="210" cy="90" r="1.2"/><circle cx="420" cy="60" r="1"/><circle cx="780" cy="40" r="1.3"/><circle cx="1130" cy="80" r="1"/><circle cx="1380" cy="50" r="1.2"/><circle cx="1500" cy="130" r="1"/><circle cx="640" cy="120" r="1"/></g>
+  <path d="M0 520 L180 420 L300 470 L460 360 L560 410 L700 330 L820 400 L980 300 L1100 380 L1240 320 L1380 400 L1600 340 L1600 900 L0 900Z" fill="url(#dsFar)" opacity=".85"/>
+  <path d="M980 300 L1040 340 L1010 345 L1060 372 L1100 380 L1060 330Z M700 330 L740 360 L720 362 L770 380 Z" fill="url(#dsSnow)"/>
+  <ellipse class="mist" cx="800" cy="560" rx="900" ry="90" fill="url(#dsFog)" filter="url(#dsBlur)"/>
+  <path d="M0 300 L60 230 L130 250 L200 170 L260 260 L320 360 L380 470 L420 620 L0 620Z" fill="url(#dsMid)"/>
+  <path d="M1600 260 L1530 200 L1460 230 L1390 160 L1330 240 L1260 330 L1200 450 L1160 620 L1600 620Z" fill="url(#dsMid)"/>
+  <path d="M200 170 L230 215 L215 214 L250 250 L260 260 L225 200Z M1390 160 L1420 205 L1400 206 L1440 235 L1460 230 L1420 185Z" fill="url(#dsSnow)"/>
+  <ellipse class="mist2" cx="760" cy="640" rx="1000" ry="120" fill="url(#dsFog)" filter="url(#dsBlur)" opacity=".95"/>
+  <path d="M0 700 L140 640 L260 670 L420 610 L560 660 L720 630 L880 680 L1040 640 L1220 690 L1380 650 L1600 700 L1600 900 L0 900Z" fill="url(#dsNear)"/>
+  <ellipse class="mist" cx="900" cy="720" rx="1100" ry="70" fill="url(#dsFog)" filter="url(#dsBlur)" opacity=".55"/>
+</svg>
+<div class="dash-shade"></div>
+<button type="button" class="dash-close" id="dashCloseBtn">✕ Close</button>
+<div class="dash-wrap">
+  <nav class="dash-side" id="dashSide">
+    <button type="button" data-v="today" class="on"><span class="ic">☀︎</span>Today</button>
+    <button type="button" data-v="week"><span class="ic">▦</span>Week</button>
+    <button type="button" data-v="goals"><span class="ic">⛰</span>Goals</button>
+    <button type="button" data-v="habits"><span class="ic">◎</span>Habits</button>
+    <button type="button" data-v="focus"><span class="ic">◷</span>Focus</button>
+    <button type="button" data-v="journal"><span class="ic">✎</span>Journal</button>
+    <span class="grow"></span>
+  </nav>
+  <main class="dash-main" id="dashMain"></main>
+</div>
 </div>
 
 <div class="restaurants-page" id="birthdaysPage">
@@ -8718,7 +8834,7 @@ const uiSound = (() => {
     if(el.matches('.del, .car-del, .tx-driver-del, .ds-btn.danger') || /^[✕×]$/.test(txt)) return 'del';
     if(el.matches('.box, .tx-bank, input[type=checkbox]')) return 'tick';
     if(el.matches('button.add, .car-add-exp') || /^\+/.test(txt) || /^add$/i.test(txt)) return 'add';
-    if(el.matches('.page-dot, .tx-driver, .biz-tab, [class*="tab"], #businessNavBtn, #otherNavBtn')) return 'tab';
+    if(el.matches('.page-dot, .tx-driver, .biz-tab, [class*="tab"], #businessNavBtn, #otherNavBtn, #dashNavBtn')) return 'tab';
     if(el.matches('.tx-drophead, .car-sub, #syncBtn, #archiveBtn, .ds-close')) return 'open';
     if(el.matches('#themeBtn, .expense-type-toggle, .tx-card, .tx-settle, [aria-pressed], .expense-head-btn')) return 'toggle';
     return 'tap';
@@ -8767,5 +8883,249 @@ const uiSound = (() => {
   queue();
 })();
 </script>
+<script>
+/* ---------- Dashboard (nav button before Business, #dashPage) ----------
+   A calm full-screen home view in the style of the user's reference: a drawn misty mountain scene,
+   greeting + "Type your day in one sentence" (split into separate calendar items, with times / days
+   picked up), glass cards for Today (today's calendar items), Water, Habits and Focus, and a
+   two-week strip (dots = items planned that day). The left bar switches to Week, Goals, Habits,
+   Focus and Journal views. Data: data.dash = { water: {date: ml}, waterGoal, habits: [{id, name,
+   done: {date: true}}], goals: [{id, text, done}], journal: {date: text}, focus: {date: minutes} }
+   (its own synced section). */
+(function(){
+  const page = document.getElementById('dashPage');
+  if(!page) return;
+  allPages.push(page);
+  const main = document.getElementById('dashMain');
+  const side = document.getElementById('dashSide');
+  let view = 'today', lastAdded = null, focusTimer = null, focusEnd = 0, focusMins = 0;
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const uid = () => Date.now() + Math.random().toString(36).slice(2);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function D(){
+    if(!data.dash || typeof data.dash !== 'object') data.dash = {};
+    const d = data.dash;
+    if(!d.water) d.water = {};
+    if(!d.waterGoal) d.waterGoal = 2000;
+    if(!Array.isArray(d.habits)) d.habits = [{ id: uid(), name: 'Read 20 pages', done: {} }, { id: uid(), name: 'Walk outside', done: {} }, { id: uid(), name: 'Stretch', done: {} }];
+    if(!Array.isArray(d.goals)) d.goals = [];
+    if(!d.journal) d.journal = {};
+    if(!d.focus) d.focus = {};
+    return d;
+  }
+  const today = () => dateKey(new Date());
+  const addDays = (n) => { const x = new Date(); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
+  function itemsOn(key){
+    const out = [];
+    (data.calendar[key] || []).forEach(i => out.push({ kind: 'normal', ref: i, text: i.text, time: i.time, done: !!i.done }));
+    (data.recurringEvents || []).forEach(ev => { if(occursOnDate(ev, key)) out.push({ kind: 'recurring', ref: ev, text: ev.text, time: ev.time, done: !!(ev.doneDates && ev.doneDates[key]) }); });
+    (data.spanEvents || []).forEach(ev => { if(occursInRange(ev, key)) out.push({ kind: 'span', ref: ev, text: ev.text, time: ev.time, done: !!(ev.doneDates && ev.doneDates[key]) }); });
+    return out.sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : 0);
+  }
+  function toggleItem(it, key){
+    if(it.kind === 'normal') toggleCalendarItem(key, it.ref.id);
+    else if(it.kind === 'span') toggleSpanOccurrence(it.ref.id, key);
+    else toggleRecurringOccurrence(it.ref.id, key);
+    render();
+  }
+  function openCalendar(key){
+    hideAllPages();
+    calSelectedKey = key;
+    calViewDate = new Date(+key.slice(0, 4), +key.slice(5, 7) - 1, 1);
+    renderCalendar();
+    pageColumnsEl.scrollTo({ left: 1 * pageColumnsEl.clientWidth, behavior: 'smooth' });
+  }
+  function greeting(){ const h = new Date().getHours(); return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+  function streak(h){
+    let n = 0; const x = new Date(); x.setHours(12, 0, 0, 0);
+    if(!h.done[dateKey(x)]) x.setDate(x.getDate() - 1);          // today not ticked yet: count up to yesterday
+    while(h.done[dateKey(x)]){ n++; x.setDate(x.getDate() - 1); }
+    return n;
+  }
+
+  /* "Type your day in one sentence": "gym at 6, call Mike tomorrow and send the proposal" -> 3 items */
+  const WEEKDAYS = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+  function parseDay(sentence){
+    const parts = sentence.split(/\s*(?:,|;|\.|\band then\b|\bthen\b|\band\b|&|\+|\n)\s*/i).map(s => s.trim()).filter(s => s.length > 1);
+    return parts.map(p => {
+      let text = p, when = addDays(0), time = null;
+      const m1 = text.match(/\b(tomorrow|tmrw|tmr)\b/i);
+      if(m1){ when = addDays(1); text = text.replace(m1[0], ''); }
+      const m2 = text.match(/\b(?:on\s+)?(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b/i);
+      if(m2){ const t = WEEKDAYS[m2[1].toLowerCase()]; let n = (t - new Date().getDay() + 7) % 7; if(n === 0) n = 7; when = addDays(n); text = text.replace(m2[0], ''); }
+      const m3 = text.match(/\b(?:at\s+)?(\d{1,2})(?::|\.)(\d{2})\s*(am|pm)?\b|\b(?:at\s+)(\d{1,2})\s*(am|pm)?\b|\b(\d{1,2})\s*(am|pm)\b/i);
+      if(m3){
+        let hh = +(m3[1] || m3[4] || m3[6]), mm = +(m3[2] || 0); const ap = (m3[3] || m3[5] || m3[7] || '').toLowerCase();
+        if(ap === 'pm' && hh < 12) hh += 12; if(ap === 'am' && hh === 12) hh = 0;
+        if(!ap && !m3[2] && hh >= 1 && hh <= 7) hh += 12;              // "gym at 6" means the evening
+        if(hh < 24 && mm < 60){ time = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); text = text.replace(m3[0], ''); }
+      }
+      text = text.replace(/\b(today|tonight)\b/i, '').replace(/\s{2,}/g, ' ').replace(/^(?:i\s+(?:need|have|want)\s+to|need\s+to|to)\s+/i, '').trim();
+      text = text.charAt(0).toUpperCase() + text.slice(1);
+      return { text, key: dateKey(when), time };
+    }).filter(x => x.text);
+  }
+  function addFromSentence(input){
+    const items = parseDay(input.value);
+    if(!items.length) return;
+    lastAdded = items.map(it => {
+      if(!data.calendar[it.key]) data.calendar[it.key] = [];
+      const row = { id: uid(), text: it.text, done: false, time: it.time };
+      data.calendar[it.key].push(row);
+      return { key: it.key, id: row.id, text: it.text };
+    });
+    input.value = '';
+    renderCalendar(); saveTasks(); render();
+    const box = main.querySelector('.dash-bubbles');
+    lastAdded.forEach((it, i) => {
+      const b = document.createElement('div'); b.className = 'dash-bubble'; b.textContent = it.text;
+      b.style.left = (40 + i * 110 + (i % 2) * 30) + 'px'; b.style.top = (-10 - (i % 3) * 34) + 'px'; b.style.animationDelay = (i * .25) + 's';
+      box.appendChild(b); setTimeout(() => b.remove(), 4800 + i * 250);
+    });
+  }
+  function undoAdded(){
+    (lastAdded || []).forEach(a => { data.calendar[a.key] = (data.calendar[a.key] || []).filter(i => i.id !== a.id); if(!data.calendar[a.key].length) delete data.calendar[a.key]; });
+    lastAdded = null; renderCalendar(); saveTasks(); render();
+  }
+
+  /* ---------- pieces ---------- */
+  function glassSVG(pct){
+    const h = Math.round(70 * Math.min(1, pct));
+    return `<svg class="dash-glass" viewBox="0 0 62 92"><defs><linearGradient id="dwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#5f9fe0"/></linearGradient>
+      <clipPath id="dwc"><path d="M8 8 L54 8 L49 86 L13 86 Z"/></clipPath></defs>
+      <g clip-path="url(#dwc)"><rect x="0" y="${86 - h}" width="62" height="${h}" fill="url(#dwg)" opacity=".9"/><rect x="0" y="${86 - h}" width="62" height="3" fill="#e8f4ff" opacity=".8"/></g>
+      <path d="M8 8 L54 8 L49 86 L13 86 Z" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"/></svg>`;
+  }
+  function todayCard(){
+    const key = today(), items = itemsOn(key);
+    const rows = items.length ? items.slice(0, 6).map((it, i) => `<div class="dash-row${it.done ? ' done' : ''}"><button type="button" class="dash-tick${it.done ? ' on' : ''}" data-ti="${i}" title="Done"></button><span class="t">${esc(it.text)}</span>${it.time ? `<span class="tm">${it.time}</span>` : ''}</div>`).join('')
+      : '<div class="muted">Nothing planned yet</div>';
+    return `<div class="dash-card"><h4>Today <small>${items.filter(i => !i.done).length} to do</small></h4>${rows}${items.length > 6 ? `<div class="muted">+${items.length - 6} more</div>` : ''}</div>`;
+  }
+  function waterCard(){
+    const d = D(), ml = d.water[today()] || 0, goal = d.waterGoal;
+    return `<div class="dash-card"><h4>Water <small>goal ${(goal / 1000).toFixed(1)} L</small></h4><div class="dash-water">${glassSVG(ml / goal)}<div>
+      <div class="dash-big">${(ml / 1000).toFixed(ml % 1000 ? 2 : 1)}<small class="muted" style="font-size:13px"> L</small></div><div class="muted">${Math.round(100 * ml / goal)}% of today's goal</div>
+      <div class="dash-btns"><button type="button" data-w="250">+250</button><button type="button" data-w="500">+500</button><button type="button" data-w="750">+750</button>${ml ? '<button type="button" data-w="-250" title="Take off 250 ml">−</button>' : ''}</div></div></div></div>`;
+  }
+  function habitsCard(){
+    const d = D(), key = today(), n = d.habits.filter(h => h.done[key]).length;
+    const rows = d.habits.length ? d.habits.map(h => `<div class="dash-row${h.done[key] ? ' done' : ''}"><button type="button" class="dash-tick${h.done[key] ? ' on' : ''}" data-h="${h.id}"></button><span class="t">${esc(h.name)}</span><span class="tm">${streak(h) ? streak(h) + 'd' : ''}</span></div>`).join('')
+      : '<div class="muted">No habits yet: add some in Habits</div>';
+    return `<div class="dash-card"><h4>Habits <small>${n} of ${d.habits.length}</small></h4>${rows}</div>`;
+  }
+  function focusLine(){
+    if(!focusTimer) return '';
+    const left = Math.max(0, focusEnd - Date.now()), m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+  function focusCard(){
+    const done = D().focus[today()] || 0;
+    return `<div class="dash-card"><h4>Focus <small>${done} min today</small></h4>
+      ${focusTimer ? `<div class="dash-focus-time" id="dashFocusTime">${focusLine()}</div><div class="muted">${focusMins} min session</div><div class="dash-btns"><button type="button" data-f="stop">Stop</button></div>`
+      : `<div class="muted">Pick a session</div><div class="dash-btns" style="flex-direction:column;align-items:stretch"><button type="button" data-f="25">25 min</button><button type="button" data-f="50">50 min</button><button type="button" data-f="90">90 min</button></div>`}</div>`;
+  }
+  function weekStrip(n){
+    let out = '';
+    for(let i = 0; i < n; i++){
+      const x = addDays(i), key = dateKey(x), cnt = itemsOn(key).filter(it => !it.done).length;
+      out += `<button type="button" class="dash-day${i === 0 ? ' today' : ''}" data-day="${key}" title="${cnt} planned">${i === 0 ? 'Today' : DAYS[x.getDay()].slice(0, 3)}<b>${x.getDate()}</b><span class="dots">${'●'.repeat(Math.min(cnt, 5))}</span></button>`;
+    }
+    return `<div class="dash-week">${out}</div>`;
+  }
+  function header(){
+    const x = new Date();
+    return `<div class="dash-date">${DAYS[x.getDay()]}, ${MONTHS[x.getMonth()]} ${x.getDate()}</div><div class="dash-hello">${greeting()}</div>`;
+  }
+
+  /* ---------- views ---------- */
+  function render(){
+    D();
+    side.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    let html = header();
+    if(view === 'today'){
+      html += `<div class="dash-ask"><input id="dashAskInput" placeholder="Type your day in one sentence" autocomplete="off"><button type="button" id="dashAskBtn">Add</button></div>
+        <div class="dash-added">${lastAdded ? `Added ${lastAdded.length} thing${lastAdded.length > 1 ? 's' : ''} to your calendar.<a id="dashUndo">Undo</a>` : ''}</div><div class="dash-bubbles"></div>
+        <div class="dash-space"></div><div class="dash-cards">${todayCard()}${waterCard()}${habitsCard()}${focusCard()}</div>${weekStrip(14)}`;
+    } else if(view === 'week'){
+      let days = '';
+      for(let i = 0; i < 7; i++){
+        const x = addDays(i), key = dateKey(x), its = itemsOn(key);
+        days += `<h5>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[x.getDay()]} · ${x.getDate()} ${MONTHS[x.getMonth()].slice(0, 3)}</h5>` +
+          (its.length ? its.map((it, j) => `<div class="dash-row${it.done ? ' done' : ''}"><button type="button" class="dash-tick${it.done ? ' on' : ''}" data-wk="${key}|${j}"></button><span class="t">${esc(it.text)}</span>${it.time ? `<span class="tm">${it.time}</span>` : ''}</div>`).join('') : '<div class="muted">Nothing planned</div>');
+      }
+      html += `<div class="dash-panel"><h3>This week</h3>${days}</div>`;
+    } else if(view === 'goals'){
+      const g = D().goals;
+      html += `<div class="dash-panel"><h3>Goals for ${new Date().getFullYear() + (new Date().getMonth() === 11 && new Date().getDate() > 20 ? 1 : 0)}</h3>
+        ${g.length ? g.map(x => `<div class="dash-row${x.done ? ' done' : ''}"><button type="button" class="dash-tick${x.done ? ' on' : ''}" data-g="${x.id}"></button><span class="t">${esc(x.text)}</span><button type="button" class="dash-x" data-gx="${x.id}">✕</button></div>`).join('') : '<div class="muted">What do you want out of this year?</div>'}
+        <form class="dash-addrow" id="dashGoalForm"><input placeholder="New goal…" autocomplete="off"><button type="submit">Add</button></form></div>`;
+    } else if(view === 'habits'){
+      const d = D(), key = today();
+      html += `<div class="dash-panel"><h3>Habits</h3>
+        ${d.habits.map(h => { let dots = ''; for(let i = 6; i >= 0; i--){ const k = dateKey(addDays(-i)); dots += `<span title="${k}" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;background:${h.done[k] ? '#9fd1ff' : 'rgba(255,255,255,.18)'}"></span>`; }
+          return `<div class="dash-row${h.done[key] ? ' done' : ''}"><button type="button" class="dash-tick${h.done[key] ? ' on' : ''}" data-h="${h.id}"></button><span class="t">${esc(h.name)}</span><span>${dots}</span><span class="tm">${streak(h)}d</span><button type="button" class="dash-x" data-hx="${h.id}">✕</button></div>`; }).join('')}
+        <form class="dash-addrow" id="dashHabitForm"><input placeholder="New habit…" autocomplete="off"><button type="submit">Add</button></form>
+        <div class="muted" style="margin-top:8px">Dots: the last 7 days. The number is your current streak.</div></div>`;
+    } else if(view === 'focus'){
+      let week = '';
+      for(let i = 6; i >= 0; i--){ const x = addDays(-i), k = dateKey(x); week += `<div class="dash-row"><span class="t">${i ? DAYS[x.getDay()] : 'Today'}</span><span class="tm">${D().focus[k] || 0} min</span></div>`; }
+      html += `<div class="dash-panel"><h3>Focus</h3>${focusTimer ? `<div class="dash-focus-time" id="dashFocusTime" style="font-size:54px">${focusLine()}</div><div class="dash-btns"><button type="button" data-f="stop">Stop</button></div>`
+        : `<div class="dash-btns"><button type="button" data-f="25">25 min</button><button type="button" data-f="50">50 min</button><button type="button" data-f="90">90 min</button></div>`}<h5>Last 7 days</h5>${week}</div>`;
+    } else if(view === 'journal'){
+      const key = today();
+      html += `<div class="dash-panel"><h3>Journal · ${new Date().getDate()} ${MONTHS[new Date().getMonth()]}</h3>
+        <textarea class="dash-journal" id="dashJournal" placeholder="How was today?">${esc(D().journal[key] || '')}</textarea>
+        ${Object.keys(D().journal).filter(k => k !== key && (D().journal[k] || '').trim()).sort().reverse().slice(0, 7).map(k => `<h5>${k}</h5><div style="white-space:pre-wrap">${esc(D().journal[k])}</div>`).join('')}</div>`;
+    }
+    main.innerHTML = html;
+    wire();
+  }
+  function wire(){
+    const ask = document.getElementById('dashAskInput');
+    if(ask){
+      document.getElementById('dashAskBtn').onclick = () => addFromSentence(ask);
+      ask.onkeydown = (e) => { if(e.key === 'Enter'){ e.preventDefault(); addFromSentence(ask); } };
+      const u = document.getElementById('dashUndo'); if(u) u.onclick = undoAdded;
+    }
+    const todayItems = itemsOn(today());
+    main.querySelectorAll('[data-ti]').forEach(b => b.onclick = () => toggleItem(todayItems[+b.dataset.ti], today()));
+    main.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { const [k, j] = b.dataset.wk.split('|'); toggleItem(itemsOn(k)[+j], k); });
+    main.querySelectorAll('[data-day]').forEach(b => b.onclick = () => openCalendar(b.dataset.day));
+    main.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const d = D(), k = today(); d.water[k] = Math.max(0, (d.water[k] || 0) + +b.dataset.w); saveTasks(); render(); });
+    main.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const h = D().habits.find(x => x.id === b.dataset.h), k = today(); if(!h) return; if(h.done[k]) delete h.done[k]; else h.done[k] = true; saveTasks(); render(); });
+    main.querySelectorAll('[data-hx]').forEach(b => b.onclick = () => { const d = D(), h = d.habits.find(x => x.id === b.dataset.hx); if(h && confirm(`Remove the habit "${h.name}"?`)){ d.habits = d.habits.filter(x => x !== h); saveTasks(); render(); } });
+    main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = D().goals.find(x => x.id === b.dataset.g); if(g){ g.done = !g.done; saveTasks(); render(); } });
+    main.querySelectorAll('[data-gx]').forEach(b => b.onclick = () => { const d = D(); d.goals = d.goals.filter(x => x.id !== b.dataset.gx); saveTasks(); render(); });
+    const gf = document.getElementById('dashGoalForm'); if(gf) gf.onsubmit = (e) => { e.preventDefault(); const v = gf.querySelector('input').value.trim(); if(v){ D().goals.push({ id: uid(), text: v, done: false }); saveTasks(); render(); } };
+    const hf = document.getElementById('dashHabitForm'); if(hf) hf.onsubmit = (e) => { e.preventDefault(); const v = hf.querySelector('input').value.trim(); if(v){ D().habits.push({ id: uid(), name: v, done: {} }); saveTasks(); render(); } };
+    const j = document.getElementById('dashJournal'); if(j){ let t; j.oninput = () => { clearTimeout(t); t = setTimeout(() => { const k = today(); if(j.value.trim()) D().journal[k] = j.value; else delete D().journal[k]; saveTasks(); }, 500); }; }
+    main.querySelectorAll('[data-f]').forEach(b => b.onclick = () => b.dataset.f === 'stop' ? stopFocus(false) : startFocus(+b.dataset.f));
+  }
+  function startFocus(mins){
+    focusMins = mins; focusEnd = Date.now() + mins * 60000;
+    clearInterval(focusTimer);
+    focusTimer = setInterval(() => {
+      const el = document.getElementById('dashFocusTime'); if(el) el.textContent = focusLine();
+      if(Date.now() >= focusEnd) stopFocus(true);
+    }, 1000);
+    render();
+  }
+  function stopFocus(finished){
+    const spent = finished ? focusMins : Math.floor((focusMins * 60000 - Math.max(0, focusEnd - Date.now())) / 60000);
+    clearInterval(focusTimer); focusTimer = null;
+    if(spent > 0){ const d = D(), k = today(); d.focus[k] = (d.focus[k] || 0) + spent; saveTasks(); }
+    if(finished){ try{ new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=').play(); }catch(e){} alert(`Focus session done: ${focusMins} minutes.`); }
+    render();
+  }
+  side.querySelectorAll('button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
+  document.getElementById('dashNavBtn').addEventListener('click', () => { view = 'today'; showPage(page); render(); });
+  document.getElementById('dashCloseBtn').addEventListener('click', hideAllPages);
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && page.classList.contains('active') && !e.target.matches('input, textarea')) hideAllPages(); });
+  window.renderDashboard = () => { if(page.classList.contains('active')) render(); };
+})();
+</script>
+
 </body>
 </html>

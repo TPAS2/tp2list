@@ -2243,7 +2243,7 @@
   .dash-bubble{ position: absolute; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font: 600 14px -apple-system, system-ui, sans-serif; color: #fff; white-space: nowrap; animation: dashFloat 4.2s ease-out forwards; pointer-events: none; }
   @keyframes dashFloat{ 0%{ opacity: 0; transform: translateY(18px) scale(.85); } 15%{ opacity: 1; transform: translateY(0) scale(1); } 80%{ opacity: 1; } 100%{ opacity: 0; transform: translateY(-40px); } }
   .dash-space{ flex: 1; min-height: 24px; }
-  .dash-cards{ display: grid; grid-template-columns: minmax(220px, 1.5fr) minmax(190px, 1fr) minmax(190px, 1fr) minmax(190px, 1fr); gap: 14px; align-items: end; }
+  .dash-cards{ display: grid; grid-template-columns: minmax(240px, 1.5fr) minmax(200px, 1fr) minmax(200px, 1fr); gap: 14px; align-items: end; }
   .dash-card{ background: rgba(14,20,34,.42); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 16px; backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); font: 13px/1.35 -apple-system, system-ui, sans-serif; min-height: 140px; }
   .dash-card h4{ margin: 0 0 8px; font: 700 13px -apple-system, system-ui, sans-serif; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .dash-card h4 small{ font-weight: 500; color: rgba(240,244,250,.6); font-size: 11.5px; }
@@ -2276,6 +2276,23 @@
   .dash-addrow button, .dash-x{ border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; border-radius: 10px; padding: 7px 14px; font: 600 13px -apple-system, system-ui, sans-serif; cursor: pointer; }
   .dash-x{ padding: 2px 8px; border-radius: 8px; background: transparent; border-color: transparent; color: rgba(240,244,250,.5); }
   .dash-x:hover{ color: #ff9aa8; }
+  .dash-cal{ max-width: 860px; }
+  .dash-cal-head{ display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .dash-cal-head h3{ margin: 0; min-width: 170px; text-align: center; }
+  .dash-cal-nav{ font-size: 20px; padding: 2px 10px; color: #fff; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); }
+  .dash-cal-grid{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .dash-cal-wd{ text-align: center; font: 700 11px -apple-system, system-ui, sans-serif; color: rgba(240,244,250,.55); text-transform: uppercase; letter-spacing: .06em; padding-bottom: 2px; }
+  .dash-cal-day{ min-height: 70px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.06); border-radius: 12px; color: #fff; text-align: left; padding: 6px 7px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; font: 12px -apple-system, system-ui, sans-serif; overflow: hidden; }
+  .dash-cal-day b{ font: 600 15px/1 -apple-system, system-ui, sans-serif; }
+  .dash-cal-day:hover{ background: rgba(255,255,255,.13); }
+  .dash-cal-day.past{ opacity: .55; }
+  .dash-cal-day.today{ background: rgba(159,209,255,.22); border-color: rgba(159,209,255,.6); }
+  .dash-cal-day.pick{ outline: 2px solid #fff; outline-offset: -2px; opacity: 1; }
+  .dash-cal-dots{ display: flex; gap: 3px; height: 6px; }
+  .dash-cal-dots i{ width: 6px; height: 6px; border-radius: 50%; background: #9fd1ff; }
+  .dash-cal-dots i.ok{ background: #8ee0a8; }
+  .dash-cal-first{ font-size: 10.5px; color: rgba(240,244,250,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 640px){ .dash-cal-day{ min-height: 48px; padding: 5px; } .dash-cal-first{ display: none; } .dash-cal-head h3{ min-width: 0; font-size: 16px; } }
   .dash-journal{ width: 100%; min-height: 260px; resize: vertical; box-sizing: border-box; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: #fff; padding: 12px 14px; font: 15px/1.5 -apple-system, system-ui, sans-serif; outline: 0; }
   .dash-close{ position: absolute; top: 16px; right: 18px; z-index: 3; border: 1px solid rgba(255,255,255,.25); background: rgba(14,20,34,.4); color: #fff; border-radius: 999px; padding: 6px 14px; font: 600 13px -apple-system, system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(10px); }
   @media (max-width: 980px){ .dash-cards{ grid-template-columns: 1fr 1fr; } }
@@ -2317,11 +2334,9 @@
 <div class="dash-wrap">
   <nav class="dash-side" id="dashSide">
     <button type="button" data-v="today" class="on"><span class="ic">☀︎</span>Today</button>
-    <button type="button" data-v="week"><span class="ic">▦</span>Week</button>
+    <button type="button" data-v="week"><span class="ic">▦</span>Calendar</button>
     <button type="button" data-v="goals"><span class="ic">⛰</span>Goals</button>
     <button type="button" data-v="habits"><span class="ic">◎</span>Habits</button>
-    <button type="button" data-v="focus"><span class="ic">◷</span>Focus</button>
-    <button type="button" data-v="journal"><span class="ic">✎</span>Journal</button>
     <span class="grow"></span>
   </nav>
   <main class="dash-main" id="dashMain"></main>
@@ -8899,6 +8914,7 @@ const uiSound = (() => {
   const main = document.getElementById('dashMain');
   const side = document.getElementById('dashSide');
   let view = 'today', lastAdded = null, focusTimer = null, focusEnd = 0, focusMins = 0;
+  let calMonth = new Date(); calMonth.setDate(1); let calPick = null;   // the month shown in the Calendar view and the day tapped
   const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const uid = () => Date.now() + Math.random().toString(36).slice(2);
@@ -9047,15 +9063,27 @@ const uiSound = (() => {
     if(view === 'today'){
       html += `<div class="dash-ask"><input id="dashAskInput" placeholder="Type your day in one sentence" autocomplete="off"><button type="button" id="dashAskBtn">Add</button></div>
         <div class="dash-added">${lastAdded ? `Added ${lastAdded.length} thing${lastAdded.length > 1 ? 's' : ''} to your calendar.<a id="dashUndo">Undo</a>` : ''}</div><div class="dash-bubbles"></div>
-        <div class="dash-space"></div><div class="dash-cards">${todayCard()}${waterCard()}${habitsCard()}${focusCard()}</div>${weekStrip(14)}`;
+        <div class="dash-space"></div><div class="dash-cards">${todayCard()}${waterCard()}${habitsCard()}</div>${weekStrip(14)}`;
     } else if(view === 'week'){
-      let days = '';
-      for(let i = 0; i < 7; i++){
-        const x = addDays(i), key = dateKey(x), its = itemsOn(key);
-        days += `<h5>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[x.getDay()]} · ${x.getDate()} ${MONTHS[x.getMonth()].slice(0, 3)}</h5>` +
-          (its.length ? its.map((it, j) => `<div class="dash-row${it.done ? ' done' : ''}"><button type="button" class="dash-tick${it.done ? ' on' : ''}" data-wk="${key}|${j}"></button><span class="t">${esc(it.text)}</span>${it.time ? `<span class="tm">${it.time}</span>` : ''}</div>`).join('') : '<div class="muted">Nothing planned</div>');
+      // a month calendar in the glass style: Monday first, dots = open items, tap a day to see / tick / add its items
+      const y = calMonth.getFullYear(), mo = calMonth.getMonth(), tk = today();
+      if(!calPick) calPick = tk;
+      const first = new Date(y, mo, 1, 12), lead = (first.getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+      let cells = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w => `<div class="dash-cal-wd">${w}</div>`).join('');
+      for(let i = 0; i < lead; i++) cells += '<div></div>';
+      for(let d = 1; d <= days; d++){
+        const key = dateKey(new Date(y, mo, d, 12)), its = itemsOn(key), open = its.filter(x => !x.done).length;
+        cells += `<button type="button" class="dash-cal-day${key === tk ? ' today' : ''}${key === calPick ? ' pick' : ''}${key < tk ? ' past' : ''}" data-cal="${key}"><b>${d}</b>
+          <span class="dash-cal-dots">${'<i></i>'.repeat(Math.min(open, 4))}${its.length && !open ? '<i class="ok"></i>' : ''}</span>${its[0] ? `<span class="dash-cal-first">${esc(its[0].text)}</span>` : ''}</button>`;
       }
-      html += `<div class="dash-panel"><h3>This week</h3>${days}</div>`;
+      const px = new Date(+calPick.slice(0, 4), +calPick.slice(5, 7) - 1, +calPick.slice(8, 10), 12), pits = itemsOn(calPick);
+      html += `<div class="dash-panel dash-cal"><div class="dash-cal-head"><button type="button" class="dash-x dash-cal-nav" data-cm="-1">‹</button>
+          <h3>${MONTHS[mo]} ${y}</h3><button type="button" class="dash-x dash-cal-nav" data-cm="1">›</button><span style="flex:1"></span>
+          <button type="button" class="dash-x dash-cal-nav" data-cm="0" style="font-size:13px">Today</button></div>
+        <div class="dash-cal-grid">${cells}</div>
+        <h5>${calPick === tk ? 'Today' : DAYS[px.getDay()]} · ${px.getDate()} ${MONTHS[px.getMonth()]}</h5>
+        ${pits.length ? pits.map((it, j) => `<div class="dash-row${it.done ? ' done' : ''}"><button type="button" class="dash-tick${it.done ? ' on' : ''}" data-wk="${calPick}|${j}"></button><span class="t">${esc(it.text)}</span>${it.time ? `<span class="tm">${it.time}</span>` : ''}</div>`).join('') : '<div class="muted">Nothing planned</div>'}
+        <form class="dash-addrow" id="dashCalForm"><input placeholder="Add to this day… (e.g. dentist at 10:30)" autocomplete="off"><button type="submit">Add</button></form></div>`;
     } else if(view === 'goals'){
       const g = D().goals;
       html += `<div class="dash-panel"><h3>Goals for ${new Date().getFullYear() + (new Date().getMonth() === 11 && new Date().getDate() > 20 ? 1 : 0)}</h3>
@@ -9093,6 +9121,12 @@ const uiSound = (() => {
     main.querySelectorAll('[data-ti]').forEach(b => b.onclick = () => toggleItem(todayItems[+b.dataset.ti], today()));
     main.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { const [k, j] = b.dataset.wk.split('|'); toggleItem(itemsOn(k)[+j], k); });
     main.querySelectorAll('[data-day]').forEach(b => b.onclick = () => openCalendar(b.dataset.day));
+    main.querySelectorAll('[data-cal]').forEach(b => b.onclick = () => { calPick = b.dataset.cal; render(); });
+    main.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const n = +b.dataset.cm;
+      if(n){ calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + n, 1); } else { calMonth = new Date(); calMonth.setDate(1); calPick = today(); } render(); });
+    const cf = document.getElementById('dashCalForm'); if(cf) cf.onsubmit = (e) => { e.preventDefault(); const v = cf.querySelector('input').value.trim(); if(!v) return;
+      parseDay(v).forEach(it => { if(!data.calendar[calPick]) data.calendar[calPick] = []; data.calendar[calPick].push({ id: uid(), text: it.text, done: false, time: it.time }); });
+      renderCalendar(); saveTasks(); render(); };
     main.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const d = D(), k = today(); d.water[k] = Math.max(0, (d.water[k] || 0) + +b.dataset.w); saveTasks(); render(); });
     main.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const h = D().habits.find(x => x.id === b.dataset.h), k = today(); if(!h) return; if(h.done[k]) delete h.done[k]; else h.done[k] = true; saveTasks(); render(); });
     main.querySelectorAll('[data-hx]').forEach(b => b.onclick = () => { const d = D(), h = d.habits.find(x => x.id === b.dataset.hx); if(h && confirm(`Remove the habit "${h.name}"?`)){ d.habits = d.habits.filter(x => x !== h); saveTasks(); render(); } });

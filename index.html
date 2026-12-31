@@ -2140,6 +2140,13 @@
   html[data-theme="light"] .dash-cards-host .dash-tick{ border-color: rgba(15,22,65,.45); }
   html[data-theme="light"] .dash-cards-host .dash-addrow input{ color: var(--text); background: #fff; border-color: rgba(15,22,65,.18); }
   html[data-theme="light"] .dash-cards-host .dash-glass path[fill="none"]{ stroke: rgba(15,22,65,.45); }
+  /* phones: the List page shows only the date / greeting, the task list, Today, Overdue and Water (on request);
+     the one-sentence planner, Habits card and two-week strip stay on laptops */
+  @media (max-width: 640px){
+    #page-list > .dash-embed .dash-ask, #page-list > .dash-embed .dash-added, #page-list > .dash-embed .dash-bubbles,
+    #dashCardsHost .dash-week, #dashCardsHost .dash-card-habits{ display: none; }
+    #page-list > .dash-embed .dash-hello{ margin-bottom: 6px; }
+  }
   /* phones: bigger touch areas without changing the look */
   @media (max-width: 640px){
     .del{ padding: 10px; margin: -10px -6px -10px 0; }
@@ -9210,7 +9217,7 @@ const uiSound = (() => {
     const d = D(), key = today(), n = d.habits.filter(h => h.done[key]).length;
     const rows = d.habits.length ? d.habits.map(h => `<div class="dash-row${h.done[key] ? ' done' : ''}"><button type="button" class="dash-tick${h.done[key] ? ' on' : ''}" data-h="${h.id}"></button><span class="t">${esc(h.name)}</span><span class="tm">${streak(h) ? streak(h) + 'd' : ''}</span><button type="button" class="dash-x dash-hx" data-hx="${h.id}" title="Remove habit">✕</button></div>`).join('')
       : '<div class="muted">No habits yet</div>';
-    return `<div class="dash-card"><h4>Habits <small>${n} of ${d.habits.length}</small></h4>${rows}
+    return `<div class="dash-card dash-card-habits"><h4>Habits <small>${n} of ${d.habits.length}</small></h4>${rows}
       <form class="dash-addrow dash-hquick" id="dashHabitForm"><input placeholder="+ New habit" autocomplete="off" aria-label="New habit"><button type="submit">Add</button></form></div>`;
   }
   function focusLine(){

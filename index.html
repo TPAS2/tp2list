@@ -2045,10 +2045,76 @@
     .page-dot{ padding: 10px 0; }
     .item{ min-height: 44px; }
   }
+
+  /* ================= One side bar for the whole app (Jan 2027) =================
+     The Dashboard is the home page; #appNav (left on laptops, top on phones) holds every section:
+     Today / Calendar (the real calendar) / Goals / Habits / List / ETracker / Business / Other.
+     The old title and tab strip are hidden (the tabs still exist and are clicked by the bar, so all their code keeps working). */
+  .app-nav{ position: fixed; z-index: 70; left: 0; top: 0; bottom: 0; width: 76px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 14px 0; background: rgba(10,14,24,.34); border-right: 1px solid rgba(255,255,255,.08); overflow-y: auto; scrollbar-width: none;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .app-nav::-webkit-scrollbar{ display: none; }
+  .app-nav-logo{ width: 36px; height: 36px; flex: 0 0 auto; border-radius: 11px; margin-bottom: 10px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22%3E%3Cdefs%3E%3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2322324d%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%236f86a3%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b7c6d6%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22m%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232a3a52%22/%3E%3Cstop offset=%221%22 stop-color=%22%2316202f%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22t%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23bfe0ff%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22f%22 cx=%22.5%22 cy=%22.5%22 r=%22.5%22%3E%3Cstop offset=%220%22 stop-color=%22%23eef3f8%22 stop-opacity=%22.9%22/%3E%3Cstop offset=%221%22 stop-color=%22%23eef3f8%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CclipPath id=%22c%22%3E%3Crect width=%22180%22 height=%22180%22 rx=%2240%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path=%22url%28%23c%29%22%3E%3Crect width=%22180%22 height=%22180%22 fill=%22url%28%23s%29%22/%3E%3Cpath d=%22M-10 128 L40 78 L62 96 L96 58 L128 92 L148 76 L190 118 L190 190 L-10 190Z%22 fill=%22%234d607b%22/%3E%3Cpath d=%22M96 58 L106 70 L100 70 L112 82 L96 70 L88 74Z M40 78 L48 86 L43 86 Z%22 fill=%22%23eef3f8%22 opacity=%22.85%22/%3E%3Cellipse cx=%2290%22 cy=%22128%22 rx=%22120%22 ry=%2218%22 fill=%22url%28%23f%29%22/%3E%3Cpath d=%22M-10 160 L30 138 L70 150 L110 134 L150 148 L190 140 L190 190 L-10 190Z%22 fill=%22url%28%23m%29%22/%3E%3C/g%3E%3Cpath d=%22M50 44 H130 V64 H101 V140 H79 V64 H50Z%22 fill=%22url%28%23t%29%22 opacity=%22.96%22/%3E%3Crect x=%221.5%22 y=%221.5%22 width=%22177%22 height=%22177%22 rx=%2239%22 fill=%22none%22 stroke=%22rgba%28255,255,255,.35%29%22 stroke-width=%223%22/%3E%3C/svg%3E") center / cover; box-shadow: 0 4px 14px -4px rgba(0,0,0,.5); }
+  .app-nav-sep{ width: 36px; height: 1px; flex: 0 0 auto; background: rgba(255,255,255,.14); margin: 6px 0; }
+  .app-nav button{ width: 62px; flex: 0 0 auto; padding: 8px 0 6px; border: 0; border-radius: 12px; background: transparent; color: rgba(240,244,250,.72);
+    font: 600 10.5px/1.2 -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  .app-nav button .ic{ font-size: 17px; line-height: 1; }
+  .app-nav button.on, .app-nav button:hover{ background: rgba(255,255,255,.13); color: #fff; }
+  html[data-theme="light"] .app-nav{ background: rgba(255,255,255,.88); border-color: rgba(15,22,65,.1); }
+  html[data-theme="light"] .app-nav button{ color: #4a5468; }
+  html[data-theme="light"] .app-nav button.on, html[data-theme="light"] .app-nav button:hover{ background: rgba(47,111,224,.1); color: var(--accent); }
+  html[data-theme="light"] .app-nav-sep{ background: rgba(15,22,65,.12); }
+  body{ padding-left: 76px; }
+  #pageDots{ display: none !important; }
+  .brandblock{ display: none; }
+  .header-row{ justify-content: flex-end; }
+  /* the Dashboard now sits inside the app (under the header, beside the bar) instead of covering the screen */
+  html body .restaurants-page.dash-page.active{ position: relative; inset: auto; z-index: auto; width: 100%; height: auto; max-width: 1240px; margin: 0 auto; flex: 1; min-height: 0; padding: 0; background: transparent; border-radius: 20px; overflow: hidden; }
+  .dash-page .dash-side, .dash-page .dash-close{ display: none; }
+  .dash-page .dash-wrap{ grid-template-columns: 1fr; }
+  .dash-page .dash-main{ padding-top: 8px; }
+  .dash-page .dash-brand{ display: none; }
+  html:not([data-theme="light"]) .dash-page .dash-scene, html:not([data-theme="light"]) .dash-page .dash-shade{ display: none; }
+  @media (max-width: 640px){
+    .app-nav{ bottom: auto; right: 0; width: auto; height: calc(58px + env(safe-area-inset-top)); flex-direction: row; justify-content: space-between; gap: 0;
+      padding: env(safe-area-inset-top) 2px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); overflow-x: auto; overflow-y: hidden; }
+    .app-nav-logo, .app-nav-sep{ display: none; }
+    .app-nav button{ width: auto; flex: 1 0 42px; padding: 7px 0 5px; font-size: 9px; gap: 3px; border-radius: 10px; }
+    .app-nav button .ic{ font-size: 15px; }
+    body{ padding-left: 0; padding-top: calc(58px + env(safe-area-inset-top)); }
+    html body .restaurants-page.dash-page.active{ border-radius: 0; }
+    .app-nav button{ flex-basis: 38px; }
+  }
+  /* Calendar on one screen: the day cells shrink with the screen height */
+  .cal-day{ aspect-ratio: auto; height: clamp(36px, calc((100dvh - 470px) / 6), 54px); min-height: 0; }
+  @media (min-width: 860px){ .cal-day{ height: clamp(40px, calc((100dvh - 330px) / 6), 64px); } }
+  #page-calendar .section{ margin-bottom: 0; }
+  @media (max-width: 600px){ #page-calendar > .section{ padding-top: 10px; } #section-calendar .cal-nav{ margin-bottom: 4px; } }
+  /* laptop: the selected day on the right, its items as glass cards */
+  @media (min-width: 1000px){
+    #section-calendar > #calDetail{ background: rgba(255,255,255,.05); border: 1px solid var(--glass-line); border-radius: 18px; padding: 18px; max-height: calc(100dvh - 190px); overflow-y: auto; }
+    #calDetail .cal-detail-label{ font: 600 1.15rem -apple-system, 'SF Pro Display', system-ui, sans-serif; letter-spacing: .01em; text-transform: none; margin-bottom: 12px; color: var(--text); }
+    #calDetail .item{ background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 8px 24px -16px rgba(0,0,0,.6); }
+    html[data-theme="light"] #section-calendar > #calDetail{ background: #f7f8fb; }
+    html[data-theme="light"] #calDetail .item{ background: #fff; border-color: rgba(15,22,65,.1); }
+  }
 </style>
 </head>
 <body>
 <div class="bg-glow"></div>
+<nav class="app-nav" id="appNav" aria-label="Sections">
+  <span class="app-nav-logo" title="TPAS2 List"></span>
+  <button type="button" data-go="today"><span class="ic">☀︎</span>Today</button>
+  <button type="button" data-go="calendar"><span class="ic">▦</span>Calendar</button>
+  <button type="button" data-go="wishlist"><span class="ic">♡</span>Wishlist</button>
+  <button type="button" data-go="habits"><span class="ic">◎</span>Habits</button>
+  <span class="app-nav-sep"></span>
+  <button type="button" data-go="list"><span class="ic">☰</span>List</button>
+  <button type="button" data-go="etracker"><span class="ic">€</span>ETracker</button>
+  <button type="button" data-go="business"><span class="ic">▤</span>Business</button>
+  <button type="button" data-go="other"><span class="ic">⋯</span>Other</button>
+  <button type="button" data-go="archived" title="Deleted items"><span class="ic">🗑</span>Archived</button>
+</nav>
 <div class="wrap">
   <header>
     <div class="header-row">
@@ -2350,6 +2416,12 @@
   .dash-cal-dots i.ok{ background: #8ee0a8; }
   .dash-cal-first{ font-size: 10.5px; color: rgba(240,244,250,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 640px){ .dash-cal-day{ min-height: 48px; padding: 5px; } .dash-cal-first{ display: none; } .dash-cal-head h3{ min-width: 0; font-size: 16px; } }
+  .dash-hx{ padding: 0 4px; font-size: 11px; opacity: 0; }
+  .dash-row:hover .dash-hx, .dash-hx:focus{ opacity: 1; }
+  @media (hover: none){ .dash-hx{ opacity: .55; } }
+  .dash-hquick{ margin-top: 6px; gap: 6px; }
+  .dash-hquick input{ padding: 6px 10px; font-size: 13px; }
+  .dash-hquick button{ padding: 5px 10px; font-size: 12px; }
   .dash-journal{ width: 100%; min-height: 260px; resize: vertical; box-sizing: border-box; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: #fff; padding: 12px 14px; font: 15px/1.5 -apple-system, system-ui, sans-serif; outline: 0; }
   .dash-close{ position: absolute; top: 16px; right: 18px; z-index: 3; border: 1px solid rgba(255,255,255,.25); background: rgba(14,20,34,.4); color: #fff; border-radius: 999px; padding: 6px 14px; font: 600 13px -apple-system, system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(10px); }
   @media (max-width: 980px){ .dash-cards{ grid-template-columns: 1fr 1fr; } }
@@ -3370,6 +3442,7 @@ wishCurBtn.addEventListener('click', () => {
 });
 try{ const c = localStorage.getItem('tpas2:wish:cur'); if(c === 'GBP'){ wishCurBtn.dataset.cur = 'GBP'; wishCurBtn.textContent = '£'; } }catch(e){}
 let wishlistOpen = false;
+window.wishIsOpen = () => wishlistOpen;   // used by the side bar's Wishlist button
 const wishlistToggle = document.getElementById('wishlistToggle');
 const wishDescInput = document.getElementById('wishDesc');
 const wishAmountInput = document.getElementById('wishAmount');
@@ -9084,9 +9157,10 @@ const uiSound = (() => {
   }
   function habitsCard(){
     const d = D(), key = today(), n = d.habits.filter(h => h.done[key]).length;
-    const rows = d.habits.length ? d.habits.map(h => `<div class="dash-row${h.done[key] ? ' done' : ''}"><button type="button" class="dash-tick${h.done[key] ? ' on' : ''}" data-h="${h.id}"></button><span class="t">${esc(h.name)}</span><span class="tm">${streak(h) ? streak(h) + 'd' : ''}</span></div>`).join('')
-      : '<div class="muted">No habits yet: add some in Habits</div>';
-    return `<div class="dash-card"><h4>Habits <small>${n} of ${d.habits.length}</small></h4>${rows}</div>`;
+    const rows = d.habits.length ? d.habits.map(h => `<div class="dash-row${h.done[key] ? ' done' : ''}"><button type="button" class="dash-tick${h.done[key] ? ' on' : ''}" data-h="${h.id}"></button><span class="t">${esc(h.name)}</span><span class="tm">${streak(h) ? streak(h) + 'd' : ''}</span><button type="button" class="dash-x dash-hx" data-hx="${h.id}" title="Remove habit">✕</button></div>`).join('')
+      : '<div class="muted">No habits yet</div>';
+    return `<div class="dash-card"><h4>Habits <small>${n} of ${d.habits.length}</small></h4>${rows}
+      <form class="dash-addrow dash-hquick" id="dashHabitForm"><input placeholder="+ New habit" autocomplete="off" aria-label="New habit"><button type="submit">Add</button></form></div>`;
   }
   function focusLine(){
     if(!focusTimer) return '';
@@ -9215,8 +9289,64 @@ const uiSound = (() => {
   document.getElementById('dashCloseBtn').addEventListener('click', hideAllPages);
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && page.classList.contains('active') && !e.target.matches('input, textarea')) hideAllPages(); });
   window.renderDashboard = () => { if(page.classList.contains('active')) render(); };
+  window.dashView = () => view;
+  window.dashOpen = (v) => { view = v; if(!page.classList.contains('active')) showPage(page); render(); };
 })();
 </script>
 
+<script>
+/* ---------- the side bar (#appNav): every section in one place, Dashboard = home ----------
+   Today / Goals / Habits open the Dashboard views; List / Calendar / ETracker scroll the swipe pages
+   (the hidden tab strip's own code still runs); Business / Other click their old nav buttons.
+   The section on screen is remembered per device (tpas2:nav) and opened again next time. */
+(function(){
+  const nav = document.getElementById('appNav');
+  if(!nav || !window.dashOpen) return;
+  const dash = document.getElementById('dashPage'), biz = document.getElementById('businessPage'),
+        oth = document.getElementById('otherPage'), bday = document.getElementById('birthdaysPage');
+  const IDX = { list: 0, calendar: 1, etracker: 2 };
+  let ready = false;
+  function current(){
+    if(dash.classList.contains('active')) return window.dashView();
+    if(biz.classList.contains('active')) return 'business';
+    if(oth.classList.contains('active') || bday.classList.contains('active')) return 'other';
+    const w = pageColumnsEl.clientWidth, i = w ? Math.round(pageColumnsEl.scrollLeft / w) : 0;
+    const pg = ['list', 'calendar', 'etracker'][i] || 'list';
+    return pg === 'etracker' && window.wishIsOpen && window.wishIsOpen() ? 'wishlist' : pg;
+  }
+  function sync(){
+    const c = current();
+    nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.go === c));
+    if(ready){ try{ localStorage.setItem('tpas2:nav', c); }catch(e){} }
+  }
+  function go(t, instant){
+    if(t === 'today' || t === 'habits') window.dashOpen(t);
+    else if(t === 'business') document.getElementById('businessNavBtn').click();
+    else if(t === 'other') document.getElementById('otherNavBtn').click();
+    else if(t === 'archived'){ document.getElementById('archiveBtn').click(); return; }   // opens the archive sheet over the current section
+    else if(t === 'wishlist'){   // the ETracker wishlist (data.wishlist, prices, €/£, totals), opened on the ETracker page
+      go('etracker', instant);
+      if(!window.wishIsOpen()) document.getElementById('wishlistToggle').click();
+    }
+    else if(t in IDX){
+      if(t === 'etracker' && window.wishIsOpen && window.wishIsOpen()) document.getElementById('wishlistToggle').click();
+      if(allPages.some(p => p.classList.contains('active'))) hideAllPages();
+      const left = IDX[t] * pageColumnsEl.clientWidth;
+      if(instant){ pageColumnsEl.style.scrollBehavior = 'auto'; pageColumnsEl.scrollLeft = left; pageColumnsEl.style.scrollBehavior = ''; }
+      else pageColumnsEl.scrollTo({ left, behavior: 'smooth' });
+    }
+    sync(); setTimeout(sync, 450);
+  }
+  nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  pageColumnsEl.addEventListener('scroll', () => { clearTimeout(sync._t); sync._t = setTimeout(sync, 90); }, { passive: true });
+  const mo = new MutationObserver(sync);
+  [dash, biz, oth, bday].forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  dash.addEventListener('click', (e) => { if(e.target.closest('[data-v]')) setTimeout(sync, 0); });
+  let start = 'today'; try{ start = localStorage.getItem('tpas2:nav') || 'today'; }catch(e){}
+  if(!nav.querySelector(`[data-go="${start}"]`)) start = 'today';
+  requestAnimationFrame(() => { go(start, true); ready = true; sync(); });
+  window.appNavGo = go;
+})();
+</script>
 </body>
 </html>

@@ -2096,13 +2096,18 @@
     .app-nav-break{ display: block; flex: 0 0 100%; height: 0; }
     .header-row{ justify-content: center; }
     .header-right{ justify-content: center; margin: 0 auto; }
-    .app-nav button{ flex: 0 0 auto; width: 56px; min-height: 0; height: 47px; }
-    html body .app-nav button.app-nav-logo{ width: 34px; height: 34px; margin: 0 8px 0 2px; align-self: center; }
+    .app-nav{ padding-left: 98px; }
+    .app-nav button{ flex: 0 0 auto; width: min(60px, calc((100vw - 104px) / 5)); min-height: 0; height: 47px; }
+    /* the logo: a big icon on the left, as tall as both rows; the two rows of buttons are centred to its right */
+    html body .app-nav button.app-nav-logo{ position: absolute; left: 9px; top: calc(env(safe-area-inset-top) + 50% - env(safe-area-inset-top) / 2); transform: translateY(-50%);
+      width: 80px; height: 80px; margin: 0; border-radius: 22px; box-shadow: 0 8px 22px -8px rgba(0,0,0,.6); }
+    html body .app-nav button.app-nav-logo:active{ transform: translateY(-50%) scale(.95); }
     body{ padding-top: calc(102px + env(safe-area-inset-top)); }
   }
   @media (max-width: 360px){
-    .app-nav button{ width: 52px; }
-    html body .app-nav button.app-nav-logo{ margin: 0 4px 0 0; }
+    .app-nav{ padding-left: 84px; }
+    .app-nav button{ width: calc((100vw - 88px) / 5); font-size: 8.5px; }
+    html body .app-nav button.app-nav-logo{ left: 7px; width: 70px; height: 70px; border-radius: 19px; }
   }
   /* Calendar on one screen: the day cells shrink with the screen height */
   .cal-day{ aspect-ratio: auto; height: clamp(36px, calc((100dvh - 470px) / 6), 54px); min-height: 0; }

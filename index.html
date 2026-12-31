@@ -2073,8 +2073,11 @@
   html[data-theme="light"] .app-nav-sep{ background: rgba(15,22,65,.12); }
   body{ padding-left: 76px; }
   #pageDots{ display: none !important; }
-  .brandblock{ display: none; }
-  .header-row{ justify-content: flex-end; }
+  /* the "TPAS2 List" name sits in the header row with undo / theme / Sync / Saved, without the logo (on request) */
+  .header-row{ justify-content: space-between; }
+  html body .brandblock h1::before{ display: none; }
+  .brandblock h1{ font-size: 1.35rem; white-space: nowrap; }
+  #page-list > .dash-embed .dash-brand{ display: none; }
   /* the Dashboard now sits inside the app (under the header, beside the bar) instead of covering the screen */
   html body .restaurants-page.dash-page.active{ position: relative; inset: auto; z-index: auto; width: 100%; height: auto; max-width: 1240px; margin: 0 auto; flex: 1; min-height: 0; padding: 0; background: transparent; border-radius: 20px; overflow: hidden; }
   .dash-page .dash-side, .dash-page .dash-close{ display: none; }
@@ -2094,8 +2097,9 @@
     .app-nav{ flex-wrap: wrap; justify-content: center; align-content: center; row-gap: 2px; overflow: hidden;
       height: calc(102px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 2px 3px; }
     .app-nav-break{ display: block; flex: 0 0 100%; height: 0; }
-    .header-row{ justify-content: center; }
-    .header-right{ justify-content: center; margin: 0 auto; }
+    .header-row{ justify-content: space-between; flex-wrap: nowrap; gap: 6px; }
+    .header-right{ justify-content: flex-end; margin: 0; gap: 5px; flex-wrap: nowrap; }
+    html body .brandblock h1{ font-size: 1.12rem; }
     .app-nav{ padding-left: 98px; }
     .app-nav button{ flex: 0 0 auto; width: min(60px, calc((100vw - 104px) / 5)); min-height: 0; height: 47px; }
     /* the logo: a big icon on the left, as tall as both rows; the two rows of buttons are centred to its right */

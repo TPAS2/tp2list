@@ -2478,6 +2478,8 @@
   .dash-day b{ display: block; font: 600 17px/1.2 -apple-system, system-ui, sans-serif; }
   .dash-day .dots{ display: block; height: 8px; letter-spacing: 1px; font-size: 7px; color: #cfe6ff; }
   .dash-day.today{ background: rgba(255,255,255,.16); }
+  .dash-day.past{ opacity: .55; }
+  #dashCardsHost .dash-week{ grid-template-columns: repeat(15, minmax(0, 1fr)); }
   .dash-day:hover{ background: rgba(255,255,255,.1); }
   .dash-panel{ max-width: 720px; margin-top: 18px; background: rgba(14,20,34,.5); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 18px 20px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font: 14px/1.4 -apple-system, system-ui, sans-serif; }
   .dash-panel h3{ margin: 0 0 10px; font: 600 18px -apple-system, system-ui, sans-serif; }
@@ -9261,11 +9263,12 @@ const uiSound = (() => {
       ${focusTimer ? `<div class="dash-focus-time" id="dashFocusTime">${focusLine()}</div><div class="muted">${focusMins} min session</div><div class="dash-btns"><button type="button" data-f="stop">Stop</button></div>`
       : `<div class="muted">Pick a session</div><div class="dash-btns" style="flex-direction:column;align-items:stretch"><button type="button" data-f="25">25 min</button><button type="button" data-f="50">50 min</button><button type="button" data-f="90">90 min</button></div>`}</div>`;
   }
-  function weekStrip(n){
+  // today in the middle, `half` days before and after it (on request)
+  function weekStrip(half){
     let out = '';
-    for(let i = 0; i < n; i++){
+    for(let i = -half; i <= half; i++){
       const x = addDays(i), key = dateKey(x), cnt = itemsOn(key).filter(it => !it.done).length;
-      out += `<button type="button" class="dash-day${i === 0 ? ' today' : ''}" data-day="${key}" title="${cnt} planned">${i === 0 ? 'Today' : DAYS[x.getDay()].slice(0, 3)}<b>${x.getDate()}</b><span class="dots">${'●'.repeat(Math.min(cnt, 5))}</span></button>`;
+      out += `<button type="button" class="dash-day${i === 0 ? ' today' : i < 0 ? ' past' : ''}" data-day="${key}" title="${cnt} planned">${i === 0 ? 'Today' : DAYS[x.getDay()].slice(0, 3)}<b>${x.getDate()}</b><span class="dots">${'●'.repeat(Math.min(cnt, 5))}</span></button>`;
     }
     return `<div class="dash-week">${out}</div>`;
   }
@@ -9283,7 +9286,7 @@ const uiSound = (() => {
       html += `<div class="dash-ask"><input id="dashAskInput" placeholder="Type your day in one sentence" autocomplete="off"><button type="button" id="dashAskBtn">Add</button></div>
         <div class="dash-added">${lastAdded ? `Added ${lastAdded.length} thing${lastAdded.length > 1 ? 's' : ''} to your calendar.<a id="dashUndo">Undo</a>` : ''}</div><div class="dash-bubbles"></div>
         <div class="dash-space"></div>`;
-      cardsHost.innerHTML = weekStrip(14);   // Water and Habits cards removed on request (data.dash.water / habits kept)
+      cardsHost.innerHTML = weekStrip(7);   // Water and Habits cards removed on request (data.dash.water / habits kept)
     } else if(view === 'week'){
       // a month calendar in the glass style: Monday first, dots = open items, tap a day to see / tick / add its items
       const y = calMonth.getFullYear(), mo = calMonth.getMonth(), tk = today();

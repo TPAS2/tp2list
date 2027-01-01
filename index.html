@@ -9281,7 +9281,7 @@ const uiSound = (() => {
       html += `<div class="dash-ask"><input id="dashAskInput" placeholder="Type your day in one sentence" autocomplete="off"><button type="button" id="dashAskBtn">Add</button></div>
         <div class="dash-added">${lastAdded ? `Added ${lastAdded.length} thing${lastAdded.length > 1 ? 's' : ''} to your calendar.<a id="dashUndo">Undo</a>` : ''}</div><div class="dash-bubbles"></div>
         <div class="dash-space"></div>`;
-      cardsHost.innerHTML = `<div class="dash-cards">${habitsCard()}</div>${weekStrip(14)}`;   // Water card removed on request (data.dash.water kept)
+      cardsHost.innerHTML = weekStrip(14);   // Water and Habits cards removed on request (data.dash.water / habits kept)
     } else if(view === 'week'){
       // a month calendar in the glass style: Monday first, dots = open items, tap a day to see / tick / add its items
       const y = calMonth.getFullYear(), mo = calMonth.getMonth(), tk = today();

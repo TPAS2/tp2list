@@ -2249,6 +2249,67 @@
   .mn-empty{ color: var(--text-dim); font-size: .88rem; padding: 6px 0; }
   .mn-links{ display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   @media (max-width: 760px){ .mn-card, .mn-card.third{ grid-column: 1 / -1; } .mn-grid{ gap: 12px; } }
+
+  /* Money tabs (Owed, Loans, Owned, Income, Expenses, Other) */
+  .mn-tabs{ display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 0 0 10px; flex: 0 0 auto; }
+  .mn-tabs button{ border: 1px solid var(--glass-line, rgba(255,255,255,.14)); background: var(--glass, rgba(14,20,34,.5)); color: var(--text); border-radius: 999px; padding: 6px 13px; font: 600 .8rem -apple-system, system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .mn-tabs button.on{ background: #fff; color: #0d1422; border-color: #fff; }
+  html body .restaurants-page.money-page.active.mn-scroll{ overflow-y: auto; }
+  .money-page.mn-scroll .mn-wrap{ flex: none; }
+  .money-page.mn-scroll .mn-grid{ flex: none; grid-template-rows: none; padding-bottom: 80px; }
+  .mn-tabgrid .mn-card{ align-self: start; }
+  .mn-sumcard .mn-chips{ margin-top: 0; }
+  .mn-sumcard .mn-sub{ margin-top: 8px; }
+  .mn-chip.pos b{ color: var(--success, #4fd1a5); } .mn-chip.neg b{ color: var(--danger, #e5484d); }
+  .mn-items{ display: flex; flex-direction: column; gap: 6px; }
+  .mn-item{ display: grid; grid-template-columns: minmax(0, 1fr) 110px 30px; gap: 6px; align-items: center; }
+  .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr) 30px; }
+  .mn-item.calc{ grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr) 30px; }
+  .mn-in{ width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid transparent; background: rgba(255,255,255,.07); color: var(--text); border-radius: 10px; padding: 8px 10px; font: 500 .9rem -apple-system, system-ui, sans-serif; outline: none; }
+  .mn-in:focus{ border-color: var(--accent2, #7fb2ff); background: rgba(255,255,255,.11); }
+  .mn-in.amt{ text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .mn-in.err{ color: var(--danger, #e5484d); }
+  select.mn-in{ appearance: none; -webkit-appearance: none; padding-right: 8px; }
+  .mn-in.mn-title{ background: transparent; font: 700 1rem -apple-system, system-ui, sans-serif; padding: 4px 6px; text-transform: none; letter-spacing: 0; color: var(--text); flex: 1; }
+  .mn-in.mn-title:focus{ background: rgba(255,255,255,.08); }
+  .mn-notes{ min-height: 90px; resize: vertical; line-height: 1.45; display: block; }
+  .mn-x{ width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer; font-size: 13px; }
+  .mn-x:hover{ background: rgba(229,72,77,.18); color: var(--danger, #e5484d); }
+  .mn-add{ margin-top: 10px; border: 1px dashed var(--glass-line, rgba(255,255,255,.22)); background: transparent; color: var(--text); border-radius: 12px; padding: 8px 14px; font: 600 .84rem -apple-system, system-ui, sans-serif; cursor: pointer; }
+  .mn-add:hover{ background: rgba(255,255,255,.07); }
+  .mn-addcard{ padding: 6px 16px 14px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .mn-loan h3{ text-transform: none; letter-spacing: 0; margin-bottom: 8px; }
+  .mn-loanf{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mn-loanf label{ display: flex; flex-direction: column; gap: 4px; font-size: .72rem; color: var(--text-dim); }
+  .mn-loanrow{ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .86rem; padding: 3px 0; }
+  .mn-loanrow > span:first-child{ color: var(--text-dim); }
+  .mn-loanrow b{ font-variant-numeric: tabular-nums; }
+  .mn-step{ display: inline-flex; align-items: center; gap: 8px; }
+  .mn-step button{ width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--glass-line, rgba(255,255,255,.2)); background: rgba(255,255,255,.06); color: var(--text); font-size: 15px; cursor: pointer; }
+  .mn-link{ border: 0; background: none; color: var(--accent2, #7fb2ff); font-size: .74rem; cursor: pointer; padding: 0; text-align: right; }
+  .mn-bar.done i{ background: linear-gradient(90deg, #4fd1a5, #2fa97f); }
+  .mn-ref{ font: 600 .72rem -apple-system, system-ui, sans-serif; color: var(--text-dim); text-align: center; }
+  .mn-calcfoot{ display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .mn-calcfoot span{ margin-top: 10px; font-size: .84rem; color: var(--text-dim); }
+  .mn-calcfoot b{ color: var(--text); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .mn-hint{ grid-column: 1 / -1; font-size: .76rem; color: var(--text-dim); line-height: 1.6; padding: 0 4px; }
+  .mn-hint code{ background: rgba(255,255,255,.08); border-radius: 6px; padding: 1px 5px; color: var(--text); }
+  @media (max-width: 760px){
+    .money-page .mn-tabgrid .mn-card{ grid-column: 1 / -1; }
+    .mn-tabs{ gap: 4px; } .mn-tabs button{ padding: 5px 10px; font-size: .74rem; }
+    .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 86px 30px; }
+    .mn-item.c3 .note, .mn-item.c3 .mn-freq{ grid-column: 1 / 3; }
+    .mn-item.c3 .mn-freq{ grid-column: 1 / 3; }
+    .mn-item{ grid-template-columns: minmax(0, 1fr) 96px 30px; }
+    .mn-in{ font-size: 16px; padding: 7px 9px; }
+    .mn-in.mn-title{ font-size: 16px; }
+    .money-page .mn-tabgrid .mn-card h3{ font-size: .7rem; }
+  }
+  html[data-theme="light"] .mn-in{ background: rgba(15,22,65,.05); }
+  html[data-theme="light"] .mn-in:focus{ background: #fff; }
+  html[data-theme="light"] .mn-tabs button{ background: #fff; border-color: rgba(15,22,65,.12); }
+  html[data-theme="light"] .mn-tabs button.on{ background: #3d7be0; color: #fff; border-color: #3d7be0; }
+  html[data-theme="light"] .mn-hint code{ background: rgba(15,22,65,.06); }
   /* one screen, no scrolling: the page fills the space under the header and the chart card takes what is left */
   html body .restaurants-page.money-page.active{ display: flex; flex-direction: column; padding: 6px 14px 12px; overflow: hidden; }
   .money-page .mn-wrap{ flex: 1; min-height: 0; width: 100%; padding: 0; display: flex; flex-direction: column; }
@@ -3899,6 +3960,7 @@ function archiveLabel(a){
     case 'expense': return [it.desc, 'ETracker · ' + (it.type === 'income' ? '+' : it.type === 'transfer' ? '⇄ ' + trText(it) + ' ' : it.type === 'none' ? '⊘ ' + (expAdjSign(it) > 0 ? '+' : '−') : '−') + formatCurrency(it.amount) + ' · ' + formatExpenseTimestamp(it.createdAt)];
     case 'wish': return [it.desc, 'Wishlist · ' + (it.cur === 'GBP' ? '£' : '€') + (Number(it.amount) || 0).toFixed(2)];
     case 'other': return [it.name, 'Other list · ' + (it.items || []).filter(x => (x.text || '').trim()).length + ' lines'];
+    case 'money': { const where = { owed: it.dir === 'out' ? 'I owe' : 'Owed to me', loans: 'Loan', owned: 'Owned', income: 'Income', bills: 'Expense' }[a.key] || 'Sums'; const amt = it.amount != null && it.amount !== '' ? it.amount : it.value != null && it.value !== '' ? it.value : it.val; return [it.name || it.label || '(no name)', 'Money · ' + where + (amt != null && String(amt).trim() !== '' ? ' · ' + amt : '')]; }
   }
   return [it.text || it.desc || it.name || '(item)', a.kind];
 }
@@ -3926,6 +3988,9 @@ function archiveRestore(id){
     case 'saving': put(data.savings); break;
     case 'wish': put(data.wishlist, a.pos); break;
     case 'other': put(data.other, a.pos); break;
+    case 'money': { if(!data.money || typeof data.money !== 'object') data.money = {}; const [k, sub] = String(a.key || '').split('.');
+      if(sub){ if(!data.money[k] || !Array.isArray(data.money[k].rows)) data.money[k] = { name: k === 'calc1' ? 'Sums 1' : 'Sums 2', rows: [] }; put(data.money[k].rows, a.pos); }
+      else { if(!Array.isArray(data.money[k])) data.money[k] = []; put(data.money[k], a.pos); } break; }
     default: if(Array.isArray(data[a.kind])) put(data[a.kind]);
   }
   data.archive = data.archive.filter(x => x.id !== id);
@@ -9551,7 +9616,7 @@ const uiSound = (() => {
     [/gym|sport|fitness/i, '🏋'], [/cinema|movie|netflix|spotify|game|fun|bar|club|drink|beer/i, '🎉'], [/doctor|pharm|health|medic/i, '💊'], [/gift|present/i, '🎁'], [/cloth|shoe|zara|h&m|nike/i, '👕']];
   const icon = (e) => e.type === 'income' ? '＋' : e.type === 'transfer' ? '⇄' : ((ICONS.find(([r]) => r.test(e.desc || '')) || [0, '💸'])[1]);
 
-  function render(){
+  function renderOverview(){
     const key = mk(view), nowKey = mk(new Date()), isNow = key === nowKey;
     const main = data.expenses || [], sav = Array.isArray(data.savings) ? data.savings : [];
     const w = on(false, () => computeMonthStats(key));
@@ -9578,9 +9643,7 @@ const uiSound = (() => {
     const names = data.etNames || {}, wName = esc(names.main || 'Wallet'), sName = esc(names.savings || 'Savings');
 
     root.innerHTML = `
-      <div class="mn-top"><h2>Money</h2>
-        <div class="mn-month"><button type="button" data-mn="prev" aria-label="Previous month">‹</button><span>${mname(key)}</span><button type="button" data-mn="next" aria-label="Next month">›</button>${isNow ? '' : '<button type="button" class="mn-now" data-mn="now" title="Back to this month">Now</button>'}</div>
-      </div>
+      ${topBar(`<div class="mn-month"><button type="button" data-mn="prev" aria-label="Previous month">‹</button><span>${mname(key)}</span><button type="button" data-mn="next" aria-label="Next month">›</button>${isNow ? '' : '<button type="button" class="mn-now" data-mn="now" title="Back to this month">Now</button>'}</div>`)}
       <div class="mn-grid">
         <div class="mn-card wide mn-hero">
           <h3>All your money${isNow ? '' : ' · end of ' + mname(key, true)}</h3>
@@ -9662,7 +9725,172 @@ const uiSound = (() => {
     else if(a === 'open' || a === 'opens'){ setSavingsMode(a === 'opens'); window.appNavGo && window.appNavGo('etracker'); }
   });
   window.openMoney = () => { showPage(page); render(); };
-  window.renderMoney = () => { if(page.classList.contains('active')) render(); };
+  /* ---- tabs: Overview, Owed, Loans, Owned, Income, Expenses (monthly / yearly bills), Other (notes + two formula boxes).
+     All of it lives in data.money: owed [{id, dir 'in'|'out', name, amount, note}], loans [{id, name, amount, payment, months,
+     start 'YYYY-MM', paid?}], owned [{id, name, value}], income [{id, name, amount}], bills [{id, name, amount, freq 'm'|'y'}],
+     notes, calc1 / calc2 {name, rows [{id, label, val}]}. The tab on screen is per device (tpas2:money:tab). ---- */
+  const TABS = [['overview', 'Overview'], ['owed', 'Owed'], ['loans', 'Loans'], ['owned', 'Owned'], ['income', 'Income'], ['bills', 'Expenses'], ['other', 'Other']];
+  let tab = 'overview'; try{ tab = localStorage.getItem('tpas2:money:tab') || 'overview'; }catch(e){}
+  if(!TABS.some(t => t[0] === tab)) tab = 'overview';
+  function topBar(extra){
+    return `<div class="mn-top"><h2>Money</h2>${extra || ''}</div><div class="mn-tabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  }
+  const num = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(/[€,\s]/g, '')); return isNaN(n) ? 0 : n; };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const arr = (k) => { const m = M(); if(!Array.isArray(m[k])) m[k] = []; return m[k]; };
+  const calc = (k) => { const m = M(); if(!m[k] || !Array.isArray(m[k].rows)) m[k] = { name: k === 'calc1' ? 'Sums 1' : 'Sums 2', rows: Array.from({ length: 5 }, () => ({ id: uid(), label: '', val: '' })) }; return m[k]; };
+  const nowIdx = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+  const mIdx = (ym) => { const m = /^(\d{4})-(\d{2})$/.exec(ym || ''); return m ? +m[1] * 12 + (+m[2] - 1) : null; };
+  const idxName = (i) => MONTH_NAMES[i % 12].slice(0, 3) + ' ' + Math.floor(i / 12);
+  function loanInfo(l){
+    const months = Math.max(0, Math.round(num(l.months)));
+    const pay = num(l.payment) || (num(l.amount) && months ? num(l.amount) / months : 0);
+    const st = mIdx(l.start);
+    const auto = st == null ? 0 : Math.max(0, Math.min(months || 9999, nowIdx() - st + 1));
+    const paid = typeof l.paid === 'number' ? Math.max(0, Math.min(months || l.paid, l.paid)) : auto;
+    const left = Math.max(0, months - paid);
+    return { months, pay, paid, left, total: pay * months, toPay: pay * left, done: months ? paid / months * 100 : 0, ends: st != null && months ? idxName(st + months - 1) : '', manual: typeof l.paid === 'number' };
+  }
+  const monthlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? num(b.amount) / 12 : num(b.amount)), 0);
+  const yearlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? num(b.amount) : num(b.amount) * 12), 0);
+  const incomeM = () => arr('income').reduce((n, x) => n + num(x.amount), 0);
+  const loansM = () => arr('loans').filter(l => loanInfo(l).left > 0).reduce((n, l) => n + loanInfo(l).pay, 0);
+  const loansLeft = () => arr('loans').reduce((n, l) => n + loanInfo(l).toPay, 0);
+  const owedSum = (dir) => arr('owed').filter(o => (o.dir || 'in') === dir).reduce((n, o) => n + num(o.amount), 0);
+  const ownedSum = () => arr('owned').reduce((n, o) => n + num(o.value), 0);
+  const cashNow = () => { const k = mk(new Date()); return on(false, () => computeMonthStats(k)).balance + on(true, () => computeMonthStats(k)).balance; };
+  const inp = (key, it, f, ph, type, cls) => `<input class="mn-in ${cls || ''}" data-key="${key}" data-id="${it.id}" data-f="${f}" ${type === 'num' ? 'inputmode="decimal"' : type === 'month' ? 'type="month"' : ''} placeholder="${ph}" value="${esc(it[f] == null ? '' : it[f])}" autocomplete="off">`;
+  const del = (key, it) => `<button type="button" class="mn-x" data-del="${key}" data-id="${it.id}" aria-label="Remove" title="Remove (kept in Archived)">✕</button>`;
+  const addBtn = (key, label, extra) => `<button type="button" class="mn-add" data-add="${key}" ${extra || ''}>＋ ${label}</button>`;
+  const stat = (label, live, cls) => `<div class="mn-chip ${cls || ''}"><small>${label}</small><b data-live="${live}">${LIVE[live]()}</b></div>`;
+  const LIVE = {
+    owedIn: () => eur(owedSum('in'), 2), owedOut: () => eur(owedSum('out'), 2),
+    owedNet: () => sgn(owedSum('in') - owedSum('out')),
+    loansM: () => eur(loansM(), 2), loansLeft: () => eur(loansLeft(), 2), loansN: () => String(arr('loans').filter(l => loanInfo(l).left > 0).length),
+    owned: () => eur(ownedSum(), 2),
+    worth: () => sgn(cashNow() + ownedSum() + owedSum('in') - owedSum('out') - loansLeft()),
+    incM: () => eur(incomeM(), 2), incY: () => eur(incomeM() * 12, 2),
+    billsM: () => eur(monthlyBills(), 2), billsY: () => eur(yearlyBills(), 2),
+    leftM: () => sgn(incomeM() - monthlyBills() - loansM()),
+    loan: (id) => { const l = arr('loans').find(x => x.id === id); if(!l) return ''; const f = loanInfo(l);
+      return `<div class="mn-bar ${f.left ? '' : 'done'}"><i style="width:${f.done.toFixed(1)}%"></i></div>
+        <div class="mn-loanrow"><span>Payments made</span><span class="mn-step"><button type="button" data-pay="-1" data-id="${id}" aria-label="One payment less">−</button><b>${f.paid}${f.months ? ' of ' + f.months : ''}</b><button type="button" data-pay="1" data-id="${id}" aria-label="One payment more">+</button></span></div>
+        ${f.manual ? `<div class="mn-loanrow"><span></span><button type="button" class="mn-link" data-pay="auto" data-id="${id}">Count from the first payment month again</button></div>` : ''}
+        <div class="mn-loanrow"><span>Still to pay</span><b>${eur(f.toPay, 2)}</b></div>
+        <div class="mn-loanrow"><span>Months left</span><b>${f.left}${f.ends ? ' · last ' + f.ends : ''}</b></div>
+        ${f.months && f.pay ? `<div class="mn-loanrow"><span>Total of all payments</span><b>${eur(f.total, 2)}</b></div>` : ''}
+        ${num(l.amount) && f.total > num(l.amount) + 0.5 ? `<div class="mn-loanrow"><span>Interest / fees</span><b class="mn-neg">${eur(f.total - num(l.amount), 2)}</b></div>` : ''}`; },
+  };
+  // ---- the two formula boxes: a small sheet (A = label, B = value) run through the Business spreadsheet engine,
+  //      so =B1+B2, =SUM(B1:B5), IF, ROUND…, ='Section 2'!B3 and =ETRACKER() / =SAVINGS() all work
+  function calcSheet(k){ const c = calc(k), cells = {}; c.rows.forEach((r, i) => { if(r.label) cells['A' + (i + 1)] = r.label; if(String(r.val).trim() !== '') cells['B' + (i + 1)] = String(r.val); }); return { rows: Math.max(1, c.rows.length), cols: 2, cells }; }
+  function calcShown(k){ const sh = calcSheet(k), memo = new Map(); return calc(k).rows.map((r, i) => String(r.val).trim() === '' ? '' : sheetShown(sh, 'B' + (i + 1), memo)); }
+  function paintCalc(k){
+    const shown = calcShown(k);
+    root.querySelectorAll(`.mn-in[data-key="${k}"][data-f="val"]`).forEach(el => { const i = calc(k).rows.findIndex(r => r.id === el.dataset.id); if(document.activeElement !== el) el.value = shown[i] == null ? '' : shown[i]; el.classList.toggle('err', /^#/.test(shown[i] || '')); });
+  }
+  const card = (title, body, cls) => `<div class="mn-card ${cls || ''}"><h3>${title}</h3>${body}</div>`;
+  function tabHtml(){
+    const m = M();
+    if(tab === 'owed'){
+      const part = (dir, title, who) => card(title + `<span class="mn-stat"><b data-live="${dir === 'in' ? 'owedIn' : 'owedOut'}">${LIVE[dir === 'in' ? 'owedIn' : 'owedOut']()}</b></span>`,
+        `<div class="mn-items">${arr('owed').filter(o => (o.dir || 'in') === dir).map(o => `<div class="mn-item c3">${inp('owed', o, 'name', who)}${inp('owed', o, 'amount', '€', 'num', 'amt')}${inp('owed', o, 'note', 'What for', '', 'note')}${del('owed', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('owed', 'Add', `data-dir="${dir}"`)}`);
+      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Owed to me', 'owedIn', 'pos')}${stat('I owe', 'owedOut', 'neg')}${stat('Difference', 'owedNet')}</div></div>
+        ${part('in', 'Owed to me', 'Who owes you')}${part('out', 'I owe', 'Who you owe')}`;
+    }
+    if(tab === 'loans'){
+      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Paying each month', 'loansM')}${stat('Still to pay', 'loansLeft', 'neg')}${stat('Loans running', 'loansN')}</div></div>
+        ${arr('loans').map(l => card(`<input class="mn-in mn-title" data-key="loans" data-id="${l.id}" data-f="name" placeholder="Loan name" value="${esc(l.name || '')}">${del('loans', l)}`,
+          `<div class="mn-loanf"><label>Borrowed${inp('loans', l, 'amount', '€', 'num')}</label><label>Each month${inp('loans', l, 'payment', '€', 'num')}</label>
+           <label>Months${inp('loans', l, 'months', 'e.g. 36', 'num')}</label><label>First payment${inp('loans', l, 'start', 'YYYY-MM', 'month')}</label></div>
+           <div data-live="loan" data-id="${l.id}">${LIVE.loan(l.id)}</div>`, 'mn-loan')).join('')}
+        <div class="mn-card wide mn-addcard">${addBtn('loans', 'Add a loan')}</div>`;
+    }
+    if(tab === 'owned'){
+      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Everything you own', 'owned', 'pos')}${stat('Net worth', 'worth')}</div>
+          <div class="mn-sub">Net worth = wallet + savings + what you own + owed to you − what you owe − loans still to pay</div></div>
+        ${card('What you own', `<div class="mn-items">${arr('owned').map(o => `<div class="mn-item">${inp('owned', o, 'name', 'e.g. Car, house, watch')}${inp('owned', o, 'value', 'Worth €', 'num', 'amt')}${del('owned', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('owned', 'Add')}`, 'wide')}`;
+    }
+    if(tab === 'income'){
+      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Each month', 'incM', 'pos')}${stat('Each year', 'incY', 'pos')}${stat('Left each month', 'leftM')}</div>
+          <div class="mn-sub">Left each month = income − monthly expenses − loan payments</div></div>
+        ${card('Monthly income', `<div class="mn-items">${arr('income').map(o => `<div class="mn-item">${inp('income', o, 'name', 'e.g. Salary, rent from flat')}${inp('income', o, 'amount', '€ a month', 'num', 'amt')}${del('income', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('income', 'Add')}`, 'wide')}`;
+    }
+    if(tab === 'bills'){
+      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('A month', 'billsM', 'neg')}${stat('A year', 'billsY', 'neg')}${stat('Left each month', 'leftM')}</div>
+          <div class="mn-sub">Yearly ones count as 1/12 a month. Left each month = income − these − loan payments</div></div>
+        ${card('Monthly and yearly expenses', `<div class="mn-items">${arr('bills').map(o => `<div class="mn-item c3">${inp('bills', o, 'name', 'e.g. Rent, insurance, phone')}${inp('bills', o, 'amount', '€', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>Monthly</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>Yearly</option></select>${del('bills', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('bills', 'Add')}`, 'wide')}`;
+    }
+    if(tab === 'other'){
+      const box = (k) => { const c = calc(k);
+        return card(`<input class="mn-in mn-title" data-key="${k}" data-id="_name" data-f="name" value="${esc(c.name)}" placeholder="Name">`,
+          `<div class="mn-items">${c.rows.map((r, i) => `<div class="mn-item calc"><span class="mn-ref">B${i + 1}</span>${inp(k, r, 'label', 'Label')}${inp(k, r, 'val', 'Number or =formula', '', 'amt val')}${del(k + '.rows', r)}</div>`).join('')}</div>
+           <div class="mn-calcfoot">${addBtn(k, 'Row')}</div>`, 'mn-calc'); };
+      return `${card('Notes', `<textarea class="mn-in mn-notes" data-key="_notes" data-f="notes" placeholder="Type anything here…">${esc(m.notes || '')}</textarea>`, 'wide')}
+        ${box('calc1')}${box('calc2')}
+        <div class="mn-hint wide">Formulas work like the Business spreadsheets: <code>=B1+B2</code>, <code>=SUM(B1:B4)</code>, <code>=B1*12</code>, <code>=ROUND(B2/3,2)</code>, a Business section's cell <code>='Section 2'!B3</code>, or <code>=ETRACKER()</code> / <code>=SAVINGS()</code> for the trackers' totals.</div>`;
+    }
+    return '';
+  }
+  function render(){
+    page.classList.toggle('mn-scroll', tab !== 'overview');
+    if(tab === 'overview'){ renderOverview(); return; }
+    root.innerHTML = topBar('') + `<div class="mn-grid mn-tabgrid">${tabHtml()}</div>`;
+    if(tab === 'other'){ paintCalc('calc1'); paintCalc('calc2'); grow(root.querySelector('.mn-notes')); }
+  }
+  const grow = (ta) => { if(!ta) return; ta.style.height = 'auto'; ta.style.height = Math.max(90, ta.scrollHeight + 2) + 'px'; };
+  function refreshLive(){ root.querySelectorAll('[data-live]').forEach(el => { const f = LIVE[el.dataset.live]; if(f){ const h = f(el.dataset.id); if(el.innerHTML !== h) el.innerHTML = h; } }); }
+  let saveT = 0; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => saveTasks(), 500); };
+  function findItem(key, id){
+    if(key === '_notes') return M();
+    if(key === 'calc1' || key === 'calc2') return id === '_name' ? calc(key) : calc(key).rows.find(r => r.id === id);
+    return arr(key).find(x => x.id === id);
+  }
+  root.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-f]'); if(!el || !root.contains(el)) return;
+    const it = findItem(el.dataset.key, el.dataset.id); if(!it) return;
+    it[el.dataset.f] = el.value;
+    if(el.dataset.key === 'loans' && (el.dataset.f === 'start')) delete it.paid;
+    if(el.classList.contains('mn-notes')) grow(el);
+    if(el.dataset.key === 'calc1' || el.dataset.key === 'calc2') paintCalc(el.dataset.key);
+    refreshLive(); saveSoon();
+  });
+  root.addEventListener('change', (e) => { if(e.target.closest('[data-f]')){ clearTimeout(saveT); saveTasks(); } });
+  // formula boxes: the formula shows while you edit, the result otherwise
+  root.addEventListener('focusin', (e) => { const el = e.target; if(el.matches && el.matches('.mn-in.val')){ const it = findItem(el.dataset.key, el.dataset.id); if(it) el.value = it.val || ''; el.classList.remove('err'); } });
+  root.addEventListener('focusout', (e) => { const el = e.target; if(el.matches && el.matches('.mn-in.val')) setTimeout(() => paintCalc(el.dataset.key), 0); });
+  root.addEventListener('keydown', (e) => {
+    const el = e.target; if(e.key !== 'Enter' || !el.matches || !el.matches('input.mn-in')) return;
+    e.preventDefault(); const all = [...root.querySelectorAll(`input.mn-in[data-key="${el.dataset.key}"][data-f="${el.dataset.f}"]`)]; const nx = all[all.indexOf(el) + 1];
+    if(nx) nx.focus(); else el.blur();
+  });
+  function addTo(key, dir){
+    if(key === 'calc1' || key === 'calc2'){ const c = calc(key); if(c.rows.length >= 60) return; c.rows.push({ id: uid(), label: '', val: '' }); }
+    else { const it = { id: uid(), name: '' }; if(key === 'owed') it.dir = dir || 'in'; if(key === 'bills') it.freq = 'm'; arr(key).push(it); }
+    saveTasks(); render();
+    const list = key === 'owed' ? [...root.querySelectorAll(`.mn-in[data-key="owed"][data-f="name"]`)].filter(x => (findItem('owed', x.dataset.id) || {}).dir === (dir || 'in'))
+      : [...root.querySelectorAll(`.mn-in[data-key="${key}"][data-f="${key.startsWith('calc') ? 'label' : 'name'}"]`)];
+    const last = list.pop(); if(last) last.focus({ preventScroll: false });
+  }
+  function removeFrom(key, id){
+    const isCalc = key.endsWith('.rows'), ck = key.split('.')[0];
+    const list = isCalc ? calc(ck).rows : arr(key), pos = list.findIndex(x => x.id === id);
+    if(pos < 0) return;
+    const it = list[pos];
+    const empty = isCalc ? !String(it.label || '').trim() && !String(it.val || '').trim() : !Object.keys(it).some(f => f !== 'id' && f !== 'dir' && f !== 'freq' && String(it[f] == null ? '' : it[f]).trim());
+    if(!empty) archiveAdd('money', it, { key, at: pos });
+    list.splice(pos, 1); saveTasks(); render();
+  }
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tab], [data-add], [data-del], [data-pay]'); if(!t) return;
+    if(t.dataset.tab){ tab = t.dataset.tab; try{ localStorage.setItem('tpas2:money:tab', tab); }catch(er){} render(); page.scrollTop = 0; return; }
+    if(t.dataset.add){ addTo(t.dataset.add, t.dataset.dir); return; }
+    if(t.dataset.del){ removeFrom(t.dataset.del, t.dataset.id); return; }
+    if(t.dataset.pay){ const l = arr('loans').find(x => x.id === t.dataset.id); if(!l) return; const f = loanInfo(l);
+      if(t.dataset.pay === 'auto') delete l.paid; else l.paid = Math.max(0, Math.min(f.months || 9999, f.paid + Number(t.dataset.pay)));
+      saveTasks(); refreshLive(); render(); }
+  });
+  window.renderMoney = () => { if(!page.classList.contains('active')) return; const a = document.activeElement; if(a && root.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; render(); };
   const _ra = renderAll;   // keep the page current after syncs, undo and edits elsewhere
   renderAll = function(){ const r = _ra.apply(this, arguments); try{ window.renderMoney(); }catch(e){} return r; };
 })();

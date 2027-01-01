@@ -2327,7 +2327,7 @@
   .money-page .mn-in{ padding: 6px 9px; font-size: .88rem; border-radius: 9px; }
   .money-page .mn-item{ grid-template-columns: minmax(0, 1fr) 92px 26px; gap: 4px; }
   .money-page .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr) 26px; }
-  .money-page .mn-item.bill{ grid-template-columns: minmax(0, 1fr) 76px 52px 26px; }
+  .money-page .mn-item.bill{ grid-template-columns: 30px minmax(0, 1fr) 76px 52px 26px; }
   .money-page .mn-item.calc{ grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr) 26px; }
   .money-page .mn-x{ width: 26px; height: 26px; font-size: 12px; }
   .money-page .mn-add{ margin-top: 6px; padding: 5px 11px; font-size: .78rem; border-radius: 10px; }
@@ -2368,7 +2368,7 @@
     .money-page .mn-in{ font-size: 16px; padding: 6px 8px; }
     .money-page .mn-item{ grid-template-columns: minmax(0, 1fr) 96px 26px; }
     .money-page .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 84px minmax(0, .8fr) 26px; }
-    .money-page .mn-item.bill{ grid-template-columns: minmax(0, 1fr) 80px 58px 26px; }
+    .money-page .mn-item.bill{ grid-template-columns: 30px minmax(0, 1fr) 80px 58px 26px; }
     .money-page .mn-loanf{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .money-page .mn-tabgrid .mn-stat{ font-size: .68rem; }
     .mn-daily b{ font-size: 1rem; } .mn-daily > div:first-child b{ font-size: 1.12rem; }
@@ -2390,18 +2390,20 @@
   }
 
   /* ---- Money on ONE screen (on request): fixed grid areas, each card's list scrolls inside the card ---- */
-  html body .restaurants-page.money-page.active.mn-fit{ overflow: hidden; }
-  .money-page.mn-fit .mn-wrap{ flex: 1; min-height: 0; }
-  .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: 1; min-height: 0; padding-bottom: 0; gap: 8px; grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: max-content max-content minmax(0, 1fr);
-    grid-template-areas: "hero hero hero hero hero hero hero hero note note note note" "goal goal goal goal goal goal inc inc inc bill bill bill" "loan loan loan loan owed owed owed owed owed own own own"; }
+  html body .restaurants-page.money-page.active.mn-fit{ overflow-y: auto; }
+  .money-page.mn-fit .mn-wrap{ flex: none; max-width: none; }
+  body:has(#moneyPage.active) .wrap{ max-width: none; }
+  html body .restaurants-page.money-page.active.mn-fit{ max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
+  .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: none; padding-bottom: 90px; gap: 8px; grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas: "hero hero hero hero hero hero hero hero hero hero hero hero" "goal goal goal goal goal goal inc inc inc bill bill bill" "loan loan loan owed owed owed own own own note note note"; align-items: start; }
   .money-page.mn-fit .mn-tabgrid > .mn-card{ min-height: 0; display: flex; flex-direction: column; overflow: hidden; align-self: stretch; margin: 0; }
+  .money-page.mn-fit .mn-tabgrid > .a-hero{ align-self: start; }
   .money-page.mn-fit .mn-tabgrid > .a-hero{ grid-area: hero !important; } .money-page.mn-fit .mn-tabgrid > .a-note{ grid-area: note !important; } .money-page.mn-fit .mn-tabgrid > .a-goal{ grid-area: goal !important; }
   .money-page.mn-fit .mn-tabgrid > .a-inc{ grid-area: inc !important; } .money-page.mn-fit .mn-tabgrid > .a-bill{ grid-area: bill !important; } .money-page.mn-fit .mn-tabgrid > .a-loan{ grid-area: loan !important; }
   .money-page.mn-fit .mn-tabgrid > .a-owed{ grid-area: owed !important; } .money-page.mn-fit .mn-tabgrid > .a-own{ grid-area: own !important; }
   .money-page.mn-fit .mn-card > h3{ flex: none; }
-  .money-page.mn-fit .mn-tabgrid > .mn-card:not(.a-hero):not(.a-goal){ contain: size; }
-  .money-page.mn-fit .mn-body{ flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -6px; padding-right: 6px; }
+  .money-page.mn-fit .mn-body{ flex: 1; }
   .money-page.mn-fit .mn-notes{ min-height: 60px !important; height: auto !important; resize: none; margin-top: 6px; }
   .money-page .mn-foot code{ background: rgba(255,255,255,.08); border-radius: 5px; padding: 0 4px; color: var(--text); font-size: .95em; }
   .money-page.mn-fit .mn-top{ margin-bottom: 8px; }
@@ -2426,54 +2428,25 @@
   .money-page.mn-fit .mn-foot{ margin-top: 6px; font-size: .68rem; }
   @media (max-height: 760px) and (min-width: 761px){ .money-page.mn-fit .mn-math, .money-page.mn-fit .mn-goalcard .mn-line2.sm:first-of-type{ display: none; } .money-page.mn-fit .mn-hero .mn-big{ font-size: 1.7rem; } }
   @media (max-width: 1100px) and (min-width: 761px){
-    .money-page.mn-fit .mn-grid.mn-tabgrid{ grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: max-content max-content minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas: "hero hero hero hero note note" "goal goal goal goal goal goal" "inc inc bill bill own own" "loan loan loan owed owed owed"; } }
-  /* phones: everything in two columns, the small cards share the height that is left */
+    .money-page.mn-fit .mn-grid.mn-tabgrid{ grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto;
+      grid-template-areas: "hero hero hero hero hero hero" "goal goal goal goal goal goal" "inc inc inc bill bill bill" "loan loan loan owed owed owed" "own own own note note note"; } }
+  /* phones: one card per row, everything at normal size */
   @media (max-width: 760px){
-    .money-page.mn-fit .mn-top{ margin-bottom: 6px; } .money-page.mn-fit .mn-top h2{ font-size: 1.1rem; }
-    .money-page.mn-fit .mn-grid.mn-tabgrid{ gap: 6px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: max-content max-content minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas: "hero hero" "goal goal" "inc bill" "own loan" "owed note"; }
-    .money-page.mn-fit .mn-tabgrid > .mn-card{ padding: 8px 9px; border-radius: 14px; }
-    .money-page.mn-fit .mn-card h3{ font-size: .6rem; margin-bottom: 4px; flex-wrap: wrap; gap: 2px 6px; }
-    .money-page.mn-fit .mn-tabgrid .mn-stat{ font-size: .62rem; margin-left: 0; text-align: left; width: 100%; }
-    .money-page.mn-fit .mn-hero h3{ display: none; }
-    .money-page.mn-fit .mn-hero .mn-big{ font-size: 1.4rem; }
-    .money-page.mn-fit .mn-hero .mn-herorow{ display: flex; flex-direction: column; gap: 4px; }
-    .money-page.mn-fit .mn-hero .mn-chips{ margin-top: 0; gap: 3px; }
-    .money-page.mn-fit .mn-hero .mn-chip{ padding: 3px 4px; border-radius: 8px; } .money-page.mn-fit .mn-hero .mn-chip small{ font-size: .54rem; } .money-page.mn-fit .mn-hero .mn-chip b{ font-size: .64rem; }
-    .money-page.mn-fit .mn-goalcard{ column-gap: 8px; }
-    .money-page.mn-fit .mn-goalcard > h3{ display: none; }
-    .money-page.mn-fit .mn-goalf{ grid-template-columns: 1fr 1fr !important; gap: 4px !important; }
-    .money-page.mn-fit .mn-goalf label{ font-size: .56rem !important; }
-    .money-page.mn-fit .mn-goalcard .mn-line2{ font-size: .68rem; margin-top: 2px; } .money-page.mn-fit .mn-goalcard .mn-bar{ height: 5px; margin: 3px 0 2px; }
-    .money-page.mn-fit .mn-goalcard .mn-row{ font-size: .62rem; padding: 0; }
-    .money-page.mn-fit .mn-goalcard .mn-gB .mn-daily{ gap: 3px; }
-    .money-page.mn-fit .mn-daily > div{ padding: 4px 6px; border-radius: 8px; }
-    .money-page.mn-fit .mn-daily small{ font-size: .56rem; } .money-page.mn-fit .mn-daily b{ font-size: .8rem; } .money-page.mn-fit .mn-daily > div:first-child b{ font-size: 1rem; }
-    .money-page.mn-fit .mn-math, .money-page.mn-fit .mn-goalcard .mn-line2.sm, .money-page.mn-fit .mn-goalcard .mn-gB > .mn-bar, .money-page.mn-fit .mn-goalcard .mn-putin{ display: none; }
-    .money-page.mn-fit .mn-goalcard .mn-gB > .mn-bar:last-of-type{ display: block; }
+    .money-page.mn-fit .mn-grid.mn-tabgrid{ grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "goal" "inc" "bill" "loan" "owed" "own" "note"; }
     .money-page.mn-fit .mn-goalcard{ grid-template-columns: 1fr !important; }
-    .money-page.mn-fit .mn-goalcard .mn-gB{ grid-column: 1; grid-row: auto; }
-    .money-page.mn-fit .mn-goalcard .mn-gB .mn-daily{ grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4px; }
-    .money-page.mn-fit .mn-goalcard .mn-gB .mn-daily > div:first-child{ grid-column: auto; }
-    .money-page.mn-fit .mn-in{ padding: 4px 6px; border-radius: 7px; }
-    .money-page.mn-fit .mn-item, .money-page.mn-fit .mn-item.bill, .money-page.mn-fit .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 54px 20px; gap: 3px; }
-    .money-page.mn-fit .mn-item .mn-freq, .money-page.mn-fit .mn-item.c3 .note{ grid-column: 1 / 3; }
-    .money-page.mn-fit .mn-item.calc{ grid-template-columns: 14px minmax(0, 1fr) 54px 20px; } .money-page.mn-fit .mn-ref{ font-size: .54rem; }
-    .money-page.mn-fit .mn-x{ width: 20px; height: 20px; font-size: 10px; }
-    .money-page.mn-fit .mn-add{ margin-top: 4px; padding: 3px 8px; font-size: .68rem; }
-    .money-page.mn-fit .mn-foot{ display: none; }
-    .money-page.mn-fit .mn-subh{ font-size: .6rem; margin: 2px 0; }
-    .money-page.mn-fit .mn-loanf{ grid-template-columns: 1fr 1fr; gap: 3px; } .money-page.mn-fit .mn-loanf label{ font-size: .54rem; }
-    .money-page.mn-fit .mn-loanrow{ font-size: .62rem; } .money-page.mn-fit .mn-in.mn-title{ font-size: 16px; padding: 2px 4px; }
-    .money-page.mn-fit .mn-empty{ font-size: .66rem; }
+    .money-page.mn-fit .mn-goalcard > .mn-goalf, .money-page.mn-fit .mn-goalcard .mn-gA, .money-page.mn-fit .mn-goalcard .mn-gB{ grid-column: 1; grid-row: auto; }
+    .money-page.mn-fit .mn-goalcard .mn-gB .mn-daily{ margin-top: 8px; }
+    .money-page.mn-fit .mn-item.bill{ grid-template-columns: 30px minmax(0, 1fr) 80px 58px 26px; }
+    .money-page.mn-fit .mn-item.inc{ grid-template-columns: 30px minmax(0, 1fr) 90px 26px; }
+    .money-page.mn-fit .mn-item.calc{ grid-template-columns: 22px minmax(0, 1fr) 100px 26px; }
+    .money-page.mn-fit .mn-hero .mn-chips{ grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+
   /* income rows: € / £ button before the name; pounds count in euro (WISH_GBP_EUR) */
   .money-page .mn-item.inc{ grid-template-columns: 30px minmax(0, 1fr) minmax(0, .7fr) 24px; }
   .money-page .mn-cur{ height: 100%; min-height: 30px; border: 0; border-radius: 8px; background: rgba(255,255,255,.08); color: var(--text); font-weight: 700; cursor: pointer; padding: 0; }
   html[data-theme="light"] .money-page .mn-cur{ background: rgba(0,0,0,.06); }
   .money-page .mn-conv{ grid-column: 2 / -1; font-size: .68rem; color: var(--muted); margin: -2px 0 2px; text-align: right; padding-right: 30px; }
-  @media (max-width: 760px){ .money-page.mn-fit .mn-item.inc{ grid-template-columns: 22px minmax(0, 1fr) 50px 20px; } .money-page.mn-fit .mn-conv{ padding-right: 24px; font-size: .58rem; } }
   html[data-theme="light"] .mn-daily > div{ background: rgba(15,22,65,.05); }
   html[data-theme="light"] .mn-loanb{ border-color: rgba(15,22,65,.08); }
   /* one screen, no scrolling: the page fills the space under the header and the chart card takes what is left */
@@ -9889,8 +9862,8 @@ const uiSound = (() => {
     const monthsLeft = pay > 0 ? Math.ceil(left / pay - 1e-9) : 0;
     return { pay, left, toPay: left, monthsLeft, done: amt > 0 ? (amt - left) / amt * 100 : 0, ends: monthsLeft ? idxName(now + monthsLeft) : '' };
   }
-  const monthlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? num(b.amount) / 12 : num(b.amount)), 0);
-  const yearlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? num(b.amount) : num(b.amount) * 12), 0);
+  const monthlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? incEur(b) / 12 : incEur(b)), 0);
+  const yearlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? incEur(b) : incEur(b) * 12), 0);
   const incEur = (x) => num(x.amount) * (x.cur === 'GBP' ? WISH_GBP_EUR : 1);   // pound income counts in euro at the wishlist rate
   const incomeM = () => arr('income').reduce((n, x) => n + incEur(x), 0);
   const loansM = () => arr('loans').filter(l => loanInfo(l).left > 0).reduce((n, l) => n + Math.min(loanInfo(l).pay, loanInfo(l).left), 0);
@@ -9947,6 +9920,7 @@ const uiSound = (() => {
   }
   const LIVE = {
     budget: () => budgetHtml(),
+    billConv: (id) => { const x = arr('bills').find(o => o.id === id); return x && num(x.amount) ? '≈ ' + eur(incEur(x), 2) + (x.freq === 'y' ? ' a year' : ' a month') : ''; },
     incConv: (id) => { const x = arr('income').find(o => o.id === id); return x && num(x.amount) ? '≈ ' + eur(incEur(x), 2) + ' a month' : ''; },
     otherT: () => { const sh = calcSheet('calc1'), memo = new Map(); let t = 0; calc('calc1').rows.forEach((r, i) => { if(String(r.val).trim() === '') return; try{ const v = sheetCellValue(sh, 'B' + (i + 1), new Set(), memo); if(typeof v === 'number') t += v; }catch(e){} }); return eur(t, 2); },
     owedIn: () => eur(owedSum('in'), 2), owedOut: () => eur(owedSum('out'), 2),
@@ -9971,6 +9945,7 @@ const uiSound = (() => {
   }
   const card = (title, body, cls) => `<div class="mn-card ${cls || ''}"><h3>${title}</h3>${body}</div>`;
   const head = (title, live, cls) => `${title}<span class="mn-stat">${live.map(([l, k, c, u]) => `${l ? l + ' ' : ''}<b class="${c || ''}" data-live="${k}">${LIVE[k]()}</b>${u || ''}`).join(' · ')}</span>`;
+  const curBtn = (list, o) => `<button type="button" class="mn-cur" data-cur="${o.id}" data-list="${list}" title="Switch € / £">${o.cur === 'GBP' ? '£' : '€'}</button>`;
   const rows = (key, list, make) => `<div class="mn-items">${list.map(make).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>`;
   function sectionsHtml(){
     const m = M();
@@ -9984,9 +9959,9 @@ const uiSound = (() => {
         ${addBtn(k, 'Row')}</div>`; };
     return `
       <div class="mn-card s4 a-inc">${'<h3>' + head('Income', [['', 'incM', 'mn-pos', '/mo'], ['', 'incY', '', '/yr']]) + '</h3>'}<div class="mn-body">
-        ${rows('income', arr('income'), o => `<div class="mn-item inc"><button type="button" class="mn-cur" data-cur="${o.id}" title="Switch € / £">${o.cur === 'GBP' ? '£' : '€'}</button>${inp('income', o, 'name', 'e.g. Salary')}${inp('income', o, 'amount', 'a month', 'num', 'amt')}${del('income', o)}${o.cur === 'GBP' ? `<div class="mn-conv" data-live="incConv" data-id="${o.id}">${LIVE.incConv(o.id)}</div>` : ''}</div>`)}${addBtn('income', 'Add')}</div></div>
+        ${rows('income', arr('income'), o => `<div class="mn-item inc">${curBtn('income', o)}${inp('income', o, 'name', 'e.g. Salary')}${inp('income', o, 'amount', 'a month', 'num', 'amt')}${del('income', o)}${o.cur === 'GBP' ? `<div class="mn-conv" data-live="incConv" data-id="${o.id}">${LIVE.incConv(o.id)}</div>` : ''}</div>`)}${addBtn('income', 'Add')}</div></div>
       <div class="mn-card s4 a-bill">${'<h3>' + head('Monthly / yearly expenses', [['', 'billsM', 'mn-neg', '/mo'], ['', 'billsY', '', '/yr']]) + '</h3>'}<div class="mn-body">
-        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', '€', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}</div>`)}${addBtn('bills', 'Add')}
+        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${curBtn('bills', o)}${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', 'amount', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}${o.cur === 'GBP' ? `<div class="mn-conv" data-live="billConv" data-id="${o.id}">${LIVE.billConv(o.id)}</div>` : ''}</div>`)}${addBtn('bills', 'Add')}
         <div class="mn-foot">Yearly ones count as ÷ 12 a month. Left each month after income, these and loans: <b data-live="leftM">${LIVE.leftM()}</b></div></div></div>
       <div class="mn-card s4 a-own">${'<h3>' + head('Owned', [['', 'owned', 'mn-pos']]) + '</h3>'}<div class="mn-body">
         ${rows('owned', arr('owned'), o => `<div class="mn-item">${inp('owned', o, 'name', 'e.g. Car, house')}${inp('owned', o, 'value', 'Worth €', 'num', 'amt')}${del('owned', o)}</div>`)}${addBtn('owned', 'Add')}</div></div>
@@ -10010,7 +9985,7 @@ const uiSound = (() => {
     paintCalc('calc1'); if(!fitMode()) grow(root.querySelector('.mn-notes'));
     page.scrollTop = keep;
   }
-  const fitMode = () => page.classList.contains('mn-fit');   // one screen: the notes box fills its card instead of growing
+  const fitMode = () => false;   // the one-screen layout was turned off on request: the notes box grows again   // one screen: the notes box fills its card instead of growing
   const grow = (ta) => { if(fitMode()) return; if(!ta) return; ta.style.height = 'auto'; ta.style.height = Math.max(90, ta.scrollHeight + 2) + 'px'; };
   function refreshLive(){ root.querySelectorAll('[data-live]').forEach(el => { const f = LIVE[el.dataset.live]; if(f){ const h = f(el.dataset.id); if(el.innerHTML !== h) el.innerHTML = h; } }); }
   let saveT = 0; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => saveTasks(), 500); };
@@ -10057,7 +10032,7 @@ const uiSound = (() => {
   }
   root.addEventListener('click', (e) => {
     const t = e.target.closest('[data-tab], [data-add], [data-del], [data-pay], [data-cur]'); if(!t) return;
-    if(t.dataset.cur){ const x = arr('income').find(o => o.id === t.dataset.cur); if(!x) return; if(x.cur === 'GBP') delete x.cur; else x.cur = 'GBP'; saveTasks(); render(); return; }
+    if(t.dataset.cur){ const x = arr(t.dataset.list || 'income').find(o => o.id === t.dataset.cur); if(!x) return; if(x.cur === 'GBP') delete x.cur; else x.cur = 'GBP'; saveTasks(); render(); return; }
     if(t.dataset.add){ addTo(t.dataset.add, t.dataset.dir); return; }
     if(t.dataset.del){ removeFrom(t.dataset.del, t.dataset.id); return; }
     if(t.dataset.pay){ const l = arr('loans').find(x => x.id === t.dataset.id); if(!l) return; const f = loanInfo(l);

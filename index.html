@@ -2249,6 +2249,57 @@
   .mn-empty{ color: var(--text-dim); font-size: .88rem; padding: 6px 0; }
   .mn-links{ display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   @media (max-width: 760px){ .mn-card, .mn-card.third{ grid-column: 1 / -1; } .mn-grid{ gap: 12px; } }
+  /* one screen, no scrolling: the page fills the space under the header and the chart card takes what is left */
+  html body .restaurants-page.money-page.active{ display: flex; flex-direction: column; padding: 6px 14px 12px; overflow: hidden; }
+  .money-page .mn-wrap{ flex: 1; min-height: 0; width: 100%; padding: 0; display: flex; flex-direction: column; }
+  .money-page .mn-top{ margin: 0 0 10px; flex: 0 0 auto; }
+  .money-page .mn-grid{ flex: 1; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; }
+  .money-page .mn-card{ padding: 14px 16px 12px; }
+  .money-page .mn-card.mn-chartcard{ display: flex; flex-direction: column; min-height: 0; }
+  .money-page .mn-chart{ flex: 1; min-height: 80px; height: auto; padding-top: 14px; }
+  .money-page .mn-chips{ margin-top: 10px; }
+  .money-page .mn-big{ font-size: clamp(1.9rem, 5vw, 2.8rem); }
+  @media (max-width: 760px){
+    .money-page .mn-card{ grid-column: span 6; }
+    .money-page .mn-card.wide{ grid-column: 1 / -1; }
+    .money-page .mn-top h2{ font-size: 1.25rem; }
+    .money-page .mn-month button{ width: 26px; height: 26px; }
+    .money-page .mn-month span{ min-width: 0; font-size: .82rem; }
+    .money-page .mn-card{ padding: 11px 12px 10px; border-radius: 16px; }
+    .money-page .mn-card h3{ font-size: .64rem; margin-bottom: 6px; flex-wrap: wrap; gap: 4px; }
+    .money-page .mn-card h3 .mn-edit{ padding: 2px 8px; font-size: .64rem; }
+    .money-page .mn-big{ font-size: 1.85rem; }
+    .money-page .mn-sub{ font-size: .72rem; margin-top: 2px; }
+    .money-page .mn-mid{ font-size: 1.1rem; }
+    .money-page .mn-chips{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+    .money-page .mn-chip{ min-width: 0; padding: 6px 7px; border-radius: 10px; }
+    .money-page .mn-chip small{ font-size: .6rem; }
+    .money-page .mn-chip b{ font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .money-page .mn-row{ font-size: .7rem; padding: 1px 0; gap: 4px; }
+    .money-page .mn-bar{ height: 8px; margin: 7px 0 5px; }
+    .money-page .mn-flex{ flex-direction: column; align-items: flex-start; gap: 6px; }
+    .money-page .mn-flex > .mn-fill{ width: 100%; }
+    .money-page .mn-ring{ display: none; }
+    .money-page .mn-chart{ gap: 5px; padding-top: 12px; }
+    .money-page .mn-col .mn-v{ font-size: .56rem; }
+    .money-page .mn-col .mn-m{ font-size: .66rem; }
+    .money-page .mn-chartcard > .mn-row{ margin-top: 4px !important; }
+  }
+  @media (min-width: 761px){ .money-page .mn-gbar{ display: none; }
+    .money-page .mn-herorow{ display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .money-page .mn-herorow .mn-chips{ margin-top: 0; } }
+  .money-page .mn-stat{ margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .78rem; white-space: nowrap; }
+  .money-page .mn-stat b{ color: var(--text); font-weight: 700; }
+  .money-page .mn-stat b.mn-neg{ color: var(--danger, #e5484d); } .money-page .mn-stat b.mn-pos{ color: var(--success, #4fd1a5); }
+  .money-page .mn-top{ flex-wrap: nowrap; }
+  @media (max-height: 820px) and (min-width: 761px){ .money-page .mn-ring{ width: 84px; height: 84px; } .money-page .mn-ring > div{ width: 64px; height: 64px; font-size: .95rem; } .money-page .mn-big{ font-size: 2.2rem; } }
+  @media (max-width: 760px) and (max-height: 720px){ .money-page .mn-hero .mn-sub{ display: none; } .money-page .mn-big{ font-size: 1.55rem; } .money-page .mn-top{ margin-bottom: 6px; } .money-page .mn-grid{ gap: 8px; } }
+  @media (max-width: 760px){ .money-page .mn-stat{ font-size: .62rem; }
+    .money-page .mn-month{ padding: 2px; gap: 2px; } .money-page .mn-month .mn-now{ padding: 0 8px; font-size: .7rem; } }
+  @media (max-width: 760px) and (max-height: 720px){ .money-page .mn-inout, .money-page .mn-stat{ display: none; } .money-page .mn-chart{ min-height: 70px; } }
+  @media (max-width: 360px){ .money-page .mn-inout{ display: none; } .money-page .mn-top h2{ font-size: 1.1rem; } }
+  @media (max-width: 760px) and (max-height: 600px){ .money-page .mn-col .mn-v, .money-page .mn-line span{ display: none; } .money-page .mn-chart{ min-height: 56px; padding-top: 4px; } .money-page .mn-card h3{ margin-bottom: 2px; } }
+  @media (max-width: 360px){ .money-page .mn-chip{ padding: 5px 5px; } .money-page .mn-chip b{ font-size: .68rem; } .money-page .mn-chips{ gap: 4px; } }
   @media (max-width: 420px){ .mn-chips{ display: grid; grid-template-columns: 1fr 1fr; } .mn-chip{ min-width: 0; } .mn-card{ padding: 16px 14px 14px; border-radius: 18px; } .mn-chart{ gap: 6px; height: 140px; } .mn-ring{ width: 96px; height: 96px; } .mn-ring > div{ width: 74px; height: 74px; font-size: 1rem; } .mn-month span{ min-width: 96px; } }
   html[data-theme="light"] .mn-card{ background: #fff; border-color: rgba(15,22,65,.1); box-shadow: 0 14px 34px -26px rgba(15,22,65,.35); }
   html[data-theme="light"] .mn-hero{ background: linear-gradient(135deg, #3d7be0, #5b93ec); color: #fff; border-color: transparent; }
@@ -9521,7 +9572,6 @@ const uiSound = (() => {
     const vals = months.map(k => spend(main, k)), top = Math.max(budget || 0, ...vals, 1);
     const avg = vals.filter(v => v > 0).reduce((a, b) => a + b, 0) / Math.max(1, vals.filter(v => v > 0).length);
     const prev = vals[4], diff = spent - prev;
-    const recent = main.filter(e => e.month === key).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 6);
     const sIn = inc(sav, key), sOut = spend(sav, key);
     const gp = goal ? Math.max(0, Math.min(100, s.balance / goal * 100)) : 0;
     const bar = (p, cls) => `<div class="mn-bar ${cls || ''}"><i style="width:${p.toFixed(1)}%"></i></div>`;
@@ -9529,18 +9579,18 @@ const uiSound = (() => {
 
     root.innerHTML = `
       <div class="mn-top"><h2>Money</h2>
-        <div class="mn-month"><button type="button" data-mn="prev" aria-label="Previous month">‹</button><span>${mname(key)}</span><button type="button" data-mn="next" aria-label="Next month">›</button>${isNow ? '' : '<button type="button" class="mn-now" data-mn="now">This month</button>'}</div>
+        <div class="mn-month"><button type="button" data-mn="prev" aria-label="Previous month">‹</button><span>${mname(key)}</span><button type="button" data-mn="next" aria-label="Next month">›</button>${isNow ? '' : '<button type="button" class="mn-now" data-mn="now" title="Back to this month">Now</button>'}</div>
       </div>
       <div class="mn-grid">
         <div class="mn-card wide mn-hero">
           <h3>All your money${isNow ? '' : ' · end of ' + mname(key, true)}</h3>
-          <div class="mn-big ${total < 0 ? 'mn-neg' : ''}">${sgn(total)}</div>
-          <div class="mn-sub">${wName} and ${sName} together</div>
+          <div class="mn-herorow"><div><div class="mn-big ${total < 0 ? 'mn-neg' : ''}">${sgn(total)}</div>
+          <div class="mn-sub">${wName} and ${sName} together</div></div>
           <div class="mn-chips">
             <div class="mn-chip"><small>${wName}</small><b>${sgn(w.balance)}</b></div>
             ${hasRev ? `<div class="mn-chip"><small>Cash</small><b>${sgn(w.balance - rev)}</b></div><div class="mn-chip"><small>Revolut</small><b>${sgn(rev)}</b></div>` : ''}
             <div class="mn-chip"><small>${sName}</small><b>${sgn(s.balance)}</b></div>
-          </div>
+          </div></div>
         </div>
 
         <div class="mn-card">
@@ -9563,31 +9613,23 @@ const uiSound = (() => {
             ${goal ? `<div class="mn-ring" style="--p:${gp.toFixed(1)}"><div>${Math.round(gp)}%<small>of goal</small></div></div>` : ''}
             <div class="mn-fill">
               <div class="mn-mid ${s.balance < 0 ? 'mn-neg' : ''}">${sgn(s.balance)}</div>
-              <div class="mn-sub">${goal ? (s.balance >= goal ? 'Goal reached 🎉' : eur(goal - s.balance) + ' to go to ' + eur(goal)) : 'saved so far'}</div>
-              <div class="mn-row" style="margin-top:8px"><span>Put in this month</span><b class="mn-pos">+${eur(sIn)}</b></div>
-              <div class="mn-row"><span>Taken out this month</span><b class="mn-neg">−${eur(sOut)}</b></div>
+              <div class="mn-sub">${goal ? (s.balance >= goal ? 'Goal reached 🎉' : Math.round(gp) + '% · ' + eur(goal - s.balance) + ' to go') : 'saved so far'}</div>
+              ${goal ? bar(gp, 'mn-gbar') : ''}
+              <div class="mn-row mn-inout" style="margin-top:8px"><span>Put in this month</span><b class="mn-pos">+${eur(sIn)}</b></div>
+              <div class="mn-row mn-inout"><span>Taken out this month</span><b class="mn-neg">−${eur(sOut)}</b></div>
             </div>
           </div>
         </div>
 
-        <div class="mn-card wide">
-          <h3>Spending · last 6 months</h3>
+        <div class="mn-card wide mn-chartcard">
+          <h3>Spending · last 6 months<span class="mn-stat">Avg <b>${eur(avg)}</b> · vs ${mname(months[4], true)} <b class="${diff > 0 ? 'mn-neg' : 'mn-pos'}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${eur(diff)}</b></span></h3>
           <div class="mn-chart">
             ${budget ? `<div class="mn-line" data-r="${(budget / top).toFixed(4)}"><span>Budget ${eur(budget)}</span></div>` : ''}
             ${months.map((k, i) => `<div class="mn-col${k === key ? ' cur' : ''}${budget && vals[i] > budget ? ' over' : ''}" data-mk="${k}" title="${mname(k)}: ${eur(vals[i], 2)}">
               <div class="mn-v">${vals[i] ? eur(vals[i]) : ''}</div><div class="mn-b" style="height:calc((100% - 40px) * ${(vals[i] / top).toFixed(3)})"></div><div class="mn-m">${mname(k, true)}</div></div>`).join('')}
           </div>
-          <div class="mn-row" style="margin-top:10px"><span>Average a month</span><b>${eur(avg)}</b></div>
-          <div class="mn-row"><span>Compared with ${mname(months[4], true)}</span><b class="${diff > 0 ? 'mn-neg' : 'mn-pos'}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${eur(diff)}</b></div>
         </div>
 
-        <div class="mn-card wide">
-          <h3>Latest in ${wName} · ${mname(key, true)}</h3>
-          ${recent.length ? `<ul class="mn-list">${recent.map(e => `<li><span class="mn-ico">${icon(e)}</span><span class="mn-d"><b>${esc(e.desc)}</b><small>${e.createdAt ? new Date(e.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}${e.revolut ? ' · Revolut' : ''}${e.type === 'transfer' ? ' · ' + trText(e) : ''}</small></span>
-            <span class="mn-a ${e.type === 'income' ? 'mn-pos' : ''}">${e.type === 'income' ? '+' : e.type === 'expense' ? '−' : ''}${eur(Number(e.amount) || 0, 2)}</span></li>`).join('')}</ul>`
-            : '<div class="mn-empty">Nothing added this month yet.</div>'}
-          <div class="mn-links"><button type="button" class="mn-edit" data-mn="open">Open ${wName}</button><button type="button" class="mn-edit" data-mn="opens">Open ${sName}</button></div>
-        </div>
       </div>`;
     requestAnimationFrame(placeLine);
   }

@@ -2137,7 +2137,8 @@
   html:not([data-theme="light"]) .dash-added{ text-shadow: 0 1px 6px rgba(8,12,22,.8); }
   #page-list > .dash-embed .dash-added{ margin-bottom: 8px; }
   #page-list > .dash-cards-host{ color: var(--text); margin: 4px 0 10px; }
-  #page-list > .dash-cards-host .dash-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  #page-list > .dash-cards-host .dash-cards{ grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  @media (max-width: 640px){ #page-list > .dash-cards-host{ display: none; } }   /* phones: nothing left in it (Habits and the strip are hidden there) */
   #page-list > .dash-cards-host .dash-card{ min-height: 0; }
   @media (max-width: 600px){ #page-list > .dash-cards-host .dash-cards{ grid-template-columns: 1fr; } #page-list > .dash-cards-host .dash-week{ grid-template-columns: repeat(7, minmax(0, 1fr)); } }
   @media (min-width: 1000px){
@@ -9277,7 +9278,7 @@ const uiSound = (() => {
       html += `<div class="dash-ask"><input id="dashAskInput" placeholder="Type your day in one sentence" autocomplete="off"><button type="button" id="dashAskBtn">Add</button></div>
         <div class="dash-added">${lastAdded ? `Added ${lastAdded.length} thing${lastAdded.length > 1 ? 's' : ''} to your calendar.<a id="dashUndo">Undo</a>` : ''}</div><div class="dash-bubbles"></div>
         <div class="dash-space"></div>`;
-      cardsHost.innerHTML = `<div class="dash-cards">${waterCard()}${habitsCard()}</div>${weekStrip(14)}`;
+      cardsHost.innerHTML = `<div class="dash-cards">${habitsCard()}</div>${weekStrip(14)}`;   // Water card removed on request (data.dash.water kept)
     } else if(view === 'week'){
       // a month calendar in the glass style: Monday first, dots = open items, tap a day to see / tick / add its items
       const y = calMonth.getFullYear(), mo = calMonth.getMonth(), tk = today();

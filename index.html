@@ -2258,6 +2258,11 @@
   .money-page.mn-scroll .mn-wrap{ flex: none; }
   .money-page.mn-scroll .mn-grid{ flex: none; grid-template-rows: none; padding-bottom: 80px; }
   .mn-tabgrid .mn-card{ align-self: start; }
+  .money-page.mn-scroll .mn-card.mn-chartcard{ align-self: stretch; }
+  .money-page.mn-scroll .mn-chart{ flex: none; height: 190px; }
+  .mn-sec{ grid-column: 1 / -1; margin: 14px 2px -2px; }
+  .mn-sec h2{ margin: 0; font: 700 1.15rem -apple-system, system-ui, sans-serif; letter-spacing: -.01em; }
+  @media (max-width: 760px){ .money-page.mn-scroll .mn-chart{ height: 150px; } .mn-sec{ margin-top: 10px; } .mn-sec h2{ font-size: 1.02rem; } }
   .mn-sumcard .mn-chips{ margin-top: 0; }
   .mn-sumcard .mn-sub{ margin-top: 8px; }
   .mn-chip.pos b{ color: var(--success, #4fd1a5); } .mn-chip.neg b{ color: var(--danger, #e5484d); }
@@ -2310,6 +2315,70 @@
   html[data-theme="light"] .mn-tabs button{ background: #fff; border-color: rgba(15,22,65,.12); }
   html[data-theme="light"] .mn-tabs button.on{ background: #3d7be0; color: #fff; border-color: #3d7be0; }
   html[data-theme="light"] .mn-hint code{ background: rgba(15,22,65,.06); }
+
+  /* Money on one page, packed (Jan 2027): 12-column grid, s4 / s6 cards, totals in the headings */
+  .money-page .mn-tabgrid{ gap: 10px; }
+  .money-page .mn-tabgrid .mn-card.s4{ grid-column: span 4; }
+  .money-page .mn-tabgrid .mn-card.s6{ grid-column: span 6; }
+  .money-page .mn-tabgrid .mn-card{ padding: 12px 14px 12px; }
+  .money-page .mn-tabgrid .mn-card h3{ margin-bottom: 8px; gap: 6px; }
+  .money-page .mn-tabgrid .mn-stat{ font-size: .76rem; white-space: normal; text-align: right; }
+  .money-page .mn-items{ gap: 4px; }
+  .money-page .mn-in{ padding: 6px 9px; font-size: .88rem; border-radius: 9px; }
+  .money-page .mn-item{ grid-template-columns: minmax(0, 1fr) 92px 26px; gap: 4px; }
+  .money-page .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr) 26px; }
+  .money-page .mn-item.bill{ grid-template-columns: minmax(0, 1fr) 76px 52px 26px; }
+  .money-page .mn-item.calc{ grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr) 26px; }
+  .money-page .mn-x{ width: 26px; height: 26px; font-size: 12px; }
+  .money-page .mn-add{ margin-top: 6px; padding: 5px 11px; font-size: .78rem; border-radius: 10px; }
+  .money-page .mn-empty{ font-size: .8rem; padding: 2px 0; }
+  .mn-foot{ margin-top: 8px; font-size: .72rem; color: var(--text-dim); line-height: 1.4; }
+  .mn-foot b{ color: var(--text); }
+  .mn-subh{ font-size: .72rem; color: var(--text-dim); font-weight: 600; margin: 4px 0 4px; }
+  .mn-subh + .mn-items{ margin-bottom: 0; }
+  .mn-loanb{ padding: 8px 0; border-top: 1px solid rgba(255,255,255,.07); }
+  .mn-loanb:first-of-type{ border-top: 0; padding-top: 0; }
+  .mn-loanh{ display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+  .money-page .mn-loanf{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .money-page .mn-loanf label{ font-size: .66rem; gap: 2px; }
+  .money-page .mn-loanb .mn-bar{ height: 7px; margin: 8px 0 4px; }
+  .money-page .mn-loanrow{ font-size: .8rem; padding: 1px 0; flex-wrap: wrap; }
+  .money-page .mn-loanrow.sm{ font-size: .72rem; color: var(--text-dim); }
+  .money-page .mn-step{ gap: 6px; } .money-page .mn-step button{ width: 24px; height: 24px; font-size: 13px; }
+  .mn-goalcard .mn-goalf{ display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin-bottom: 8px; }
+  .mn-goalcard .mn-goalf label{ display: flex; flex-direction: column; gap: 2px; font-size: .66rem; color: var(--text-dim); }
+  .mn-line2{ display: flex; justify-content: space-between; gap: 8px; font-size: .84rem; margin-top: 4px; }
+  .mn-line2 span{ color: var(--text-dim); } .mn-line2 span b{ color: var(--text); }
+  .mn-line2.sm{ font-size: .74rem; margin-top: 6px; }
+  .money-page .mn-goalcard .mn-bar{ height: 8px; margin: 5px 0 4px; }
+  .mn-daily{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 2px; }
+  .mn-daily > div{ background: rgba(255,255,255,.07); border-radius: 12px; padding: 7px 10px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .mn-daily small{ font-size: .66rem; color: var(--text-dim); }
+  .mn-daily b{ font-size: 1.12rem; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mn-daily > div:first-child b{ font-size: 1.3rem; }
+  .mn-math{ margin-top: 6px; font-size: .7rem; color: var(--text-dim); line-height: 1.4; }
+  .money-page .mn-tabgrid .mn-notes{ min-height: 70px; }
+  .money-page .mn-hint{ margin-top: 6px; font-size: .68rem; line-height: 1.7; padding: 0; }
+  .money-page.mn-scroll .mn-chart{ height: 170px; }
+  @media (min-width: 761px){ .money-page.mn-scroll .mn-chartcard .mn-chart{ flex: 1; height: auto; min-height: 160px; } }
+  @media (max-width: 1100px) and (min-width: 761px){ .money-page .mn-tabgrid .mn-card.s4{ grid-column: span 6; } .money-page .mn-tabgrid .mn-card.mn-calc{ grid-column: span 6; } }
+  @media (max-width: 760px){
+    .money-page .mn-tabgrid .mn-card, .money-page .mn-tabgrid .mn-card.s4, .money-page .mn-tabgrid .mn-card.s6{ grid-column: 1 / -1; }
+    .money-page .mn-tabgrid .mn-card{ padding: 11px 12px; }
+    .money-page .mn-in{ font-size: 16px; padding: 6px 8px; }
+    .money-page .mn-item{ grid-template-columns: minmax(0, 1fr) 96px 26px; }
+    .money-page .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 84px minmax(0, .8fr) 26px; }
+    .money-page .mn-item.bill{ grid-template-columns: minmax(0, 1fr) 80px 58px 26px; }
+    .money-page .mn-loanf{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .money-page .mn-tabgrid .mn-stat{ font-size: .68rem; }
+    .mn-daily b{ font-size: 1rem; } .mn-daily > div:first-child b{ font-size: 1.12rem; }
+    .money-page .mn-hero .mn-chips{ grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .money-page .mn-hero .mn-chip b{ font-size: .7rem; } .money-page .mn-hero .mn-chip{ padding: 6px 5px; }
+    .money-page.mn-scroll .mn-chart{ height: 140px; }
+  }
+  .money-page.mn-scroll .mn-tabgrid .mn-stat{ display: block; }
+  html[data-theme="light"] .mn-daily > div{ background: rgba(15,22,65,.05); }
+  html[data-theme="light"] .mn-loanb{ border-color: rgba(15,22,65,.08); }
   /* one screen, no scrolling: the page fills the space under the header and the chart card takes what is left */
   html body .restaurants-page.money-page.active{ display: flex; flex-direction: column; padding: 6px 14px 12px; overflow: hidden; }
   .money-page .mn-wrap{ flex: 1; min-height: 0; width: 100%; padding: 0; display: flex; flex-direction: column; }
@@ -9624,7 +9693,7 @@ const uiSound = (() => {
     const hasRev = main.some(e => e.revolut || e.type === 'transfer');
     const s = on(true, () => computeMonthStats(key));
     const total = w.balance + s.balance;
-    const { budget, goal } = M();
+    const budget = Math.max(0, budgetInfo().spend), goal = num(M().goal);
     const spent = w.expense;
     // days left in the month on screen (today counts as left); past months: 0, future months: all of them
     const [yy, mm] = key.split('-').map(Number), dim = new Date(yy, mm, 0).getDate();
@@ -9639,7 +9708,6 @@ const uiSound = (() => {
     const prev = vals[4], diff = spent - prev;
     const sIn = inc(sav, key), sOut = spend(sav, key);
     const gp = goal ? Math.max(0, Math.min(100, s.balance / goal * 100)) : 0;
-    const bar = (p, cls) => `<div class="mn-bar ${cls || ''}"><i style="width:${p.toFixed(1)}%"></i></div>`;
     const names = data.etNames || {}, wName = esc(names.main || 'Wallet'), sName = esc(names.savings || 'Savings');
 
     root.innerHTML = `
@@ -9653,38 +9721,21 @@ const uiSound = (() => {
             <div class="mn-chip"><small>${wName}</small><b>${sgn(w.balance)}</b></div>
             ${hasRev ? `<div class="mn-chip"><small>Cash</small><b>${sgn(w.balance - rev)}</b></div><div class="mn-chip"><small>Revolut</small><b>${sgn(rev)}</b></div>` : ''}
             <div class="mn-chip"><small>${sName}</small><b>${sgn(s.balance)}</b></div>
+            ${isNow ? `<div class="mn-chip"><small>Net worth</small><b data-live="worth">${LIVE.worth()}</b></div>` : ''}
           </div></div>
         </div>
 
-        <div class="mn-card">
-          <h3>Budget · ${mname(key, true)}<button type="button" class="mn-edit" data-mn="budget">${budget ? 'Change' : 'Set budget'}</button></h3>
-          ${budget ? `
-            <div class="mn-flex"><div class="mn-fill">
-              <div class="mn-mid ${left < 0 ? 'mn-neg' : ''}">${left < 0 ? sgn(left) + ' over' : eur(left) + ' left'}</div>
-              <div class="mn-sub">${eur(spent)} of ${eur(budget)} spent</div>
-            </div></div>
-            ${bar(pct, spent > budget ? 'over' : pct > 80 ? 'warn' : '')}
-            ${daysLeft && left > 0 ? `<div class="mn-row"><span>${daysLeft} day${daysLeft > 1 ? 's' : ''} left</span><b>${eur(left / daysLeft, 2)} a day</b></div>` : ''}
-            ${isNow ? `<div class="mn-row"><span>Spent today</span><b>${eur(spentToday, 2)}</b></div>` : ''}`
-          : `<div class="mn-mid">${eur(spent)}</div><div class="mn-sub">spent this month. Set a monthly budget to see what's left and how much you can spend a day.</div>
-             ${isNow ? `<div class="mn-row" style="margin-top:10px"><span>Spent today</span><b>${eur(spentToday, 2)}</b></div>` : ''}`}
-        </div>
-
-        <div class="mn-card">
-          <h3>${sName}<button type="button" class="mn-edit" data-mn="goal">${goal ? 'Change goal' : 'Set a goal'}</button></h3>
-          <div class="mn-flex">
-            ${goal ? `<div class="mn-ring" style="--p:${gp.toFixed(1)}"><div>${Math.round(gp)}%<small>of goal</small></div></div>` : ''}
-            <div class="mn-fill">
-              <div class="mn-mid ${s.balance < 0 ? 'mn-neg' : ''}">${sgn(s.balance)}</div>
-              <div class="mn-sub">${goal ? (s.balance >= goal ? 'Goal reached 🎉' : Math.round(gp) + '% · ' + eur(goal - s.balance) + ' to go') : 'saved so far'}</div>
-              ${goal ? bar(gp, 'mn-gbar') : ''}
-              <div class="mn-row mn-inout" style="margin-top:8px"><span>Put in this month</span><b class="mn-pos">+${eur(sIn)}</b></div>
-              <div class="mn-row mn-inout"><span>Taken out this month</span><b class="mn-neg">−${eur(sOut)}</b></div>
-            </div>
+        <div class="mn-card mn-goalcard">
+          <h3>Budget &amp; goal · ${mname(key, true)}</h3>
+          <div class="mn-goalf">
+            <label>Savings goal${`<input class="mn-in amt" data-key="_m" data-f="goal" inputmode="decimal" placeholder="€" value="${esc(M().goal == null ? '' : M().goal)}" autocomplete="off">`}</label>
+            <label>Reach it by${`<input class="mn-in" type="month" data-key="_m" data-f="goalBy" value="${esc(M().goalBy || '')}">`}</label>
+            ${incomeM() > 0 ? '' : `<label>Money for the month${`<input class="mn-in amt" data-key="_m" data-f="budget" inputmode="decimal" placeholder="€ (or add Income)" value="${esc(M().budget == null ? '' : M().budget)}" autocomplete="off">`}</label>`}
           </div>
+          <div data-live="budget">${LIVE.budget()}</div>
         </div>
 
-        <div class="mn-card wide mn-chartcard">
+        <div class="mn-card mn-chartcard">
           <h3>Spending · last 6 months<span class="mn-stat">Avg <b>${eur(avg)}</b> · vs ${mname(months[4], true)} <b class="${diff > 0 ? 'mn-neg' : 'mn-pos'}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${eur(diff)}</b></span></h3>
           <div class="mn-chart">
             ${budget ? `<div class="mn-line" data-r="${(budget / top).toFixed(4)}"><span>Budget ${eur(budget)}</span></div>` : ''}
@@ -9729,11 +9780,8 @@ const uiSound = (() => {
      All of it lives in data.money: owed [{id, dir 'in'|'out', name, amount, note}], loans [{id, name, amount, payment, months,
      start 'YYYY-MM', paid?}], owned [{id, name, value}], income [{id, name, amount}], bills [{id, name, amount, freq 'm'|'y'}],
      notes, calc1 / calc2 {name, rows [{id, label, val}]}. The tab on screen is per device (tpas2:money:tab). ---- */
-  const TABS = [['overview', 'Overview'], ['owed', 'Owed'], ['loans', 'Loans'], ['owned', 'Owned'], ['income', 'Income'], ['bills', 'Expenses'], ['other', 'Other']];
-  let tab = 'overview'; try{ tab = localStorage.getItem('tpas2:money:tab') || 'overview'; }catch(e){}
-  if(!TABS.some(t => t[0] === tab)) tab = 'overview';
   function topBar(extra){
-    return `<div class="mn-top"><h2>Money</h2>${extra || ''}</div><div class="mn-tabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    return `<div class="mn-top"><h2>Money</h2>${extra || ''}</div>`;   // everything is on one page now (the tabs were removed on request)
   }
   const num = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(/[€,\s]/g, '')); return isNaN(n) ? 0 : n; };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -9763,7 +9811,51 @@ const uiSound = (() => {
   const del = (key, it) => `<button type="button" class="mn-x" data-del="${key}" data-id="${it.id}" aria-label="Remove" title="Remove (kept in Archived)">✕</button>`;
   const addBtn = (key, label, extra) => `<button type="button" class="mn-add" data-add="${key}" ${extra || ''}>＋ ${label}</button>`;
   const stat = (label, live, cls) => `<div class="mn-chip ${cls || ''}"><small>${label}</small><b data-live="${live}">${LIVE[live]()}</b></div>`;
+  // Budget & goal: money for the month (the Income list, or the amount typed when there is no income) − monthly expenses −
+  // loan payments (only with an Income list) − what the goal needs this month; the ETracker's expenses show the progress
+  function budgetInfo(){
+    const key = mk(view), nowKey = mk(new Date()), isNow = key === nowKey;
+    const [yy, mm] = key.split('-').map(Number), dim = new Date(yy, mm, 0).getDate();
+    const daysLeft = isNow ? dim - new Date().getDate() + 1 : key > nowKey ? dim : 0;
+    const main = data.expenses || [], sav = Array.isArray(data.savings) ? data.savings : [];
+    const sv = on(true, () => computeMonthStats(key)), goal = num(M().goal), by = mIdx(M().goalBy), here = mIdx(key);
+    const putIn = inc(sav, key) - spend(sav, key);
+    const monthsTo = by != null ? Math.max(1, by - here + 1) : null;
+    const need = goal > sv.carryIn && monthsTo ? (goal - sv.carryIn) / monthsTo : 0;   // a month's share of what is still missing at the start of the month
+    const fromIncome = incomeM() > 0, base = fromIncome ? incomeM() : num(M().budget);
+    const fixed = fromIncome ? monthlyBills() + loansM() : 0;
+    const spendB = base ? base - fixed - need : 0;
+    const spent = spend(main, key);
+    const todayK = dateKey(new Date());
+    const today = isNow ? main.filter(e => e.type === 'expense' && dateKey(new Date(e.createdAt)) === todayK).reduce((n, e) => n + (Number(e.amount) || 0), 0) : 0;
+    const before = spent - today;   // the day's allowance is set by what was left this morning
+    const daily = daysLeft ? (spendB - before) / daysLeft : 0;
+    return { key, isNow, daysLeft, goal, saved: sv.balance, monthsTo, need, putIn, base, fixed, fromIncome, spend: spendB, spent, today, daily, left: spendB - spent };
+  }
+  const bar = (p, cls) => `<div class="mn-bar ${cls || ''}"><i style="width:${Math.max(0, Math.min(100, p)).toFixed(1)}%"></i></div>`;
+  function budgetHtml(){
+    const b = budgetInfo(), by = M().goalBy ? idxName(mIdx(M().goalBy)) : '';
+    let h = '';
+    if(b.goal){
+      const gp = b.goal ? b.saved / b.goal * 100 : 0;
+      h += `<div class="mn-line2"><span>Saved <b>${eur(b.saved, 2)}</b> of ${eur(b.goal)}</span><b>${Math.round(Math.max(0, gp))}%</b></div>${bar(gp, 'done')}
+        <div class="mn-row"><span>${b.saved >= b.goal ? 'Goal reached 🎉' : b.monthsTo ? `Put aside a month until ${by}` : 'Choose a month to reach it by'}</span><b>${b.saved < b.goal && b.monthsTo ? eur(b.need, 2) : ''}</b></div>
+        ${b.saved < b.goal && b.monthsTo && b.isNow ? `<div class="mn-row"><span>Put in ${esc((data.etNames || {}).savings || 'Savings')} this month</span><b class="${b.putIn >= b.need ? 'mn-pos' : ''}">${eur(b.putIn, 2)}${b.putIn >= b.need ? ' ✓' : ' · ' + eur(b.need - b.putIn, 2) + ' to go'}</b></div>` : ''}`;
+    }
+    if(!b.base){
+      return h + `<div class="mn-sub" style="margin-top:8px">Add your income below (or type the money you have for the month) to get your daily budget.</div>`;
+    }
+    const mp = b.spend > 0 ? b.spent / b.spend * 100 : 100;
+    h += `<div class="mn-daily"><div><small>${b.isNow ? 'You can spend today' : 'A day'}</small><b class="${b.daily < 0 ? 'mn-neg' : ''}">${b.daysLeft ? sgn(b.daily) : '—'}</b></div>
+        ${b.isNow ? `<div><small>Spent today</small><b class="${b.today > b.daily ? 'mn-neg' : 'mn-pos'}">${eur(b.today, 2)}</b></div>` : ''}
+        <div><small>Left this month</small><b class="${b.left < 0 ? 'mn-neg' : ''}">${sgn(b.left)}</b></div></div>
+      ${b.isNow && b.daily > 0 ? `<div class="mn-line2 sm"><span>Today</span><span>${eur(b.today, 2)} of ${eur(b.daily, 2)}</span></div>${bar(b.today / b.daily * 100, b.today > b.daily ? 'over' : b.today > b.daily * .8 ? 'warn' : '')}` : ''}
+      <div class="mn-line2 sm"><span>This month (ETracker)</span><span>${eur(b.spent, 2)} of ${eur(Math.max(0, b.spend), 2)}</span></div>${bar(mp, mp > 100 ? 'over' : mp > 80 ? 'warn' : '')}
+      <div class="mn-math">${eur(b.base)} ${b.fromIncome ? 'income' : 'for the month'}${b.fromIncome && b.fixed ? ' − ' + eur(b.fixed) + ' bills &amp; loans' : ''}${b.need ? ' − ' + eur(b.need) + ' for the goal' : ''} = ${sgn(b.spend)} to spend${b.daysLeft ? ' · ' + b.daysLeft + ' day' + (b.daysLeft > 1 ? 's' : '') + ' left' : ''}</div>`;
+    return h;
+  }
   const LIVE = {
+    budget: () => budgetHtml(),
     owedIn: () => eur(owedSum('in'), 2), owedOut: () => eur(owedSum('out'), 2),
     owedNet: () => sgn(owedSum('in') - owedSum('out')),
     loansM: () => eur(loansM(), 2), loansLeft: () => eur(loansLeft(), 2), loansN: () => String(arr('loans').filter(l => loanInfo(l).left > 0).length),
@@ -9773,13 +9865,9 @@ const uiSound = (() => {
     billsM: () => eur(monthlyBills(), 2), billsY: () => eur(yearlyBills(), 2),
     leftM: () => sgn(incomeM() - monthlyBills() - loansM()),
     loan: (id) => { const l = arr('loans').find(x => x.id === id); if(!l) return ''; const f = loanInfo(l);
-      return `<div class="mn-bar ${f.left ? '' : 'done'}"><i style="width:${f.done.toFixed(1)}%"></i></div>
-        <div class="mn-loanrow"><span>Payments made</span><span class="mn-step"><button type="button" data-pay="-1" data-id="${id}" aria-label="One payment less">−</button><b>${f.paid}${f.months ? ' of ' + f.months : ''}</b><button type="button" data-pay="1" data-id="${id}" aria-label="One payment more">+</button></span></div>
-        ${f.manual ? `<div class="mn-loanrow"><span></span><button type="button" class="mn-link" data-pay="auto" data-id="${id}">Count from the first payment month again</button></div>` : ''}
-        <div class="mn-loanrow"><span>Still to pay</span><b>${eur(f.toPay, 2)}</b></div>
-        <div class="mn-loanrow"><span>Months left</span><b>${f.left}${f.ends ? ' · last ' + f.ends : ''}</b></div>
-        ${f.months && f.pay ? `<div class="mn-loanrow"><span>Total of all payments</span><b>${eur(f.total, 2)}</b></div>` : ''}
-        ${num(l.amount) && f.total > num(l.amount) + 0.5 ? `<div class="mn-loanrow"><span>Interest / fees</span><b class="mn-neg">${eur(f.total - num(l.amount), 2)}</b></div>` : ''}`; },
+      return `${bar(f.done, 'done')}<div class="mn-loanrow"><span class="mn-step"><button type="button" data-pay="-1" data-id="${id}" aria-label="One payment less">−</button><b>${f.paid}${f.months ? '/' + f.months : ''} paid</b><button type="button" data-pay="1" data-id="${id}" aria-label="One payment more">+</button></span>
+        <span><b>${eur(f.toPay, 2)}</b> left · ${f.left} mo${f.ends ? ' · last ' + f.ends : ''}</span></div>
+        ${f.manual || (num(l.amount) && f.total > num(l.amount) + 0.5) ? `<div class="mn-loanrow sm">${f.manual ? `<button type="button" class="mn-link" data-pay="auto" data-id="${id}">count automatically</button>` : '<span></span>'}${num(l.amount) && f.total > num(l.amount) + 0.5 ? `<span>all payments ${eur(f.total)} · interest <b class="mn-neg">${eur(f.total - num(l.amount))}</b></span>` : ''}</div>` : ''}`; },
   };
   // ---- the two formula boxes: a small sheet (A = label, B = value) run through the Business spreadsheet engine,
   //      so =B1+B2, =SUM(B1:B5), IF, ROUND…, ='Section 2'!B3 and =ETRACKER() / =SAVINGS() all work
@@ -9790,59 +9878,52 @@ const uiSound = (() => {
     root.querySelectorAll(`.mn-in[data-key="${k}"][data-f="val"]`).forEach(el => { const i = calc(k).rows.findIndex(r => r.id === el.dataset.id); if(document.activeElement !== el) el.value = shown[i] == null ? '' : shown[i]; el.classList.toggle('err', /^#/.test(shown[i] || '')); });
   }
   const card = (title, body, cls) => `<div class="mn-card ${cls || ''}"><h3>${title}</h3>${body}</div>`;
-  function tabHtml(){
+  const head = (title, live, cls) => `${title}<span class="mn-stat">${live.map(([l, k, c, u]) => `${l ? l + ' ' : ''}<b class="${c || ''}" data-live="${k}">${LIVE[k]()}</b>${u || ''}`).join(' · ')}</span>`;
+  const rows = (key, list, make) => `<div class="mn-items">${list.map(make).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>`;
+  function sectionsHtml(){
     const m = M();
-    if(tab === 'owed'){
-      const part = (dir, title, who) => card(title + `<span class="mn-stat"><b data-live="${dir === 'in' ? 'owedIn' : 'owedOut'}">${LIVE[dir === 'in' ? 'owedIn' : 'owedOut']()}</b></span>`,
-        `<div class="mn-items">${arr('owed').filter(o => (o.dir || 'in') === dir).map(o => `<div class="mn-item c3">${inp('owed', o, 'name', who)}${inp('owed', o, 'amount', '€', 'num', 'amt')}${inp('owed', o, 'note', 'What for', '', 'note')}${del('owed', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('owed', 'Add', `data-dir="${dir}"`)}`);
-      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Owed to me', 'owedIn', 'pos')}${stat('I owe', 'owedOut', 'neg')}${stat('Difference', 'owedNet')}</div></div>
-        ${part('in', 'Owed to me', 'Who owes you')}${part('out', 'I owe', 'Who you owe')}`;
-    }
-    if(tab === 'loans'){
-      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Paying each month', 'loansM')}${stat('Still to pay', 'loansLeft', 'neg')}${stat('Loans running', 'loansN')}</div></div>
-        ${arr('loans').map(l => card(`<input class="mn-in mn-title" data-key="loans" data-id="${l.id}" data-f="name" placeholder="Loan name" value="${esc(l.name || '')}">${del('loans', l)}`,
-          `<div class="mn-loanf"><label>Borrowed${inp('loans', l, 'amount', '€', 'num')}</label><label>Each month${inp('loans', l, 'payment', '€', 'num')}</label>
-           <label>Months${inp('loans', l, 'months', 'e.g. 36', 'num')}</label><label>First payment${inp('loans', l, 'start', 'YYYY-MM', 'month')}</label></div>
-           <div data-live="loan" data-id="${l.id}">${LIVE.loan(l.id)}</div>`, 'mn-loan')).join('')}
-        <div class="mn-card wide mn-addcard">${addBtn('loans', 'Add a loan')}</div>`;
-    }
-    if(tab === 'owned'){
-      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Everything you own', 'owned', 'pos')}${stat('Net worth', 'worth')}</div>
-          <div class="mn-sub">Net worth = wallet + savings + what you own + owed to you − what you owe − loans still to pay</div></div>
-        ${card('What you own', `<div class="mn-items">${arr('owned').map(o => `<div class="mn-item">${inp('owned', o, 'name', 'e.g. Car, house, watch')}${inp('owned', o, 'value', 'Worth €', 'num', 'amt')}${del('owned', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('owned', 'Add')}`, 'wide')}`;
-    }
-    if(tab === 'income'){
-      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('Each month', 'incM', 'pos')}${stat('Each year', 'incY', 'pos')}${stat('Left each month', 'leftM')}</div>
-          <div class="mn-sub">Left each month = income − monthly expenses − loan payments</div></div>
-        ${card('Monthly income', `<div class="mn-items">${arr('income').map(o => `<div class="mn-item">${inp('income', o, 'name', 'e.g. Salary, rent from flat')}${inp('income', o, 'amount', '€ a month', 'num', 'amt')}${del('income', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('income', 'Add')}`, 'wide')}`;
-    }
-    if(tab === 'bills'){
-      return `<div class="mn-card wide mn-sumcard"><div class="mn-chips">${stat('A month', 'billsM', 'neg')}${stat('A year', 'billsY', 'neg')}${stat('Left each month', 'leftM')}</div>
-          <div class="mn-sub">Yearly ones count as 1/12 a month. Left each month = income − these − loan payments</div></div>
-        ${card('Monthly and yearly expenses', `<div class="mn-items">${arr('bills').map(o => `<div class="mn-item c3">${inp('bills', o, 'name', 'e.g. Rent, insurance, phone')}${inp('bills', o, 'amount', '€', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>Monthly</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>Yearly</option></select>${del('bills', o)}</div>`).join('') || '<div class="mn-empty">Nothing yet.</div>'}</div>${addBtn('bills', 'Add')}`, 'wide')}`;
-    }
-    if(tab === 'other'){
-      const box = (k) => { const c = calc(k);
-        return card(`<input class="mn-in mn-title" data-key="${k}" data-id="_name" data-f="name" value="${esc(c.name)}" placeholder="Name">`,
-          `<div class="mn-items">${c.rows.map((r, i) => `<div class="mn-item calc"><span class="mn-ref">B${i + 1}</span>${inp(k, r, 'label', 'Label')}${inp(k, r, 'val', 'Number or =formula', '', 'amt val')}${del(k + '.rows', r)}</div>`).join('')}</div>
-           <div class="mn-calcfoot">${addBtn(k, 'Row')}</div>`, 'mn-calc'); };
-      return `${card('Notes', `<textarea class="mn-in mn-notes" data-key="_notes" data-f="notes" placeholder="Type anything here…">${esc(m.notes || '')}</textarea>`, 'wide')}
-        ${box('calc1')}${box('calc2')}
-        <div class="mn-hint wide">Formulas work like the Business spreadsheets: <code>=B1+B2</code>, <code>=SUM(B1:B4)</code>, <code>=B1*12</code>, <code>=ROUND(B2/3,2)</code>, a Business section's cell <code>='Section 2'!B3</code>, or <code>=ETRACKER()</code> / <code>=SAVINGS()</code> for the trackers' totals.</div>`;
-    }
-    return '';
+    const owedList = (dir, who) => rows('owed', arr('owed').filter(o => (o.dir || 'in') === dir), o => `<div class="mn-item c3">${inp('owed', o, 'name', who)}${inp('owed', o, 'amount', '€', 'num', 'amt')}${inp('owed', o, 'note', 'What for', '', 'note')}${del('owed', o)}</div>`);
+    const loan = (l) => `<div class="mn-loanb"><div class="mn-loanh"><input class="mn-in mn-title" data-key="loans" data-id="${l.id}" data-f="name" placeholder="Loan name" value="${esc(l.name || '')}">${del('loans', l)}</div>
+        <div class="mn-loanf"><label>Borrowed${inp('loans', l, 'amount', '€', 'num', 'amt')}</label><label>Each month${inp('loans', l, 'payment', '€', 'num', 'amt')}</label>
+        <label>Months${inp('loans', l, 'months', '36', 'num', 'amt')}</label><label>First payment${inp('loans', l, 'start', 'YYYY-MM', 'month')}</label></div>
+        <div data-live="loan" data-id="${l.id}">${LIVE.loan(l.id)}</div></div>`;
+    const box = (k) => { const c = calc(k);
+      return `<div class="mn-card s4 mn-calc"><h3><input class="mn-in mn-title" data-key="${k}" data-id="_name" data-f="name" value="${esc(c.name)}" placeholder="Name"></h3>
+        <div class="mn-items">${c.rows.map((r, i) => `<div class="mn-item calc"><span class="mn-ref">B${i + 1}</span>${inp(k, r, 'label', 'Label')}${inp(k, r, 'val', 'Value or =…', '', 'amt val')}${del(k + '.rows', r)}</div>`).join('')}</div>
+        ${addBtn(k, 'Row')}</div>`; };
+    return `
+      <div class="mn-card s4">${'<h3>' + head('Income', [['', 'incM', 'mn-pos', '/mo'], ['', 'incY', '', '/yr']]) + '</h3>'}
+        ${rows('income', arr('income'), o => `<div class="mn-item">${inp('income', o, 'name', 'e.g. Salary')}${inp('income', o, 'amount', '€ a month', 'num', 'amt')}${del('income', o)}</div>`)}${addBtn('income', 'Add')}</div>
+      <div class="mn-card s4">${'<h3>' + head('Monthly / yearly expenses', [['', 'billsM', 'mn-neg', '/mo'], ['', 'billsY', '', '/yr']]) + '</h3>'}
+        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', '€', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}</div>`)}${addBtn('bills', 'Add')}
+        <div class="mn-foot">Yearly ones count as ÷ 12 a month. Left each month after income, these and loans: <b data-live="leftM">${LIVE.leftM()}</b></div></div>
+      <div class="mn-card s4">${'<h3>' + head('Owned', [['', 'owned', 'mn-pos']]) + '</h3>'}
+        ${rows('owned', arr('owned'), o => `<div class="mn-item">${inp('owned', o, 'name', 'e.g. Car, house')}${inp('owned', o, 'value', 'Worth €', 'num', 'amt')}${del('owned', o)}</div>`)}${addBtn('owned', 'Add')}
+        <div class="mn-foot">Net worth <b data-live="worth">${LIVE.worth()}</b> = wallet + savings + owned + owed to you − you owe − loans left</div></div>
+      <div class="mn-card s6">${'<h3>' + head('Loans', [['', 'loansM', '', '/mo'], ['left', 'loansLeft', 'mn-neg']]) + '</h3>'}
+        ${arr('loans').map(loan).join('') || '<div class="mn-empty">No loans.</div>'}${addBtn('loans', 'Add a loan')}</div>
+      <div class="mn-card s6">${'<h3>' + head('Owed', [['to me', 'owedIn', 'mn-pos'], ['I owe', 'owedOut', 'mn-neg']]) + '</h3>'}
+        <div class="mn-subh">Owed to me</div>${owedList('in', 'Who owes you')}${addBtn('owed', 'Add', 'data-dir="in"')}
+        <div class="mn-subh">I owe</div>${owedList('out', 'Who you owe')}${addBtn('owed', 'Add', 'data-dir="out"')}</div>
+      <div class="mn-card s4"><h3>Other money</h3><textarea class="mn-in mn-notes" data-key="_notes" data-f="notes" placeholder="Type anything here…">${esc(m.notes || '')}</textarea>
+        <div class="mn-hint">The two boxes work like the Business spreadsheets: <code>=B1+B2</code>, <code>=SUM(B1:B4)</code>, <code>=B1*12</code>, <code>='Section 2'!B3</code>, <code>=ETRACKER()</code>, <code>=SAVINGS()</code></div></div>
+      ${box('calc1')}${box('calc2')}`;
   }
+  // one page: the overview cards, then every section under its own heading
   function render(){
-    page.classList.toggle('mn-scroll', tab !== 'overview');
-    if(tab === 'overview'){ renderOverview(); return; }
-    root.innerHTML = topBar('') + `<div class="mn-grid mn-tabgrid">${tabHtml()}</div>`;
-    if(tab === 'other'){ paintCalc('calc1'); paintCalc('calc2'); grow(root.querySelector('.mn-notes')); }
+    page.classList.add('mn-scroll');
+    const keep = page.scrollTop;
+    renderOverview();
+    const grid = root.querySelector('.mn-grid'); grid.classList.add('mn-tabgrid');
+    grid.insertAdjacentHTML('beforeend', sectionsHtml());
+    paintCalc('calc1'); paintCalc('calc2'); grow(root.querySelector('.mn-notes'));
+    page.scrollTop = keep;
   }
   const grow = (ta) => { if(!ta) return; ta.style.height = 'auto'; ta.style.height = Math.max(90, ta.scrollHeight + 2) + 'px'; };
   function refreshLive(){ root.querySelectorAll('[data-live]').forEach(el => { const f = LIVE[el.dataset.live]; if(f){ const h = f(el.dataset.id); if(el.innerHTML !== h) el.innerHTML = h; } }); }
   let saveT = 0; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => saveTasks(), 500); };
   function findItem(key, id){
-    if(key === '_notes') return M();
+    if(key === '_notes' || key === '_m') return M();
     if(key === 'calc1' || key === 'calc2') return id === '_name' ? calc(key) : calc(key).rows.find(r => r.id === id);
     return arr(key).find(x => x.id === id);
   }
@@ -9853,6 +9934,7 @@ const uiSound = (() => {
     if(el.dataset.key === 'loans' && (el.dataset.f === 'start')) delete it.paid;
     if(el.classList.contains('mn-notes')) grow(el);
     if(el.dataset.key === 'calc1' || el.dataset.key === 'calc2') paintCalc(el.dataset.key);
+    if(el.dataset.key === '_m' || el.dataset.key === 'income' || el.dataset.key === 'bills' || el.dataset.key === 'loans') placeLine();
     refreshLive(); saveSoon();
   });
   root.addEventListener('change', (e) => { if(e.target.closest('[data-f]')){ clearTimeout(saveT); saveTasks(); } });
@@ -9883,7 +9965,6 @@ const uiSound = (() => {
   }
   root.addEventListener('click', (e) => {
     const t = e.target.closest('[data-tab], [data-add], [data-del], [data-pay]'); if(!t) return;
-    if(t.dataset.tab){ tab = t.dataset.tab; try{ localStorage.setItem('tpas2:money:tab', tab); }catch(er){} render(); page.scrollTop = 0; return; }
     if(t.dataset.add){ addTo(t.dataset.add, t.dataset.dir); return; }
     if(t.dataset.del){ removeFrom(t.dataset.del, t.dataset.id); return; }
     if(t.dataset.pay){ const l = arr('loans').find(x => x.id === t.dataset.id); if(!l) return; const f = loanInfo(l);

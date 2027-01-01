@@ -2106,7 +2106,7 @@
     .header-right{ justify-content: flex-end; margin: 0; gap: 5px; flex-wrap: nowrap; }
     html body .brandblock h1{ font-size: 1.12rem; }
     .app-nav{ padding-left: 98px; }
-    .app-nav button{ flex: 0 0 25%; width: 25%; min-height: 0; height: 47px; padding: 3px 0 2px; gap: 2px; }   /* 4 per row, filling the space beside the logo */
+    .app-nav button{ flex: 0 0 20%; width: 20%; min-height: 0; height: 47px; padding: 3px 0 2px; gap: 2px; }   /* 5 on the first row, 4 on the second, filling the space beside the logo */
     /* the logo: a big icon on the left, as tall as both rows; the two rows of buttons are centred to its right */
     html body .app-nav button.app-nav-logo{ position: absolute; left: 9px; top: calc(env(safe-area-inset-top) + 50% - env(safe-area-inset-top) / 2); transform: translateY(-50%);
       width: 80px; height: 80px; margin: 0; border-radius: 22px; box-shadow: 0 8px 22px -8px rgba(0,0,0,.6); }
@@ -2185,6 +2185,82 @@
     .expense-head-btn{ min-height: 26px; }
     .back-btn{ min-height: 32px; }
   }
+
+  /* ---------- Money (Jan 2027): budget, wallet, savings and the last months on one page; reads data.expenses / data.savings,
+     stores only data.money = { budget, goal } ---------- */
+  .money-page .mn-wrap{ max-width: 1100px; margin: 0 auto; padding: 4px 2px 90px; color: var(--text); }
+  .mn-top{ display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; flex-wrap: wrap; }
+  .mn-top h2{ margin: 0; font: 700 1.6rem -apple-system, system-ui, sans-serif; letter-spacing: -.02em; }
+  .mn-month{ margin-left: auto; display: flex; align-items: center; gap: 4px; background: var(--glass, rgba(14,20,34,.5)); border: 1px solid var(--glass-line, rgba(255,255,255,.12)); border-radius: 999px; padding: 3px; }
+  .mn-month button{ border: 0; background: transparent; color: var(--text); width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+  .mn-month button:hover{ background: rgba(255,255,255,.1); }
+  .mn-month span{ min-width: 118px; text-align: center; font-weight: 600; font-size: .92rem; }
+  .mn-month .mn-now{ width: auto; padding: 0 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+  .mn-grid{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+  .mn-card{ grid-column: span 6; position: relative; overflow: hidden; border-radius: 20px; padding: 18px 18px 16px;
+    background: var(--glass, rgba(14,20,34,.5)); border: 1px solid var(--glass-line, rgba(255,255,255,.12));
+    backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 18px 40px -26px rgba(0,0,0,.6); }
+  .mn-card.wide{ grid-column: 1 / -1; }
+  .mn-card.third{ grid-column: span 4; }
+  .mn-card h3{ margin: 0 0 10px; font: 600 .78rem -apple-system, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); display: flex; align-items: center; gap: 8px; }
+  .mn-card h3 .mn-edit{ margin-left: auto; text-transform: none; letter-spacing: 0; }
+  .mn-edit{ border: 1px solid var(--glass-line, rgba(255,255,255,.16)); background: rgba(255,255,255,.06); color: var(--text); border-radius: 999px; padding: 4px 11px; font: 600 .74rem -apple-system, system-ui, sans-serif; cursor: pointer; }
+  .mn-edit:hover{ background: rgba(255,255,255,.12); }
+  .mn-hero{ background: linear-gradient(135deg, rgba(61,123,224,.55), rgba(20,30,52,.55) 60%), var(--glass, rgba(14,20,34,.5)); }
+  .mn-hero::after{ content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(159,209,255,.35), transparent 70%); pointer-events: none; }
+  .mn-big{ font: 700 clamp(2.2rem, 7vw, 3.4rem)/1.05 -apple-system, system-ui, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .mn-mid{ font: 700 1.7rem/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .mn-sub{ color: var(--text-dim); font-size: .86rem; margin-top: 4px; }
+  .mn-chips{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .mn-chip{ display: flex; flex-direction: column; gap: 2px; padding: 9px 13px; border-radius: 14px; background: rgba(255,255,255,.08); min-width: 96px; }
+  .mn-chip small{ color: var(--text-dim); font-size: .72rem; }
+  .mn-chip b{ font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .mn-bar{ height: 12px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; margin: 12px 0 8px; }
+  .mn-bar i{ display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4fd1a5, #3d7be0); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .mn-bar.warn i{ background: linear-gradient(90deg, #f5c451, #f08a3e); }
+  .mn-bar.over i{ background: linear-gradient(90deg, #f08a3e, #e5484d); }
+  .mn-row{ display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; padding: 3px 0; }
+  .mn-row span{ color: var(--text-dim); }
+  .mn-row b{ font-variant-numeric: tabular-nums; }
+  .mn-pos{ color: var(--success, #4fd1a5); } .mn-neg{ color: var(--danger, #e5484d); }
+  .mn-ring{ --p: 0; width: 112px; height: 112px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center;
+    background: conic-gradient(var(--ring, #4fd1a5) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); }
+  .mn-ring > div{ width: 86px; height: 86px; border-radius: 50%; background: rgba(14,20,34,.85); display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 1.15rem; }
+  .mn-ring small{ display: block; font-size: .66rem; font-weight: 500; color: var(--text-dim); }
+  .mn-flex{ display: flex; gap: 16px; align-items: center; }
+  .mn-flex > .mn-fill{ flex: 1; min-width: 0; }
+  .mn-chart{ display: flex; align-items: flex-end; gap: 10px; height: 160px; padding-top: 18px; position: relative; }
+  .mn-col{ flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; min-width: 0; cursor: pointer; }
+  .mn-col .mn-b{ width: 100%; max-width: 46px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, rgba(127,178,255,.95), rgba(61,123,224,.55)); min-height: 3px; transition: height .6s cubic-bezier(.2,.8,.2,1); position: relative; }
+  .mn-col.over .mn-b{ background: linear-gradient(180deg, #f08a3e, rgba(229,72,77,.6)); }
+  .mn-col.cur .mn-b{ box-shadow: 0 0 0 2px rgba(255,255,255,.55); }
+  .mn-col .mn-v{ font-size: .7rem; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mn-col .mn-m{ font-size: .74rem; font-weight: 600; }
+  .mn-line{ position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(245,196,81,.75); pointer-events: none; }
+  .mn-line span{ position: absolute; right: 0; top: -17px; font-size: .68rem; color: #f5c451; }
+  .mn-list{ list-style: none; margin: 0; padding: 0; }
+  .mn-list li{ display: flex; align-items: center; gap: 12px; padding: 9px 2px; border-top: 1px solid rgba(255,255,255,.07); }
+  .mn-list li:first-child{ border-top: 0; }
+  .mn-ico{ width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,.08); font-size: 16px; flex: 0 0 auto; }
+  .mn-list .mn-d{ flex: 1; min-width: 0; }
+  .mn-list .mn-d b{ display: block; font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mn-list .mn-d small{ color: var(--text-dim); font-size: .74rem; }
+  .mn-list .mn-a{ font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mn-empty{ color: var(--text-dim); font-size: .88rem; padding: 6px 0; }
+  .mn-links{ display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  @media (max-width: 760px){ .mn-card, .mn-card.third{ grid-column: 1 / -1; } .mn-grid{ gap: 12px; } }
+  @media (max-width: 420px){ .mn-chips{ display: grid; grid-template-columns: 1fr 1fr; } .mn-chip{ min-width: 0; } .mn-card{ padding: 16px 14px 14px; border-radius: 18px; } .mn-chart{ gap: 6px; height: 140px; } .mn-ring{ width: 96px; height: 96px; } .mn-ring > div{ width: 74px; height: 74px; font-size: 1rem; } .mn-month span{ min-width: 96px; } }
+  html[data-theme="light"] .mn-card{ background: #fff; border-color: rgba(15,22,65,.1); box-shadow: 0 14px 34px -26px rgba(15,22,65,.35); }
+  html[data-theme="light"] .mn-hero{ background: linear-gradient(135deg, #3d7be0, #5b93ec); color: #fff; border-color: transparent; }
+  html[data-theme="light"] .mn-hero .mn-sub, html[data-theme="light"] .mn-hero h3, html[data-theme="light"] .mn-hero .mn-chip small{ color: rgba(255,255,255,.82); }
+  html[data-theme="light"] .mn-hero .mn-chip{ background: rgba(255,255,255,.18); }
+  html[data-theme="light"] .mn-bar, html[data-theme="light"] .mn-chip, html[data-theme="light"] .mn-ico{ background: rgba(15,22,65,.06); }
+  html[data-theme="light"] .mn-ring{ background: conic-gradient(var(--ring, #2fa97f) calc(var(--p) * 1%), rgba(15,22,65,.08) 0); }
+  html[data-theme="light"] .mn-ring > div{ background: #fff; }
+  html[data-theme="light"] .mn-list li{ border-color: rgba(15,22,65,.07); }
+  html[data-theme="light"] .mn-month{ background: #fff; border-color: rgba(15,22,65,.12); }
+  html[data-theme="light"] .mn-edit{ background: rgba(15,22,65,.04); border-color: rgba(15,22,65,.14); }
+  html[data-theme="light"] .mn-hero .mn-edit{ background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.4); color: #fff; }
 </style>
 </head>
 <body>
@@ -2195,6 +2271,7 @@
   <button type="button" data-go="calendar"><span class="ic">▦</span>Calendar</button>
   <span class="app-nav-sep"></span>
   <button type="button" data-go="etracker"><span class="ic">€</span>ETracker</button>
+  <button type="button" data-go="money"><span class="ic">💰</span>Money</button>
   <button type="button" data-go="business"><span class="ic">▤</span>Business</button>
   <span class="app-nav-break" aria-hidden="true"></span>
   <button type="button" data-go="other"><span class="ic">⋯</span>Other</button>
@@ -2559,6 +2636,10 @@
   </nav>
   <main class="dash-main" id="dashMain"></main>
 </div>
+</div>
+
+<div class="restaurants-page money-page" id="moneyPage">
+  <div class="mn-wrap" id="moneyRoot"></div>
 </div>
 
 <div class="restaurants-page" id="birthdaysPage">
@@ -9395,6 +9476,156 @@ const uiSound = (() => {
 </script>
 
 <script>
+/* ---------- Money page: everything about money on one page (Jan 2027). Reads the ETracker (data.expenses) and Savings
+   (data.savings) through the tracker's own computeMonthStats, and keeps only data.money = { budget, goal } of its own
+   (a new top-level field, so it syncs by itself). The month on screen is per device and starts at this month. ---------- */
+(function(){
+  const page = document.getElementById('moneyPage'), root = document.getElementById('moneyRoot');
+  if(!page || !root) return;
+  allPages.push(page);
+  let view = new Date(); view.setDate(1);
+  const M = () => { if(!data.money || typeof data.money !== 'object') data.money = {}; return data.money; };
+  const eur = (n, d) => { const v = Math.abs(n); const dd = d == null ? (Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2) : d; return '€' + v.toLocaleString('en-GB', { minimumFractionDigits: dd, maximumFractionDigits: dd }); };
+  const sgn = (n) => (n < 0 ? '−' : '') + eur(n);
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const mk = (d) => expenseMonthKey(d);
+  const shift = (key, n) => { const [y, m] = key.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return mk(d); };
+  const mname = (key, short) => { const [y, m] = key.split('-').map(Number); const n = MONTH_NAMES[m - 1]; return short ? n.slice(0, 3) : n + ' ' + y; };
+  // run one of the tracker's own sums against the main wallet or Savings, then put the tracker back as it was
+  function on(savings, fn){ const was = expSavings; expSavings = savings; try{ return fn(); } finally{ expSavings = was; } }
+  const spend = (list, key) => list.filter(e => e.month === key && e.type === 'expense').reduce((n, e) => n + (Number(e.amount) || 0), 0);
+  const inc = (list, key) => list.filter(e => e.month === key && e.type === 'income').reduce((n, e) => n + (Number(e.amount) || 0), 0);
+  const ICONS = [[/coffee|cafe|starbucks|costa/i, '☕'], [/food|lunch|dinner|breakfast|restaurant|pizza|burger|kfc|mcdonald|eat/i, '🍽'], [/super|grocer|market|lidl|sklavenitis|alphamega|shop/i, '🛒'],
+    [/fuel|petrol|diesel|gas|shell|esso|eko/i, '⛽'], [/uber|bolt|taxi|bus|train|flight|ticket|parking/i, '🚕'], [/rent|house|home|electric|water|bill|internet|phone/i, '🏠'],
+    [/gym|sport|fitness/i, '🏋'], [/cinema|movie|netflix|spotify|game|fun|bar|club|drink|beer/i, '🎉'], [/doctor|pharm|health|medic/i, '💊'], [/gift|present/i, '🎁'], [/cloth|shoe|zara|h&m|nike/i, '👕']];
+  const icon = (e) => e.type === 'income' ? '＋' : e.type === 'transfer' ? '⇄' : ((ICONS.find(([r]) => r.test(e.desc || '')) || [0, '💸'])[1]);
+
+  function render(){
+    const key = mk(view), nowKey = mk(new Date()), isNow = key === nowKey;
+    const main = data.expenses || [], sav = Array.isArray(data.savings) ? data.savings : [];
+    const w = on(false, () => computeMonthStats(key));
+    const rev = on(false, () => computeMonthStats(key, e => !!e.revolut, true)).balance;
+    const hasRev = main.some(e => e.revolut || e.type === 'transfer');
+    const s = on(true, () => computeMonthStats(key));
+    const total = w.balance + s.balance;
+    const { budget, goal } = M();
+    const spent = w.expense;
+    // days left in the month on screen (today counts as left); past months: 0, future months: all of them
+    const [yy, mm] = key.split('-').map(Number), dim = new Date(yy, mm, 0).getDate();
+    const daysLeft = isNow ? dim - new Date().getDate() + 1 : key > nowKey ? dim : 0;
+    const left = budget ? budget - spent : 0, pct = budget ? Math.min(100, spent / budget * 100) : 0;
+    const todayK = dateKey(new Date());
+    const spentToday = main.filter(e => e.type === 'expense' && dateKey(new Date(e.createdAt)) === todayK).reduce((n, e) => n + (Number(e.amount) || 0), 0);
+    // last 6 months of spending, ending with the month on screen
+    const months = Array.from({ length: 6 }, (_, i) => shift(key, i - 5));
+    const vals = months.map(k => spend(main, k)), top = Math.max(budget || 0, ...vals, 1);
+    const avg = vals.filter(v => v > 0).reduce((a, b) => a + b, 0) / Math.max(1, vals.filter(v => v > 0).length);
+    const prev = vals[4], diff = spent - prev;
+    const recent = main.filter(e => e.month === key).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 6);
+    const sIn = inc(sav, key), sOut = spend(sav, key);
+    const gp = goal ? Math.max(0, Math.min(100, s.balance / goal * 100)) : 0;
+    const bar = (p, cls) => `<div class="mn-bar ${cls || ''}"><i style="width:${p.toFixed(1)}%"></i></div>`;
+    const names = data.etNames || {}, wName = esc(names.main || 'Wallet'), sName = esc(names.savings || 'Savings');
+
+    root.innerHTML = `
+      <div class="mn-top"><h2>Money</h2>
+        <div class="mn-month"><button type="button" data-mn="prev" aria-label="Previous month">‹</button><span>${mname(key)}</span><button type="button" data-mn="next" aria-label="Next month">›</button>${isNow ? '' : '<button type="button" class="mn-now" data-mn="now">This month</button>'}</div>
+      </div>
+      <div class="mn-grid">
+        <div class="mn-card wide mn-hero">
+          <h3>All your money${isNow ? '' : ' · end of ' + mname(key, true)}</h3>
+          <div class="mn-big ${total < 0 ? 'mn-neg' : ''}">${sgn(total)}</div>
+          <div class="mn-sub">${wName} and ${sName} together</div>
+          <div class="mn-chips">
+            <div class="mn-chip"><small>${wName}</small><b>${sgn(w.balance)}</b></div>
+            ${hasRev ? `<div class="mn-chip"><small>Cash</small><b>${sgn(w.balance - rev)}</b></div><div class="mn-chip"><small>Revolut</small><b>${sgn(rev)}</b></div>` : ''}
+            <div class="mn-chip"><small>${sName}</small><b>${sgn(s.balance)}</b></div>
+          </div>
+        </div>
+
+        <div class="mn-card">
+          <h3>Budget · ${mname(key, true)}<button type="button" class="mn-edit" data-mn="budget">${budget ? 'Change' : 'Set budget'}</button></h3>
+          ${budget ? `
+            <div class="mn-flex"><div class="mn-fill">
+              <div class="mn-mid ${left < 0 ? 'mn-neg' : ''}">${left < 0 ? sgn(left) + ' over' : eur(left) + ' left'}</div>
+              <div class="mn-sub">${eur(spent)} of ${eur(budget)} spent</div>
+            </div></div>
+            ${bar(pct, spent > budget ? 'over' : pct > 80 ? 'warn' : '')}
+            ${daysLeft && left > 0 ? `<div class="mn-row"><span>${daysLeft} day${daysLeft > 1 ? 's' : ''} left</span><b>${eur(left / daysLeft, 2)} a day</b></div>` : ''}
+            ${isNow ? `<div class="mn-row"><span>Spent today</span><b>${eur(spentToday, 2)}</b></div>` : ''}`
+          : `<div class="mn-mid">${eur(spent)}</div><div class="mn-sub">spent this month. Set a monthly budget to see what's left and how much you can spend a day.</div>
+             ${isNow ? `<div class="mn-row" style="margin-top:10px"><span>Spent today</span><b>${eur(spentToday, 2)}</b></div>` : ''}`}
+        </div>
+
+        <div class="mn-card">
+          <h3>${sName}<button type="button" class="mn-edit" data-mn="goal">${goal ? 'Change goal' : 'Set a goal'}</button></h3>
+          <div class="mn-flex">
+            ${goal ? `<div class="mn-ring" style="--p:${gp.toFixed(1)}"><div>${Math.round(gp)}%<small>of goal</small></div></div>` : ''}
+            <div class="mn-fill">
+              <div class="mn-mid ${s.balance < 0 ? 'mn-neg' : ''}">${sgn(s.balance)}</div>
+              <div class="mn-sub">${goal ? (s.balance >= goal ? 'Goal reached 🎉' : eur(goal - s.balance) + ' to go to ' + eur(goal)) : 'saved so far'}</div>
+              <div class="mn-row" style="margin-top:8px"><span>Put in this month</span><b class="mn-pos">+${eur(sIn)}</b></div>
+              <div class="mn-row"><span>Taken out this month</span><b class="mn-neg">−${eur(sOut)}</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mn-card wide">
+          <h3>Spending · last 6 months</h3>
+          <div class="mn-chart">
+            ${budget ? `<div class="mn-line" data-r="${(budget / top).toFixed(4)}"><span>Budget ${eur(budget)}</span></div>` : ''}
+            ${months.map((k, i) => `<div class="mn-col${k === key ? ' cur' : ''}${budget && vals[i] > budget ? ' over' : ''}" data-mk="${k}" title="${mname(k)}: ${eur(vals[i], 2)}">
+              <div class="mn-v">${vals[i] ? eur(vals[i]) : ''}</div><div class="mn-b" style="height:calc((100% - 40px) * ${(vals[i] / top).toFixed(3)})"></div><div class="mn-m">${mname(k, true)}</div></div>`).join('')}
+          </div>
+          <div class="mn-row" style="margin-top:10px"><span>Average a month</span><b>${eur(avg)}</b></div>
+          <div class="mn-row"><span>Compared with ${mname(months[4], true)}</span><b class="${diff > 0 ? 'mn-neg' : 'mn-pos'}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${eur(diff)}</b></div>
+        </div>
+
+        <div class="mn-card wide">
+          <h3>Latest in ${wName} · ${mname(key, true)}</h3>
+          ${recent.length ? `<ul class="mn-list">${recent.map(e => `<li><span class="mn-ico">${icon(e)}</span><span class="mn-d"><b>${esc(e.desc)}</b><small>${e.createdAt ? new Date(e.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}${e.revolut ? ' · Revolut' : ''}${e.type === 'transfer' ? ' · ' + trText(e) : ''}</small></span>
+            <span class="mn-a ${e.type === 'income' ? 'mn-pos' : ''}">${e.type === 'income' ? '+' : e.type === 'expense' ? '−' : ''}${eur(Number(e.amount) || 0, 2)}</span></li>`).join('')}</ul>`
+            : '<div class="mn-empty">Nothing added this month yet.</div>'}
+          <div class="mn-links"><button type="button" class="mn-edit" data-mn="open">Open ${wName}</button><button type="button" class="mn-edit" data-mn="opens">Open ${sName}</button></div>
+        </div>
+      </div>`;
+    requestAnimationFrame(placeLine);
+  }
+  window.addEventListener('resize', () => { if(page.classList.contains('active')) placeLine(); });
+  // the dashed budget line sits at the budget's height on the bars' own scale
+  function placeLine(){
+    const line = root.querySelector('.mn-line'), col = root.querySelector('.mn-col'), b = col && col.querySelector('.mn-b'), chart = root.querySelector('.mn-chart');
+    if(!line || !b) return;
+    const cr = chart.getBoundingClientRect(), br = b.getBoundingClientRect(), full = col.getBoundingClientRect().height - 40;
+    line.style.top = Math.round(br.bottom - cr.top - full * +line.dataset.r) + 'px';
+  }
+  function ask(label, cur){
+    const v = prompt(label + ' (leave empty to remove)', cur ? String(cur) : '');
+    if(v === null) return undefined;
+    const n = parseFloat(String(v).replace(/[€,\s]/g, ''));
+    return v.trim() === '' ? 0 : (isNaN(n) || n < 0 ? undefined : Math.round(n * 100) / 100);
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mn], [data-mk]'); if(!b) return;
+    const a = b.dataset.mn;
+    if(b.dataset.mk){ const [y, m] = b.dataset.mk.split('-').map(Number); view = new Date(y, m - 1, 1); render(); return; }
+    if(a === 'prev' || a === 'next'){ view = new Date(view.getFullYear(), view.getMonth() + (a === 'next' ? 1 : -1), 1); render(); }
+    else if(a === 'now'){ view = new Date(); view.setDate(1); render(); }
+    else if(a === 'budget' || a === 'goal'){
+      const n = ask(a === 'budget' ? 'Monthly budget in €' : 'Savings goal in €', M()[a]);
+      if(n === undefined) return;
+      if(n) M()[a] = n; else delete M()[a];
+      saveTasks(); render();
+    }
+    else if(a === 'open' || a === 'opens'){ setSavingsMode(a === 'opens'); window.appNavGo && window.appNavGo('etracker'); }
+  });
+  window.openMoney = () => { showPage(page); render(); };
+  window.renderMoney = () => { if(page.classList.contains('active')) render(); };
+  const _ra = renderAll;   // keep the page current after syncs, undo and edits elsewhere
+  renderAll = function(){ const r = _ra.apply(this, arguments); try{ window.renderMoney(); }catch(e){} return r; };
+})();
+</script>
+<script>
 /* ---------- the side bar (#appNav): every section in one place, Dashboard = home ----------
    Today / Goals / Habits open the Dashboard views; List / Calendar / ETracker scroll the swipe pages
    (the hidden tab strip's own code still runs); Business / Other click their old nav buttons.
@@ -9403,13 +9634,14 @@ const uiSound = (() => {
   const nav = document.getElementById('appNav');
   if(!nav || !window.dashOpen) return;
   const dash = document.getElementById('dashPage'), biz = document.getElementById('businessPage'),
-        oth = document.getElementById('otherPage'), bday = document.getElementById('birthdaysPage');
+        oth = document.getElementById('otherPage'), bday = document.getElementById('birthdaysPage'), money = document.getElementById('moneyPage');
   const IDX = { list: 0, calendar: 1, etracker: 2 };
   let ready = false;
   function current(){
     if(dash.classList.contains('active')) return 'list';
     if(biz.classList.contains('active')) return 'business';
     if(bday.classList.contains('active')) return 'birthdays';
+    if(money && money.classList.contains('active')) return 'money';
     if(oth.classList.contains('active')) return 'other';
     const w = pageColumnsEl.clientWidth, i = w ? Math.round(pageColumnsEl.scrollLeft / w) : 0;
     const pg = ['list', 'calendar', 'etracker'][i] || 'list';
@@ -9428,6 +9660,7 @@ const uiSound = (() => {
     if(t === 'business') document.getElementById('businessNavBtn').click();
     else if(t === 'other') document.getElementById('otherNavBtn').click();
     else if(t === 'birthdays') document.getElementById('birthdaysNavBtn').click();
+    else if(t === 'money') window.openMoney();
     else if(t === 'sl'){ location.href = 'stock/'; return; }   // the separate stock / shopping-list app, same as the SL link in Other
     else if(t === 'archived'){ document.getElementById('archiveBtn').click(); return; }   // opens the archive sheet over the current section
     else if(t === 'wishlist'){   // the ETracker wishlist (data.wishlist, prices, €/£, totals), opened on the ETracker page
@@ -9447,7 +9680,7 @@ const uiSound = (() => {
   document.getElementById('appNavHome').addEventListener('click', () => go('list'));
   pageColumnsEl.addEventListener('scroll', () => { clearTimeout(sync._t); sync._t = setTimeout(sync, 90); }, { passive: true });
   const mo = new MutationObserver(sync);
-  [dash, biz, oth, bday].forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  [dash, biz, oth, bday, money].filter(Boolean).forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
   dash.addEventListener('click', (e) => { if(e.target.closest('[data-v]')) setTimeout(sync, 0); });
   let start = 'list'; try{ start = localStorage.getItem('tpas2:nav') || 'list'; }catch(e){}
   if(!nav.querySelector(`[data-go="${start}"]`)) start = 'list';

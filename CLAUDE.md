@@ -112,7 +112,7 @@ Phone and desktop use the same layout: one page at a time with swipe/tap navigat
 - Testing notes: the Claude desktop browser pane throttles timers and does not fire `requestAnimationFrame` while hidden, so test with headless Chrome (`--remote-debugging-port`, drive it over the DevTools protocol) and close it with `Browser.close` (killing it can lose the last localStorage writes); `file://` pages can't load the OCR worker, serve the folder over `http://localhost` for OCR tests; always run `node --check` on the extracted page script.
 
 ## Rules
-- Always merge when done: once a change is made and tested, open a PR and merge it into `main` without asking (the user authorized this). Main deploys to GitHub Pages.
+- Always merge when done: once a change is made and tested, open a PR and merge it into `main` without asking (the user authorized this). Main deploys to GitHub Pages. Don't ask "make it live?" after a preview either (the user said: "dont ask just make it live"); send the screenshot and merge in the same turn, unless the user asked to see it before it goes live.
 - Update this file when a feature is added or changed (what it does, the data it stores, the function names).
 - The owner has said Claude may commit and merge tested changes without asking first (still ask before anything destructive such as rewriting git history, or edits the owner did not ask for).
 - Never hardcode real business data (invoice names/amounts) in the source.

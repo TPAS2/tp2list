@@ -2451,6 +2451,7 @@
   .money-page .mn-goalh .mn-title{ flex: 1; min-width: 0; }
   .money-page .mn-goal .mn-goalf{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; margin-bottom: 4px !important; }
   .money-page .mn-gL > .mn-add{ margin: 0 0 6px; }
+  #moneyPage .mn-card h3 .mn-add.mn-add-h{ white-space: nowrap; flex-shrink: 0; margin: 0 auto 0 8px !important; padding: 1px 8px !important; font-size: .68rem !important; text-transform: none; letter-spacing: 0; border-radius: 8px; line-height: 1.4; }
   .money-page .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: 2; }
   @media (max-width: 760px){ .money-page.mn-fit .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: auto; } }
   /* cards you can switch on / off (▦ Cards); arrange() gives each card its width, so the rest close up */
@@ -9954,6 +9955,9 @@ const uiSound = (() => {
   }
   function arrange(){
     const h = hidden(), grid = root.querySelector('.mn-tabgrid'); if(!grid) return;
+    // the ＋ Add button of each card sits in its heading, right after the card's name (on request)
+    grid.querySelectorAll('.mn-card').forEach(card => { const a = card.querySelector('.mn-add'), h3 = card.querySelector('h3');
+      if(a && h3 && a.parentNode !== h3){ a.classList.add('mn-add-h'); h3.insertBefore(a, h3.querySelector('.mn-stat')); } });
     CARDS.forEach(([k]) => { const c = grid.querySelector('.a-' + k); if(c) c.classList.toggle('mn-off', !!h[k]); });
     // laptops: each row's visible cards share the COLS columns in proportion to their usual width
     ROWS.forEach(row => { const vis = row.filter(k => !h[k]), tot = vis.reduce((n, k) => n + CARDS.find(c => c[0] === k)[2], 0); let used = 0;

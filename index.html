@@ -2543,8 +2543,9 @@
     #moneyPage .mn-top{ margin-bottom: 6px !important; } #moneyPage .mn-top h2{ font-size: 1.25rem; }
     #moneyPage .mn-tabgrid{ gap: 8px !important; padding-bottom: 0 !important; }
     #moneyPage .mn-tabgrid > .mn-card[style*="--gc"]{ grid-column: var(--gc) !important; grid-row: var(--gr) !important; }
-    #moneyPage .mn-tabgrid > .mn-card.a-hero{ grid-row: 1 !important; }
-    #moneyPage .mn-tabgrid > .a-bill, #moneyPage .mn-tabgrid > .a-note{ grid-row: 4 !important; }
+    #moneyPage .mn-tabgrid.mn-rows{ grid-auto-rows: 2px !important; row-gap: 0 !important; align-items: stretch !important; }
+    #moneyPage .mn-tabgrid.mn-rows > .mn-card{ margin-bottom: 8px !important; align-self: stretch !important; }
+    #moneyPage .mn-tabgrid.mn-rows.mn-measure > .mn-card{ align-self: start !important; }
     #moneyPage .mn-tabgrid > .mn-card{ padding: 9px 11px !important; }
     #moneyPage .mn-card h3{ font-size: .6rem !important; margin-bottom: 5px !important; }
     #moneyPage .mn-hero{ padding: 8px 14px !important; } #moneyPage .mn-hero h3{ display: none; } #moneyPage .mn-big{ font-size: 1.6rem !important; }
@@ -9920,7 +9921,8 @@ const uiSound = (() => {
   }
   function packRow1(grid, vis){
     const cards = vis.map(k => grid.querySelector('.a-' + k));
-    cards.forEach(c => { c.style.removeProperty('--gc'); c.style.removeProperty('--gr'); });
+    const all = [...grid.querySelectorAll('.mn-card')];
+    all.forEach(c => { c.style.removeProperty('--gc'); c.style.removeProperty('--gr'); }); grid.classList.remove('mn-rows');
     if(!window.matchMedia('(min-width: 1101px)').matches || !cards.length) return;
     const gap = parseFloat(getComputedStyle(grid).columnGap) || 8, colW = (grid.clientWidth - (COLS - 1) * gap) / COLS;
     const need = cards.map(cardNeed), hgt = cards.map(c => { c.style.alignSelf = 'start'; const h = c.offsetHeight; c.style.alignSelf = ''; return h; });
@@ -9936,8 +9938,11 @@ const uiSound = (() => {
     let best = null;
     configs.forEach(ps => { const sl = build(ps), width = sl.reduce((a, x) => a + Math.max(6, exactOf(x)), 0),
         height = Math.max(...sl.map(x => x.reduce((a, i) => a + hgt[i], 0) + gap * (x.length - 1)));
-      const ok = width <= COLS, score = ok ? [0, height, ps.length] : [1, width, 0];
-      if(!best || score[0] < best.score[0] || (score[0] === best.score[0] && (score[1] < best.score[1] - 1 || (Math.abs(score[1] - best.score[1]) <= 1 && score[2] < best.score[2])))) best = { sl, score }; });
+      // empty space: under each column, (tallest column − this column) × its width
+      const waste = sl.reduce((a, x) => a + (height - (x.reduce((b, i) => b + hgt[i], 0) + gap * (x.length - 1))) * Math.max(6, exactOf(x)), 0);
+      const ok = width <= COLS, score = ok ? [0, height, waste] : [1, width, 0];
+      // lowest height first (within a few px), then the least empty space
+      if(!best || score[0] < best.score[0] || (score[0] === best.score[0] && (score[1] < best.score[1] - 4 || (Math.abs(score[1] - best.score[1]) <= 4 && score[2] < best.score[2])))) best = { sl, score }; });
     const lines = [best.sl];
     lines.forEach((line, li) => {
       const exact = line.map(exactOf), sumE = exact.reduce((a, b) => a + b, 0), scale = COLS / sumE;
@@ -9952,6 +9957,21 @@ const uiSound = (() => {
           c.style.setProperty('--gr', sl.length === 2 ? String(r + 2) : '2 / span 2'); });   // grid row 1 is the money banner
         start += cols[si]; });
     });
+    // heights: the grid has 2px rows, so each card takes just its own height and a stacked card sits right under the one
+    // above it (no gap under a short card because its neighbour is tall); single cards stretch to the tallest column
+    const U = 2, GAP = 8, span = (el) => Math.ceil((el.offsetHeight + GAP) / U);
+    const hero = grid.querySelector('.a-hero'), row2 = ROWS[1].map(k => grid.querySelector('.a-' + k)).filter(c => c && !c.classList.contains('mn-off'));
+    row2.forEach(c => c.style.setProperty('--gc', 'span ' + (c.style.getPropertyValue('--sp') || 60)));
+    if(hero) hero.style.setProperty('--gc', '1 / -1');
+    grid.classList.add('mn-rows', 'mn-measure');
+    const sp = new Map(); [hero, ...cards, ...row2].forEach(c => { if(c) sp.set(c, span(c)); });
+    grid.classList.remove('mn-measure');
+    let r = 1; if(hero){ hero.style.setProperty('--gr', `1 / span ${sp.get(hero)}`); r += sp.get(hero); }
+    const H = Math.max(...best.sl.map(sl => sl.reduce((a, ci) => a + sp.get(cards[ci]), 0)));
+    best.sl.forEach(sl => { if(sl.length === 1){ cards[sl[0]].style.setProperty('--gr', `${r} / span ${H}`); return; }
+      const top = sp.get(cards[sl[0]]); cards[sl[0]].style.setProperty('--gr', `${r} / span ${top}`); cards[sl[1]].style.setProperty('--gr', `${r + top} / span ${H - top}`); });
+    r += H;
+    const h2 = Math.max(0, ...row2.map(c => sp.get(c))); row2.forEach(c => c.style.setProperty('--gr', `${r} / span ${h2}`));
   }
   function arrange(){
     const h = hidden(), grid = root.querySelector('.mn-tabgrid'); if(!grid) return;

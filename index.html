@@ -2269,7 +2269,7 @@
   .mn-items{ display: flex; flex-direction: column; gap: 6px; }
   .mn-item{ display: grid; grid-template-columns: minmax(0, 1fr) 110px 30px; gap: 6px; align-items: center; }
   .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr) 30px; }
-  .mn-item.calc{ grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr) 30px; }
+  .mn-item.calc{ grid-template-columns: 26px 30px minmax(0, 1fr) minmax(0, 1fr) 30px; }
   .mn-in{ width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid transparent; background: rgba(255,255,255,.07); color: var(--text); border-radius: 10px; padding: 8px 10px; font: 500 .9rem -apple-system, system-ui, sans-serif; outline: none; }
   .mn-in:focus{ border-color: var(--accent2, #7fb2ff); background: rgba(255,255,255,.11); }
   .mn-in.amt{ text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -2328,7 +2328,7 @@
   .money-page .mn-item{ grid-template-columns: minmax(0, 1fr) 92px 26px; gap: 4px; }
   .money-page .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr) 26px; }
   .money-page .mn-item.bill{ grid-template-columns: 30px minmax(0, 1fr) 76px 52px 26px; }
-  .money-page .mn-item.calc{ grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr) 26px; }
+  .money-page .mn-item.calc{ grid-template-columns: 22px 28px minmax(0, 1fr) minmax(0, 1fr) 26px; }
   .money-page .mn-x{ width: 26px; height: 26px; font-size: 12px; }
   .money-page .mn-add{ margin-top: 6px; padding: 5px 11px; font-size: .78rem; border-radius: 10px; }
   .money-page .mn-empty{ font-size: .8rem; padding: 2px 0; }
@@ -2394,7 +2394,7 @@
   .money-page.mn-fit .mn-wrap{ flex: none; max-width: none; }
   body:has(#moneyPage.active) .wrap{ max-width: none; }
   html body .restaurants-page.money-page.active.mn-fit{ max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
-  .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: none; padding-bottom: 90px; gap: 8px; grid-template-columns: repeat(24, minmax(0, 1fr));
+  .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: none; padding-bottom: 90px; gap: 8px; grid-template-columns: repeat(60, minmax(0, 1fr));
     grid-template-rows: auto; align-items: start; }
   .money-page.mn-fit .mn-tabgrid > .mn-card{ min-height: 0; display: flex; flex-direction: column; overflow: hidden; align-self: stretch; margin: 0; }
   .money-page.mn-fit .mn-tabgrid > .a-hero{ align-self: start; }
@@ -2434,12 +2434,12 @@
     .money-page.mn-fit .mn-goalcard .mn-gB .mn-daily{ margin-top: 8px; }
     .money-page.mn-fit .mn-item.bill{ grid-template-columns: 30px minmax(0, 1fr) 80px 58px 26px; }
     .money-page.mn-fit .mn-item.inc{ grid-template-columns: 30px minmax(0, 1fr) 90px 26px; }
-    .money-page.mn-fit .mn-item.calc{ grid-template-columns: 22px minmax(0, 1.6fr) minmax(0, 1fr) 26px; }
+    .money-page.mn-fit .mn-item.calc{ grid-template-columns: 22px 28px minmax(0, 1.6fr) minmax(0, 1fr) 26px; }
     .money-page.mn-fit .mn-hero .mn-chips{ grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   /* income rows: € / £ button before the name; pounds count in euro (WISH_GBP_EUR) */
-  .money-page .mn-item.calc{ grid-template-columns: 22px minmax(0, 1.6fr) minmax(90px, 1fr) 24px; }
+  .money-page .mn-item.calc{ grid-template-columns: 22px 28px minmax(0, 1.6fr) minmax(90px, 1fr) 24px; }
   .money-page .mn-item.inc{ grid-template-columns: 30px minmax(0, 1fr) minmax(0, .7fr) 24px; }
   .money-page .mn-cur{ height: 100%; min-height: 30px; border: 0; border-radius: 8px; background: rgba(255,255,255,.08); color: var(--text); font-weight: 700; cursor: pointer; padding: 0; }
   html[data-theme="light"] .money-page .mn-cur{ background: rgba(0,0,0,.06); }
@@ -2454,7 +2454,7 @@
   .money-page .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: 2; }
   @media (max-width: 760px){ .money-page.mn-fit .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: auto; } }
   /* cards you can switch on / off (▦ Cards); arrange() gives each card its width, so the rest close up */
-  .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-area: auto !important; grid-column: span var(--sp, 24) !important; }
+  .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-area: auto !important; grid-column: span var(--sp, 60) !important; }
   .money-page.mn-fit .mn-tabgrid > .mn-card.mn-off{ display: none !important; }
   @media (max-width: 1100px) and (min-width: 761px){ .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-column: span var(--sp2, 6) !important; } }
   @media (max-width: 760px){ .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-column: 1 / -1 !important; } }
@@ -2541,6 +2541,9 @@
   @media (min-width: 1101px){
     #moneyPage .mn-top{ margin-bottom: 6px !important; } #moneyPage .mn-top h2{ font-size: 1.25rem; }
     #moneyPage .mn-tabgrid{ gap: 8px !important; padding-bottom: 0 !important; }
+    #moneyPage .mn-tabgrid > .mn-card[style*="--gc"]{ grid-column: var(--gc) !important; grid-row: var(--gr) !important; }
+    #moneyPage .mn-tabgrid > .mn-card.a-hero{ grid-row: 1 !important; }
+    #moneyPage .mn-tabgrid > .a-bill, #moneyPage .mn-tabgrid > .a-note{ grid-row: 4 !important; }
     #moneyPage .mn-tabgrid > .mn-card{ padding: 9px 11px !important; }
     #moneyPage .mn-card h3{ font-size: .6rem !important; margin-bottom: 5px !important; }
     #moneyPage .mn-hero{ padding: 8px 14px !important; } #moneyPage .mn-hero h3{ display: none; } #moneyPage .mn-big{ font-size: 1.6rem !important; }
@@ -2550,7 +2553,8 @@
     #moneyPage .mn-item.inc{ grid-template-columns: 26px minmax(0, 1fr) 76px 18px !important; }
     #moneyPage .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr) 18px !important; }
     #moneyPage .mn-item.bill{ grid-template-columns: 26px minmax(0, 1fr) 90px 56px 18px !important; }
-    #moneyPage .mn-item.calc{ grid-template-columns: 16px minmax(0, 1fr) 66px 16px !important; gap: 3px !important; }   /* Other money is narrow (25%): label and amount on one row, tight columns */
+    #moneyPage .mn-item.calc{ grid-template-columns: 15px 22px minmax(0, 1fr) 60px 14px !important; gap: 3px !important; }
+    #moneyPage .mn-item.calc .mn-cur{ font-size: .72rem !important; }   /* Other money is narrow (25%): label and amount on one row, tight columns */
     #moneyPage .mn-item.calc .mn-in{ padding: 3px 5px !important; }
     #moneyPage .mn-item{ gap: 4px !important; margin-bottom: 4px !important; }
     #moneyPage .a-bill .mn-items{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }   /* expenses in two columns side by side (on request) */ #moneyPage .mn-cur{ min-height: 27px !important; }
@@ -9836,7 +9840,7 @@ const uiSound = (() => {
             <div class="mn-chip"><small>${wName}</small><b>${sgn(w.balance)}</b></div>
             ${hasRev ? `<div class="mn-chip"><small>Cash</small><b>${sgn(w.balance - rev)}</b></div><div class="mn-chip"><small>Revolut</small><b>${sgn(rev)}</b></div>` : ''}
             <div class="mn-chip"><small>${sName}</small><b>${sgn(s.balance)}</b></div>
-            ${isNow ? `<div class="mn-chip"><small>Net worth</small><b data-live="worth">${LIVE.worth()}</b></div>` : ''}
+            ${isNow ? `<div class="mn-chip"><small>Net worth €</small><b data-live="worthE">${LIVE.worthE()}</b></div><div class="mn-chip"><small>Net worth £</small><b data-live="worthG">${LIVE.worthG()}</b></div><div class="mn-chip"><small>Net worth total</small><b data-live="worth">${LIVE.worth()}</b></div>` : ''}
           </div></div>
         </div>
 
@@ -9848,7 +9852,7 @@ const uiSound = (() => {
       </div>`;
     requestAnimationFrame(placeLine);
   }
-  window.addEventListener('resize', () => { if(page.classList.contains('active')) placeLine(); });
+  window.addEventListener('resize', () => { if(page.classList.contains('active')){ placeLine(); clearTimeout(window.__mnAr); window.__mnAr = setTimeout(() => { try{ arrange(); }catch(e){} }, 120); } });
   // the dashed budget line sits at the budget's height on the bars' own scale
   function placeLine(){
     const line = root.querySelector('.mn-line'), col = root.querySelector('.mn-col'), b = col && col.querySelector('.mn-b'), chart = root.querySelector('.mn-chart');
@@ -9884,16 +9888,71 @@ const uiSound = (() => {
      notes, calc1 / calc2 {name, rows [{id, label, val}]}. The tab on screen is per device (tpas2:money:tab). ---- */
   // cards that can be switched off (data.money.hide = {loan: true, …}, synced); the hero always stays
   // on request: row 1 = Goals, Income, Loans, I owe, Owned; row 2 = Monthly / yearly expenses (left) and Other money (right)
-  const CARDS = [['goal', 'Goals', 5, 3], ['inc', 'Income', 5, 3], ['loan', 'Loans', 5, 3], ['owed', 'I owe', 5, 3], ['own', 'Owned', 4, 3], ['bill', 'Monthly / yearly expenses', 18, 3], ['note', 'Other money', 6, 3]];
+  const CARDS = [['goal', 'Goals', 5, 3], ['inc', 'Income', 5, 3], ['loan', 'Loans', 5, 3], ['owed', 'I owe', 5, 3], ['own', 'Owned', 4, 3], ['bill', 'Monthly / yearly expenses', 44, 3], ['note', 'Other money', 16, 3]];
   const ROWS = [['goal', 'inc', 'loan', 'owed', 'own'], ['bill', 'note']];
   let cardMenu = false;
   const hidden = () => { const m = M(); if(!m.hide || typeof m.hide !== 'object') m.hide = {}; return m.hide; };
+  // laptops (≥1101px, 24 columns): row 1 cards get a width that follows their longest text, and two short cards
+  // stack in one column when together they are no taller than the tallest card (on request: no cut-off text, no empty boxes)
+  const COLS = 60;   // laptop grid columns (fine, so each card can get the width its text needs)
+  let measureCtx = null;
+  function textW(el, text){ measureCtx = measureCtx || document.createElement('canvas').getContext('2d'); const cs = getComputedStyle(el);
+    measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return measureCtx.measureText(text).width; }
+  function cardNeed(card){   // the width (px) the card needs so none of its text is cut
+    let need = 0;
+    card.querySelectorAll('.mn-item').forEach(row => { const gap = parseFloat(getComputedStyle(row).columnGap) || 0; let w = 0, n = 0;
+      let flex = 0, nFlex = 0;   // text boxes in 1fr columns share the free space equally, so they all need the widest one's width
+      [...row.children].forEach(ch => { if(ch.offsetParent === null) return; n++;
+        if(ch.matches('input.mn-in') && !ch.classList.contains('amt')){ flex = Math.max(flex, textW(ch, ch.value || ch.placeholder || '') + 26); nFlex++; }
+        else if(ch.matches('input.mn-in')) w += Math.max(ch.offsetWidth, textW(ch, ch.value || ch.placeholder || '') + 26);
+        else w += ch.offsetWidth; });
+      w += flex * nFlex;
+      need = Math.max(need, w + gap * Math.max(0, n - 1)); });
+    const h3 = card.querySelector('h3'); if(h3) need = Math.max(need, textW(h3, h3.textContent.replace(/\s+/g, ' ').trim()) + 24);
+    const cs = getComputedStyle(card); return need + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2;
+  }
+  function packRow1(grid, vis){
+    const cards = vis.map(k => grid.querySelector('.a-' + k));
+    cards.forEach(c => { c.style.removeProperty('--gc'); c.style.removeProperty('--gr'); });
+    if(!window.matchMedia('(min-width: 1101px)').matches || !cards.length) return;
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 8, colW = (grid.clientWidth - (COLS - 1) * gap) / COLS;
+    const need = cards.map(cardNeed), hgt = cards.map(c => { c.style.alignSelf = 'start'; const h = c.offsetHeight; c.style.alignSelf = ''; return h; });
+    // stack the two shortest of Loans / I owe / Owned if they fit under the tallest card
+    const small = vis.map((k, i) => i).filter(i => ['loan', 'owed', 'own'].includes(vis[i])).sort((a, b) => hgt[a] - hgt[b]);
+    let pair = null;
+    if(small.length >= 2){ const [a, b] = small, others = vis.map((k, i) => i).filter(i => i !== a && i !== b), tall = Math.max(0, ...others.map(i => hgt[i]));
+      if(others.length && hgt[a] + hgt[b] + gap <= tall + 4) pair = [Math.min(a, b), Math.max(a, b)]; }
+    // columns: one slot per card, the stacked pair shares a slot
+    const mkSlots = (pr) => { const out = []; vis.forEach((k, i) => { if(pr && i === pr[1]) return; out.push(pr && i === pr[0] ? [pr[0], pr[1]] : [i]); }); return out; };
+    const exactOf = (sl) => (Math.max(...sl.map(i => need[i])) + gap) / (colW + gap);
+    let slots = mkSlots(pair);
+    const fits = (g) => g.reduce((a, sl) => a + Math.max(6, exactOf(sl)), 0) <= COLS;
+    // too wide for one line (smaller laptops): no stacking, and the cards go on two lines so no text is cut
+    // not wide enough for five cards side by side: stack the two shortest anyway (the row gets a bit taller) before going to two lines
+    if(!fits(slots) && !pair && small.length >= 2){ const alt = mkSlots([Math.min(small[0], small[1]), Math.max(small[0], small[1])]); if(fits(alt)){ pair = [Math.min(small[0], small[1]), Math.max(small[0], small[1])]; slots = alt; } }
+    let lines = [slots];
+    if(!fits(slots)){ pair = null; slots = mkSlots(null); const half = Math.ceil(slots.length / 2); lines = [slots.slice(0, half), slots.slice(half)]; }
+    lines.forEach((line, li) => {
+      const exact = line.map(exactOf), sumE = exact.reduce((a, b) => a + b, 0), scale = COLS / sumE;
+      let cols = exact.map(e => Math.max(6, Math.floor(e * scale)));
+      let left = COLS - cols.reduce((a, b) => a + b, 0);
+      const order = exact.map((e, i) => i).sort((a, b) => (exact[b] * scale - cols[b]) - (exact[a] * scale - cols[a]));
+      for(let k = 0; left > 0; k++, left--) cols[order[k % order.length]]++;
+      for(; left < 0; left++){ const wi = cols.indexOf(Math.max(...cols)); cols[wi]--; }
+      let start = 1;
+      line.forEach((sl, si) => { sl.forEach((ci, r) => { const c = cards[ci];
+          c.style.setProperty('--gc', `${start} / span ${cols[si]}`);
+          c.style.setProperty('--gr', lines.length === 2 ? String(li + 2) : sl.length === 2 ? String(r + 2) : '2 / span 2'); });   // grid row 1 is the money banner
+        start += cols[si]; });
+    });
+  }
   function arrange(){
     const h = hidden(), grid = root.querySelector('.mn-tabgrid'); if(!grid) return;
     CARDS.forEach(([k]) => { const c = grid.querySelector('.a-' + k); if(c) c.classList.toggle('mn-off', !!h[k]); });
-    // laptops: each row's visible cards share the 24 columns in proportion to their usual width
+    // laptops: each row's visible cards share the COLS columns in proportion to their usual width
     ROWS.forEach(row => { const vis = row.filter(k => !h[k]), tot = vis.reduce((n, k) => n + CARDS.find(c => c[0] === k)[2], 0); let used = 0;
-      vis.forEach((k, i) => { const w = CARDS.find(c => c[0] === k)[2], sp = i === vis.length - 1 ? 24 - used : Math.max(3, Math.round(w * 24 / tot)); used += sp; const c = grid.querySelector('.a-' + k); if(c) c.style.setProperty('--sp', sp); }); });
+      vis.forEach((k, i) => { const w = CARDS.find(c => c[0] === k)[2], sp = i === vis.length - 1 ? COLS - used : Math.max(6, Math.round(w * COLS / tot)); used += sp; const c = grid.querySelector('.a-' + k); if(c) c.style.setProperty('--sp', sp); }); });
+    packRow1(grid, ROWS[0].filter(k => !h[k]));
     // tablets (6 columns): goals full width, the rest two per row, an odd one out full width
     CARDS.forEach(([k], i) => { const c = grid.querySelector('.a-' + k); if(c) c.style.order = i + 1; });   // page order follows CARDS, whatever order they were built in
     const rest = CARDS.map(c => c[0]).filter(k => !h[k]);
@@ -9928,6 +9987,15 @@ const uiSound = (() => {
   const loansLeft = () => arr('loans').reduce((n, l) => { const f = loanInfo(l); return n + f.toPay * f.rate; }, 0);
   const owedSum = (dir) => arr('owed').filter(o => (o.dir || 'in') === dir).reduce((n, o) => n + num(o.amount), 0);
   const ownedSum = () => arr('owned').reduce((n, o) => n + num(o.value), 0);
+  // Other money rows, each in its own currency (€ unless set to £); the values may be formulas
+  const otherVals = () => { const sh = calcSheet('calc1'), memo = new Map(); return calc('calc1').rows.map((r, i) => { let v = 0;
+      if(String(r.val).trim() !== ''){ try{ const x = sheetCellValue(sh, 'B' + (i + 1), new Set(), memo); if(typeof x === 'number') v = x; }catch(e){} }
+      return { v, gbp: r.cur === 'GBP' }; }); };
+  const otherSum = (gbp) => otherVals().filter(o => o.gbp === gbp).reduce((n, o) => n + o.v, 0);
+  const loansIn = (gbp) => arr('loans').filter(l => (l.cur === 'GBP') === gbp).reduce((n, l) => n + loanInfo(l).toPay, 0);   // in the loan's own currency
+  // three net worths (on request): everything in euro, everything in pounds, and both together in euro
+  const worthEur = () => cashNow() + ownedSum() + otherSum(false) - owedSum('out') - loansIn(false);
+  const worthGbp = () => otherSum(true) - loansIn(true);
   const cashNow = () => { const k = mk(new Date()); return on(false, () => computeMonthStats(k)).balance + on(true, () => computeMonthStats(k)).balance; };
   const inp = (key, it, f, ph, type, cls) => `<input class="mn-in ${cls || ''}" data-key="${key}" data-id="${it.id}" data-f="${f}" ${type === 'num' ? 'inputmode="decimal"' : type === 'month' ? 'type="month"' : ''} placeholder="${ph}" value="${esc(it[f] == null ? '' : it[f])}" autocomplete="off">`;
   const del = (key, it) => `<button type="button" class="mn-x" data-del="${key}" data-id="${it.id}" aria-label="Remove" title="Remove (kept in Archived)">✕</button>`;
@@ -10009,12 +10077,14 @@ const uiSound = (() => {
         <div class="mn-row big"><span>Still needed</span><b class="${left ? 'mn-neg' : 'mn-pos'}">${left ? eur(left, 2) : 'Nothing 🎉'}</b></div></div>`; },
     billConv: (id) => { const x = arr('bills').find(o => o.id === id); return x && num(x.amount) ? '≈ ' + eur(incEur(x), 2) + (x.freq === 'y' ? ' a year' : ' a month') : ''; },
     incConv: (id) => { const x = arr('income').find(o => o.id === id); return x && num(x.amount) ? '≈ ' + eur(incEur(x), 2) + ' a month' : ''; },
-    otherT: () => { const sh = calcSheet('calc1'), memo = new Map(); let t = 0; calc('calc1').rows.forEach((r, i) => { if(String(r.val).trim() === '') return; try{ const v = sheetCellValue(sh, 'B' + (i + 1), new Set(), memo); if(typeof v === 'number') t += v; }catch(e){} }); return eur(t, 2); },
+    otherT: () => eur(otherSum(false) + otherSum(true) * WISH_GBP_EUR, 2),   // heading in euro: pound rows converted
     owedIn: () => eur(owedSum('in'), 2), owedOut: () => eur(owedSum('out'), 2),
     owedNet: () => sgn(owedSum('in') - owedSum('out')),
     loansM: () => eur(loansM(), 2), loansLeft: () => eur(loansLeft(), 2), loansN: () => String(arr('loans').filter(l => loanInfo(l).left > 0).length),
     owned: () => eur(ownedSum(), 2),
-    worth: () => sgn(cashNow() + ownedSum() - owedSum('out') - loansLeft()),
+    worth: () => sgn(worthEur() + worthGbp() * WISH_GBP_EUR),
+    worthE: () => sgn(worthEur()),
+    worthG: () => { const v = worthGbp(); return (v < 0 ? '−£' : '£') + Math.abs(v).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
     incM: () => eur(incomeM(), 2), incY: () => eur(incomeM() * 12, 2),
     billsM: () => eur(monthlyBills(), 2), billsY: () => eur(yearlyBills(), 2),
     leftM: () => sgn(incomeM() - monthlyBills() - loansM()),
@@ -10055,7 +10125,7 @@ const uiSound = (() => {
       <div class="mn-card s6 a-owed">${'<h3>' + head('I owe', [['', 'owedOut', 'mn-neg']]) + '</h3>'}<div class="mn-body">
         ${owedList('out', 'Who you owe')}${addBtn('owed', 'Add', 'data-dir="out"')}</div></div>
       <div class="mn-card s4 a-note">${'<h3>' + head('Other money', [['', 'otherT', 'mn-pos']]) + '</h3>'}<div class="mn-body">
-        <div class="mn-items">${calc('calc1').rows.map((r, i) => `<div class="mn-item calc"><span class="mn-ref" title="Use B${i + 1} in another row's formula">B${i + 1}</span>${inp('calc1', r, 'label', 'e.g. Business account')}${inp('calc1', r, 'val', "€ or ='Section 2'!B3", '', 'amt val')}${del('calc1.rows', r)}</div>`).join('')}</div>
+        <div class="mn-items">${calc('calc1').rows.map((r, i) => `<div class="mn-item calc"><span class="mn-ref" title="Use B${i + 1} in another row's formula">B${i + 1}</span>${curBtn('calc1', r)}${inp('calc1', r, 'label', 'e.g. Business account')}${inp('calc1', r, 'val', "€ or ='Section 2'!B3", '', 'amt val')}${del('calc1.rows', r)}</div>`).join('')}</div>
         ${addBtn('calc1', 'Add')}
 </div></div>`;
   }
@@ -10122,7 +10192,7 @@ const uiSound = (() => {
   }
   root.addEventListener('click', (e) => {
     const t = e.target.closest('[data-tab], [data-add], [data-del], [data-pay], [data-cur]'); if(!t) return;
-    if(t.dataset.cur){ const x = arr(t.dataset.list || 'income').find(o => o.id === t.dataset.cur); if(!x) return; if(x.cur === 'GBP') delete x.cur; else x.cur = 'GBP'; saveTasks(); render(); return; }
+    if(t.dataset.cur){ const x = (t.dataset.list === 'calc1' ? calc('calc1').rows : arr(t.dataset.list || 'income')).find(o => o.id === t.dataset.cur); if(!x) return; if(x.cur === 'GBP') delete x.cur; else x.cur = 'GBP'; saveTasks(); render(); return; }
     if(t.dataset.add){ addTo(t.dataset.add, t.dataset.dir); return; }
     if(t.dataset.del){ removeFrom(t.dataset.del, t.dataset.id); return; }
     if(t.dataset.pay){ const l = arr('loans').find(x => x.id === t.dataset.id); if(!l) return; const f = loanInfo(l);

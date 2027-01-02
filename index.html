@@ -2451,6 +2451,12 @@
   .money-page .mn-goalh .mn-title{ flex: 1; min-width: 0; }
   .money-page .mn-goal .mn-goalf{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; margin-bottom: 4px !important; }
   .money-page .mn-gL > .mn-add{ margin: 0 0 6px; }
+  /* phones: I owe rows on one line — name, amount, what for, ✕ (on request) */
+  @media (max-width: 760px){
+    #moneyPage .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1.25fr) 20px !important; gap: 4px !important; }
+    #moneyPage .mn-item.c3 .note{ grid-column: auto !important; grid-row: auto !important; }
+    #moneyPage .mn-item.c3 .mn-in{ padding-left: 6px !important; padding-right: 6px !important; }
+  }
   #moneyPage .mn-card h3 .mn-add.mn-add-h{ white-space: nowrap; flex-shrink: 0; margin: 0 auto 0 8px !important; padding: 1px 8px !important; font-size: .68rem !important; text-transform: none; letter-spacing: 0; border-radius: 8px; line-height: 1.4; }
   .money-page .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: 2; }
   @media (max-width: 760px){ .money-page.mn-fit .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: auto; } }

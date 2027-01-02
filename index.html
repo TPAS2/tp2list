@@ -6448,6 +6448,12 @@ function sheetNameRe(name){
   return '(?<![A-Za-z0-9_.\'])(?:\'' + esc.replace(/'/g, "''") + '\'|' + esc + ')!';
 }
 function sheetFormulaEach(f, fn){ return f.split('"').map((seg, i) => i % 2 ? seg : fn(seg)).join('"'); }   // skips text inside "quotes"
+// formulas outside the Business sheets that can point at a section (Money > Other money rows, `data.money.calc1/2.rows[].val`)
+function outsideFormulas(){
+  const m = typeof data !== 'undefined' && data.money; const out = [];
+  if(m) ['calc1', 'calc2'].forEach(k => { if(m[k] && Array.isArray(m[k].rows)) m[k].rows.forEach(r => out.push(r)); });
+  return out;   // objects whose .val may hold a formula
+}
 function sheetFixOtherRefs(sh, axis, pt, edge){   // pt(i): new index of a single cell (null = deleted); edge(i, isEnd): new index of a range edge
   const tabs = (typeof data !== 'undefined' && data.businessTabs || []).filter(t => t.sheet);
   const owner = tabs.find(t => t.sheet === sh);
@@ -6455,12 +6461,9 @@ function sheetFixOtherRefs(sh, axis, pt, edge){   // pt(i): new index of a singl
   const re = new RegExp('(' + sheetNameRe(owner.name) + ')(\\$?)([A-Za-z]{1,3})(\\$?)(\\d+)(?::(\\$?)([A-Za-z]{1,3})(\\$?)(\\d+))?(?![A-Za-z0-9_(])', 'gi');
   const idx = (c, r) => axis === 'r' ? +r : colFromLetters(c.toUpperCase());
   const put = (v, c, r) => axis === 'r' ? [c, v] : [colName(v), r];
-  for(const t of tabs){
-    const cells = t.sheet.cells;
-    for(const k in cells){
-      const raw = cells[k];
-      if(typeof raw !== 'string' || raw[0] !== '=' || raw.indexOf('!') < 0) continue;
-      cells[k] = sheetFormulaEach(raw, (seg) => seg.replace(re, (m, pre, d1, c1, d2, r1, d3, c2, d4, r2) => {
+  const fix = (raw) => {
+      if(typeof raw !== 'string' || raw[0] !== '=' || raw.indexOf('!') < 0) return raw;
+      return sheetFormulaEach(raw, (seg) => seg.replace(re, (m, pre, d1, c1, d2, r1, d3, c2, d4, r2) => {
         if(c2 === undefined){
           const v = pt(idx(c1, r1));
           if(v === null) return '#REF!';
@@ -6472,8 +6475,9 @@ function sheetFixOtherRefs(sh, axis, pt, edge){   // pt(i): new index of a singl
         const [ca, ra] = put(a, c1, r1), [cb, rb] = put(b, c2, r2);
         return pre + d1 + ca + d2 + ra + ':' + d3 + cb + d4 + rb;
       }));
-    }
-  }
+  };
+  for(const t of tabs){ const cells = t.sheet.cells; for(const k in cells) cells[k] = fix(cells[k]); }
+  for(const r of outsideFormulas()) r.val = fix(r.val);   // Money's Other money rows follow the moved cells too
 }
 function sheetRenameRefs(oldName, newName){   // after a section is renamed: other sections' formulas use the new name
   const o = String(oldName || '').trim(), n = String(newName || '').trim();
@@ -6487,6 +6491,8 @@ function sheetRenameRefs(oldName, newName){   // after a section is renamed: oth
       if(typeof raw === 'string' && raw[0] === '=' && raw.indexOf('!') >= 0) t.sheet.cells[k] = sheetFormulaEach(raw, (seg) => seg.replace(re, () => to));
     }
   }
+  for(const r of outsideFormulas()){ const raw = r.val;
+    if(typeof raw === 'string' && raw[0] === '=' && raw.indexOf('!') >= 0) r.val = sheetFormulaEach(raw, (seg) => seg.replace(re, () => to)); }
 }
 
 // insert n blank rows (axis 'r', 1-based) or columns (axis 'c', 0-based) before index `at`; everything from there on shifts down / right

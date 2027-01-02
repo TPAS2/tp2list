@@ -2394,7 +2394,7 @@
   .money-page.mn-fit .mn-wrap{ flex: none; max-width: none; }
   body:has(#moneyPage.active) .wrap{ max-width: none; }
   html body .restaurants-page.money-page.active.mn-fit{ max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
-  .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: none; padding-bottom: 90px; gap: 8px; grid-template-columns: repeat(12, minmax(0, 1fr));
+  .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: none; padding-bottom: 90px; gap: 8px; grid-template-columns: repeat(24, minmax(0, 1fr));
     grid-template-rows: auto; align-items: start; }
   .money-page.mn-fit .mn-tabgrid > .mn-card{ min-height: 0; display: flex; flex-direction: column; overflow: hidden; align-self: stretch; margin: 0; }
   .money-page.mn-fit .mn-tabgrid > .a-hero{ align-self: start; }
@@ -2454,7 +2454,7 @@
   .money-page .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: 2; }
   @media (max-width: 760px){ .money-page.mn-fit .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: auto; } }
   /* cards you can switch on / off (▦ Cards); arrange() gives each card its width, so the rest close up */
-  .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-area: auto !important; grid-column: span var(--sp, 12) !important; }
+  .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-area: auto !important; grid-column: span var(--sp, 24) !important; }
   .money-page.mn-fit .mn-tabgrid > .mn-card.mn-off{ display: none !important; }
   @media (max-width: 1100px) and (min-width: 761px){ .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-column: span var(--sp2, 6) !important; } }
   @media (max-width: 760px){ .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-column: 1 / -1 !important; } }
@@ -2536,6 +2536,25 @@
   html[data-theme="light"] .mn-month{ background: #fff; border-color: rgba(15,22,65,.12); }
   html[data-theme="light"] .mn-edit{ background: rgba(15,22,65,.04); border-color: rgba(15,22,65,.14); }
   html[data-theme="light"] .mn-hero .mn-edit{ background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.4); color: #fff; }
+
+  /* laptops: compact cards and a slim money banner so the whole page fits on one screen (on request) */
+  @media (min-width: 1101px){
+    #moneyPage .mn-top{ margin-bottom: 6px !important; } #moneyPage .mn-top h2{ font-size: 1.25rem; }
+    #moneyPage .mn-tabgrid{ gap: 8px !important; padding-bottom: 0 !important; }
+    #moneyPage .mn-tabgrid > .mn-card{ padding: 9px 11px !important; }
+    #moneyPage .mn-card h3{ font-size: .6rem !important; margin-bottom: 5px !important; }
+    #moneyPage .mn-hero{ padding: 8px 14px !important; } #moneyPage .mn-hero h3{ display: none; } #moneyPage .mn-big{ font-size: 1.6rem !important; }
+    #moneyPage .mn-chip{ padding: 4px 10px !important; } #moneyPage .mn-chip b{ font-size: .9rem !important; }
+    #moneyPage .mn-in{ height: 27px !important; font-size: .8rem !important; padding: 3px 7px !important; }
+    #moneyPage .mn-item, #moneyPage .mn-item.inc{ grid-template-columns: minmax(0, 1fr) 76px 18px !important; }
+    #moneyPage .mn-item.inc{ grid-template-columns: 26px minmax(0, 1fr) 76px 18px !important; }
+    #moneyPage .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr) 18px !important; }
+    #moneyPage .mn-item.bill{ grid-template-columns: 26px minmax(0, 1fr) 90px 56px 18px !important; }
+    #moneyPage .mn-item.calc{ grid-template-columns: 22px minmax(0, 1fr) 120px 18px !important; }
+    #moneyPage .mn-item{ gap: 4px !important; margin-bottom: 4px !important; } #moneyPage .mn-cur{ min-height: 27px !important; }
+    #moneyPage .mn-add{ padding: 2px 8px !important; font-size: .72rem !important; margin-top: 2px !important; }
+    #moneyPage .mn-gtot{ margin-top: 6px !important; padding-top: 4px !important; } #moneyPage .mn-gtot .mn-row{ padding: 1px 0 !important; font-size: .78rem; }
+  }
 </style>
 </head>
 <body>
@@ -9862,16 +9881,17 @@ const uiSound = (() => {
      start 'YYYY-MM', paid?}], owned [{id, name, value}], income [{id, name, amount}], bills [{id, name, amount, freq 'm'|'y'}],
      notes, calc1 / calc2 {name, rows [{id, label, val}]}. The tab on screen is per device (tpas2:money:tab). ---- */
   // cards that can be switched off (data.money.hide = {loan: true, …}, synced); the hero always stays
-  const CARDS = [['goal', 'Goals', 4, 3], ['inc', 'Income', 4, 3], ['bill', 'Monthly / yearly expenses', 4, 3], ['loan', 'Loans', 3, 3], ['owed', 'I owe', 3, 3], ['own', 'Owned', 2, 3], ['note', 'Other money', 4, 3]];
-  const ROWS = [['goal', 'inc', 'bill'], ['loan', 'owed', 'own', 'note']];
+  // on request: row 1 = Goals, Income, Loans, I owe, Owned; row 2 = Monthly / yearly expenses (left) and Other money (right)
+  const CARDS = [['goal', 'Goals', 5, 3], ['inc', 'Income', 5, 3], ['loan', 'Loans', 5, 3], ['owed', 'I owe', 5, 3], ['own', 'Owned', 4, 3], ['bill', 'Monthly / yearly expenses', 12, 3], ['note', 'Other money', 12, 3]];
+  const ROWS = [['goal', 'inc', 'loan', 'owed', 'own'], ['bill', 'note']];
   let cardMenu = false;
   const hidden = () => { const m = M(); if(!m.hide || typeof m.hide !== 'object') m.hide = {}; return m.hide; };
   function arrange(){
     const h = hidden(), grid = root.querySelector('.mn-tabgrid'); if(!grid) return;
     CARDS.forEach(([k]) => { const c = grid.querySelector('.a-' + k); if(c) c.classList.toggle('mn-off', !!h[k]); });
-    // laptops: each row's visible cards share the 12 columns in proportion to their usual width
+    // laptops: each row's visible cards share the 24 columns in proportion to their usual width
     ROWS.forEach(row => { const vis = row.filter(k => !h[k]), tot = vis.reduce((n, k) => n + CARDS.find(c => c[0] === k)[2], 0); let used = 0;
-      vis.forEach((k, i) => { const w = CARDS.find(c => c[0] === k)[2], sp = i === vis.length - 1 ? 12 - used : Math.max(2, Math.round(w * 12 / tot)); used += sp; const c = grid.querySelector('.a-' + k); if(c) c.style.setProperty('--sp', sp); }); });
+      vis.forEach((k, i) => { const w = CARDS.find(c => c[0] === k)[2], sp = i === vis.length - 1 ? 24 - used : Math.max(3, Math.round(w * 24 / tot)); used += sp; const c = grid.querySelector('.a-' + k); if(c) c.style.setProperty('--sp', sp); }); });
     // tablets (6 columns): goals full width, the rest two per row, an odd one out full width
     CARDS.forEach(([k], i) => { const c = grid.querySelector('.a-' + k); if(c) c.style.order = i + 1; });   // page order follows CARDS, whatever order they were built in
     const rest = CARDS.map(c => c[0]).filter(k => !h[k]);

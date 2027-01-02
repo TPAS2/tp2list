@@ -1383,6 +1383,25 @@
   .tx-adds{ display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
   .tx-ocr-status{ color: var(--text-dim); font-size: 0.74rem; }
   @media (max-width: 520px){ .tx-entry{ flex-wrap: wrap; } .car-body .car-exp select.tx-kind{ width: 76px; } }
+  /* trip / expense rows: the description takes the room, the amount box stays small, all on one line on phones (on request) */
+  .car-body .tx-entry > input[type="text"]:not(.amt):not(.tx-date){ flex: 1 1 auto; min-width: 0; }
+  .car-body .tx-entry .amt{ width: 72px; }
+  @media (max-width: 520px){
+    /* line 1: handle, kind, description (the full width left); line 2: amount, Card, share, ✕ */
+    .tx-entry{ flex-wrap: wrap; gap: 5px 4px; }
+    .car-body .tx-entry > input[type="text"]:not(.amt):not(.tx-date){ flex: 1 1 calc(100% - 100px); }
+    .car-body .tx-entry .amt{ margin-left: 18px; }
+    .car-body .car-exp select.tx-kind{ width: 70px; padding: 6px 2px; font-size: .74rem; }
+    .car-body .tx-entry .amt{ width: 52px; padding-left: 5px; padding-right: 5px; }
+    .car-body .tx-entry > input[type="text"]:not(.amt){ padding-left: 6px; padding-right: 6px; }
+    .tx-entry .tx-grip{ padding: 0 1px; }
+    .tx-entry .tx-card{ padding: 3px 5px; font-size: .66rem; }
+    .tx-entry .car-share, .tx-entry .tx-share{ font-size: .72rem; white-space: nowrap; }
+  }
+  /* phones: I owe rows, a smaller name box so the what-for note has more room (on request) */
+  @media (max-width: 760px){
+    html body #moneyPage .mn-item.c3{ grid-template-columns: minmax(58px, .6fr) 74px minmax(0, 1.6fr) 20px !important; }
+  }
   .tx-settle{ background: var(--panel-solid); color: var(--text-dim); border: 0; border-radius: 999px; font: inherit; font-size: 0.74rem; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
   .tx-settle.on{ background: rgba(40,200,120,.25); color: var(--text); font-weight: 700; }
   .tx-daycard .car-head{ cursor: default; }

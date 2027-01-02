@@ -2550,7 +2550,8 @@
     #moneyPage .mn-item.inc{ grid-template-columns: 26px minmax(0, 1fr) 76px 18px !important; }
     #moneyPage .mn-item.c3{ grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr) 18px !important; }
     #moneyPage .mn-item.bill{ grid-template-columns: 26px minmax(0, 1fr) 90px 56px 18px !important; }
-    #moneyPage .mn-item.calc{ grid-template-columns: 22px minmax(0, 1fr) 120px 18px !important; }
+    #moneyPage .mn-item.calc{ grid-template-columns: 18px minmax(0, 1fr) 18px !important; row-gap: 3px !important; }
+    #moneyPage .mn-item.calc .val{ grid-column: 2; grid-row: 2; }   /* Other money is narrow (25%): label on one line, the amount under it */
     #moneyPage .mn-item{ gap: 4px !important; margin-bottom: 4px !important; }
     #moneyPage .a-bill .mn-items{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }   /* expenses in two columns side by side (on request) */ #moneyPage .mn-cur{ min-height: 27px !important; }
     #moneyPage .mn-add{ padding: 2px 8px !important; font-size: .72rem !important; margin-top: 2px !important; }
@@ -9883,7 +9884,7 @@ const uiSound = (() => {
      notes, calc1 / calc2 {name, rows [{id, label, val}]}. The tab on screen is per device (tpas2:money:tab). ---- */
   // cards that can be switched off (data.money.hide = {loan: true, …}, synced); the hero always stays
   // on request: row 1 = Goals, Income, Loans, I owe, Owned; row 2 = Monthly / yearly expenses (left) and Other money (right)
-  const CARDS = [['goal', 'Goals', 5, 3], ['inc', 'Income', 5, 3], ['loan', 'Loans', 5, 3], ['owed', 'I owe', 5, 3], ['own', 'Owned', 4, 3], ['bill', 'Monthly / yearly expenses', 12, 3], ['note', 'Other money', 12, 3]];
+  const CARDS = [['goal', 'Goals', 5, 3], ['inc', 'Income', 5, 3], ['loan', 'Loans', 5, 3], ['owed', 'I owe', 5, 3], ['own', 'Owned', 4, 3], ['bill', 'Monthly / yearly expenses', 18, 3], ['note', 'Other money', 6, 3]];
   const ROWS = [['goal', 'inc', 'loan', 'owed', 'own'], ['bill', 'note']];
   let cardMenu = false;
   const hidden = () => { const m = M(); if(!m.hide || typeof m.hide !== 'object') m.hide = {}; return m.hide; };

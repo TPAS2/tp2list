@@ -1387,20 +1387,22 @@
   .car-body .tx-entry > input[type="text"]:not(.amt):not(.tx-date){ flex: 1 1 auto; min-width: 0; }
   .car-body .tx-entry .amt{ width: 72px; }
   @media (max-width: 520px){
-    /* line 1: handle, kind, description (the full width left); line 2: amount, Card, share, ✕ */
-    .tx-entry{ flex-wrap: wrap; gap: 5px 4px; }
-    .car-body .tx-entry > input[type="text"]:not(.amt):not(.tx-date){ flex: 1 1 calc(100% - 100px); }
-    .car-body .tx-entry .amt{ margin-left: 18px; }
-    .car-body .car-exp select.tx-kind{ width: 70px; padding: 6px 2px; font-size: .74rem; }
-    .car-body .tx-entry .amt{ width: 52px; padding-left: 5px; padding-right: 5px; }
-    .car-body .tx-entry > input[type="text"]:not(.amt){ padding-left: 6px; padding-right: 6px; }
-    .tx-entry .tx-grip{ padding: 0 1px; }
-    .tx-entry .tx-card{ padding: 3px 5px; font-size: .66rem; }
-    .tx-entry .car-share, .tx-entry .tx-share{ font-size: .72rem; white-space: nowrap; }
+    /* one line: handle, kind, description (takes what is left), small amount, Card, share, ✕ */
+    .tx-entry:not(.is-exp){ flex-wrap: nowrap; }
+    .tx-entry{ gap: 3px; }
+    .car-body .tx-entry > input[type="text"]:not(.amt):not(.tx-date){ flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; }
+    .car-body .car-exp select.tx-kind{ width: 50px; padding: 6px 3px; font-size: .7rem; -webkit-appearance: none; appearance: none; text-align: center; }
+    .car-body .tx-entry .amt{ width: 44px; padding-left: 4px; padding-right: 4px; }
+    .tx-entry .tx-grip{ padding: 0; font-size: .85rem; }
+    .tx-entry .tx-card{ padding: 3px 4px; font-size: .62rem; }
+    .tx-entry .tx-share{ font-size: .66rem; white-space: nowrap; }
+    .tx-entry .car-del{ padding: 0 2px; }
+    #bizPanel:has(.tx-daycard){ padding-left: 8px !important; padding-right: 8px !important; }
+    .tx-daycard > .car-body{ padding-left: 8px !important; padding-right: 8px !important; }
   }
   /* phones: I owe rows, a smaller name box so the what-for note has more room (on request) */
   @media (max-width: 760px){
-    html body #moneyPage .mn-item.c3{ grid-template-columns: minmax(58px, .6fr) 74px minmax(0, 1.6fr) 20px !important; }
+    html body #moneyPage .mn-item.c3{ grid-template-columns: 54px 72px minmax(0, 1fr) 20px !important; }
   }
   .tx-settle{ background: var(--panel-solid); color: var(--text-dim); border: 0; border-radius: 999px; font: inherit; font-size: 0.74rem; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
   .tx-settle.on{ background: rgba(40,200,120,.25); color: var(--text); font-weight: 700; }

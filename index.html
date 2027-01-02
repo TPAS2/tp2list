@@ -9893,12 +9893,10 @@ const uiSound = (() => {
   // typed (l.from, 'YYYY-MM'); every month after that one payment comes off, so what's left and the months left move by themselves
   const ymNow = () => mk(new Date());
   function loanInfo(l){
-    const pay = num(l.payment), amt = num(l.amount), from = mIdx(l.from || l.start), now = nowIdx();
-    const gone = from == null ? 0 : Math.max(0, now - from);
-    const left = Math.max(0, amt - pay * gone);
-    const monthsLeft = pay > 0 ? Math.ceil(left / pay - 1e-9) : 0;
-    return { pay, left, toPay: left, monthsLeft, rate: l.cur === 'GBP' ? WISH_GBP_EUR : 1, sym: l.cur === 'GBP' ? '£' : '€', done: amt > 0 ? (amt - left) / amt * 100 : 0, ends: monthsLeft ? idxName(now + monthsLeft) : '' };
+    const left = Math.max(0, num(l.amount));
+    return { pay: 0, left, toPay: left, monthsLeft: 0, done: 0, ends: '', rate: l.cur === 'GBP' ? WISH_GBP_EUR : 1, sym: l.cur === 'GBP' ? '£' : '€' };
   }
+
   const monthlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? incEur(b) / 12 : incEur(b)), 0);
   const yearlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? incEur(b) : incEur(b) * 12), 0);
   const incEur = (x) => num(x.amount) * (x.cur === 'GBP' ? WISH_GBP_EUR : 1);   // pound income counts in euro at the wishlist rate
@@ -10017,9 +10015,8 @@ const uiSound = (() => {
   function sectionsHtml(){
     const m = M();
     const owedList = (dir, who) => rows('owed', arr('owed').filter(o => (o.dir || 'in') === dir), o => `<div class="mn-item c3">${inp('owed', o, 'name', who)}${inp('owed', o, 'amount', '€', 'num', 'amt')}${inp('owed', o, 'note', 'What for', '', 'note')}${del('owed', o)}</div>`);
-    const loan = (l) => `<div class="mn-loanb"><div class="mn-loanh">${curBtn('loans', l)}<input class="mn-in mn-title" data-key="loans" data-id="${l.id}" data-f="name" placeholder="Loan name" value="${esc(l.name || '')}">${del('loans', l)}</div>
-        <div class="mn-loanf two"><label>Amount left${inp('loans', l, 'amount', '€', 'num', 'amt')}</label><label>Each month${inp('loans', l, 'payment', '€', 'num', 'amt')}</label></div>
-        <div data-live="loan" data-id="${l.id}">${LIVE.loan(l.id)}</div></div>`;
+    // a loan is just a name and the amount still owed (on request: no monthly payment box, no countdown)
+    const loan = (l) => `<div class="mn-item inc">${curBtn('loans', l)}${inp('loans', l, 'name', 'Loan name')}${inp('loans', l, 'amount', 'amount left', 'num', 'amt')}${del('loans', l)}</div>`;
     const box = (k) => { const c = calc(k);
       return `<div class="mn-card s4 mn-calc"><h3><input class="mn-in mn-title" data-key="${k}" data-id="_name" data-f="name" value="${esc(c.name)}" placeholder="Name"></h3>
         <div class="mn-items">${c.rows.map((r, i) => `<div class="mn-item calc"><span class="mn-ref">B${i + 1}</span>${inp(k, r, 'label', 'Label')}${inp(k, r, 'val', 'Value or =…', '', 'amt val')}${del(k + '.rows', r)}</div>`).join('')}</div>
@@ -10028,12 +10025,11 @@ const uiSound = (() => {
       <div class="mn-card s4 a-inc">${'<h3>' + head('Income', [['', 'incM', 'mn-pos', '/mo'], ['', 'incY', '', '/yr']]) + '</h3>'}<div class="mn-body">
         ${rows('income', arr('income'), o => `<div class="mn-item inc">${curBtn('income', o)}${inp('income', o, 'name', 'e.g. Salary')}${inp('income', o, 'amount', 'a month', 'num', 'amt')}${del('income', o)}</div>`)}${addBtn('income', 'Add')}</div></div>
       <div class="mn-card s4 a-bill">${'<h3>' + head('Monthly / yearly expenses', [['', 'billsM', 'mn-neg', '/mo'], ['', 'billsY', '', '/yr']]) + '</h3>'}<div class="mn-body">
-        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${curBtn('bills', o)}${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', 'amount', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}</div>`)}${addBtn('bills', 'Add')}
-        <div class="mn-foot">Yearly ones count as ÷ 12 a month. Left each month after income, these and loans: <b data-live="leftM">${LIVE.leftM()}</b></div></div></div>
+        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${curBtn('bills', o)}${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', 'amount', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}</div>`)}${addBtn('bills', 'Add')}</div></div>
       <div class="mn-card s4 a-own">${'<h3>' + head('Owned', [['', 'owned', 'mn-pos']]) + '</h3>'}<div class="mn-body">
         ${rows('owned', arr('owned'), o => `<div class="mn-item">${inp('owned', o, 'name', 'e.g. Car, house')}${inp('owned', o, 'value', 'Worth €', 'num', 'amt')}${del('owned', o)}</div>`)}${addBtn('owned', 'Add')}</div></div>
-      <div class="mn-card s6 a-loan">${'<h3>' + head('Loans', [['', 'loansM', '', '/mo'], ['left', 'loansLeft', 'mn-neg']]) + '</h3>'}<div class="mn-body">
-        ${arr('loans').map(loan).join('') || '<div class="mn-empty">No loans.</div>'}${addBtn('loans', 'Add a loan')}</div></div>
+      <div class="mn-card s6 a-loan">${'<h3>' + head('Loans', [['', 'loansLeft', 'mn-neg']]) + '</h3>'}<div class="mn-body">
+        <div class="mn-items">${arr('loans').map(loan).join('') || '<div class="mn-empty">No loans.</div>'}</div>${addBtn('loans', 'Add a loan')}</div></div>
       <div class="mn-card s6 a-owed">${'<h3>' + head('I owe', [['', 'owedOut', 'mn-neg']]) + '</h3>'}<div class="mn-body">
         ${owedList('out', 'Who you owe')}${addBtn('owed', 'Add', 'data-dir="out"')}</div></div>
       <div class="mn-card s4 a-note">${'<h3>' + head('Other money', [['', 'otherT', 'mn-pos']]) + '</h3>'}<div class="mn-body">
@@ -10070,7 +10066,6 @@ const uiSound = (() => {
     const el = e.target.closest('[data-f]'); if(!el || !root.contains(el)) return;
     const it = findItem(el.dataset.key, el.dataset.id); if(!it) return;
     it[el.dataset.f] = el.value;
-    if(el.dataset.key === 'loans' && el.dataset.f === 'amount') it.from = ymNow();   // the amount typed is what's left this month
     if(el.classList.contains('mn-notes')) grow(el);
     if(el.dataset.key === 'calc1' || el.dataset.key === 'calc2') paintCalc(el.dataset.key);
     if(el.dataset.key === '_m' || el.dataset.key === 'goals' || el.dataset.key === 'income' || el.dataset.key === 'bills' || el.dataset.key === 'loans') placeLine();

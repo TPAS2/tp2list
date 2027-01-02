@@ -2395,13 +2395,9 @@
   body:has(#moneyPage.active) .wrap{ max-width: none; }
   html body .restaurants-page.money-page.active.mn-fit{ max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
   .money-page.mn-fit .mn-grid.mn-tabgrid{ flex: none; padding-bottom: 90px; gap: 8px; grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto;
-    grid-template-areas: "hero hero hero hero hero hero hero hero hero hero hero hero" "goal goal goal goal goal goal inc inc inc bill bill bill" "loan loan loan owed owed owed own own note note note note"; align-items: start; }
+    grid-template-rows: auto; align-items: start; }
   .money-page.mn-fit .mn-tabgrid > .mn-card{ min-height: 0; display: flex; flex-direction: column; overflow: hidden; align-self: stretch; margin: 0; }
   .money-page.mn-fit .mn-tabgrid > .a-hero{ align-self: start; }
-  .money-page.mn-fit .mn-tabgrid > .a-hero{ grid-area: hero !important; } .money-page.mn-fit .mn-tabgrid > .a-note{ grid-area: note !important; } .money-page.mn-fit .mn-tabgrid > .a-goal{ grid-area: goal !important; }
-  .money-page.mn-fit .mn-tabgrid > .a-inc{ grid-area: inc !important; } .money-page.mn-fit .mn-tabgrid > .a-bill{ grid-area: bill !important; } .money-page.mn-fit .mn-tabgrid > .a-loan{ grid-area: loan !important; }
-  .money-page.mn-fit .mn-tabgrid > .a-owed{ grid-area: owed !important; } .money-page.mn-fit .mn-tabgrid > .a-own{ grid-area: own !important; }
   .money-page.mn-fit .mn-card > h3{ flex: none; }
   .money-page.mn-fit .mn-body{ flex: 1; }
   .money-page.mn-fit .mn-notes{ min-height: 60px !important; height: auto !important; resize: none; margin-top: 6px; }
@@ -2429,10 +2425,10 @@
   @media (max-height: 760px) and (min-width: 761px){ .money-page.mn-fit .mn-math, .money-page.mn-fit .mn-goalcard .mn-line2.sm:first-of-type{ display: none; } .money-page.mn-fit .mn-hero .mn-big{ font-size: 1.7rem; } }
   @media (max-width: 1100px) and (min-width: 761px){
     .money-page.mn-fit .mn-grid.mn-tabgrid{ grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto;
-      grid-template-areas: "hero hero hero hero hero hero" "goal goal goal goal goal goal" "inc inc inc bill bill bill" "loan loan loan owed owed owed" "own own own note note note"; } }
+       } }
   /* phones: one card per row, everything at normal size */
   @media (max-width: 760px){
-    .money-page.mn-fit .mn-grid.mn-tabgrid{ grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "goal" "inc" "bill" "loan" "owed" "own" "note"; }
+    .money-page.mn-fit .mn-grid.mn-tabgrid{ grid-template-columns: minmax(0, 1fr); }
     .money-page.mn-fit .mn-goalcard{ grid-template-columns: 1fr !important; }
     .money-page.mn-fit .mn-goalcard > .mn-goalf, .money-page.mn-fit .mn-goalcard .mn-gA, .money-page.mn-fit .mn-goalcard .mn-gB{ grid-column: 1; grid-row: auto; }
     .money-page.mn-fit .mn-goalcard .mn-gB .mn-daily{ margin-top: 8px; }
@@ -2457,6 +2453,24 @@
   .money-page .mn-gL > .mn-add{ margin: 0 0 6px; }
   .money-page .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: 2; }
   @media (max-width: 760px){ .money-page.mn-fit .mn-goalcard > .mn-gL{ grid-column: 1; grid-row: auto; } }
+  /* cards you can switch on / off (▦ Cards); arrange() gives each card its width, so the rest close up */
+  .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-area: auto !important; grid-column: span var(--sp, 12) !important; }
+  .money-page.mn-fit .mn-tabgrid > .mn-card.mn-off{ display: none !important; }
+  @media (max-width: 1100px) and (min-width: 761px){ .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-column: span var(--sp2, 6) !important; } }
+  @media (max-width: 760px){ .money-page.mn-fit .mn-tabgrid > .mn-card{ grid-column: 1 / -1 !important; } }
+  .money-page .mn-cardsbtn{ position: relative; }
+  .money-page .mn-cardsbtn > button{ height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-line, rgba(255,255,255,.12)); background: var(--glass, rgba(14,20,34,.5)); color: var(--text); font-weight: 600; cursor: pointer; white-space: nowrap; }
+  html[data-theme="light"] .money-page .mn-cardsbtn > button{ background: #fff; border-color: rgba(15,22,65,.12); }
+  .money-page .mn-cardmenu{ position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 230px; padding: 8px; border-radius: 14px; background: var(--panel, #141b2b); border: 1px solid var(--glass-line, rgba(255,255,255,.14)); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+  .money-page .mn-cardmenu label{ display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: .9rem; }
+  .money-page .mn-cardmenu label:hover{ background: rgba(255,255,255,.06); }
+  .money-page .mn-cardmenu input{ width: 18px; height: 18px; accent-color: var(--accent); }
+  .money-page .mn-cardmenu small{ display: block; padding: 4px 10px 6px; color: var(--muted); font-size: .72rem; }
+  @media (max-width: 760px){ .money-page .mn-cardsbtn > button{ height: 34px; padding: 0 10px; font-size: .8rem; } }
+  .money-page .mn-gtot{ margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--divider, rgba(255,255,255,.08)); }
+  .money-page .mn-gtot .mn-row{ padding: 3px 0; } .money-page .mn-gtot .mn-row.big{ font-size: 1.02rem; padding-top: 6px; }
+  .money-page .mn-loanh .mn-cur{ width: 30px; height: 30px; min-height: 0; flex: none; }
+  .money-page .mn-loanrow small{ color: var(--muted); font-weight: 400; }
   html[data-theme="light"] .mn-daily > div{ background: rgba(15,22,65,.05); }
   html[data-theme="light"] .mn-loanb{ border-color: rgba(15,22,65,.08); }
   /* one screen, no scrolling: the page fills the space under the header and the chart card takes what is left */
@@ -9805,18 +9819,9 @@ const uiSound = (() => {
           </div></div>
         </div>
 
-        <div class="mn-card mn-goalcard a-goal">
-          <h3>Budget &amp; goals · ${mname(key, true)}</h3>
-          <div class="mn-gL">
-            ${goalsList().map(g => `<div class="mn-goal"><div class="mn-goalh">${inp('goals', g, 'name', 'Goal name, e.g. Holiday', '', 'mn-title')}${del('goals', g)}</div>
-              <div class="mn-goalf"><label>Amount${inp('goals', g, 'amount', '€', 'num', 'amt')}</label><label>Reach it by${inp('goals', g, 'by', 'YYYY-MM', 'month')}</label></div>
-              <div data-live="goal" data-id="${g.id}">${LIVE.goal(g.id)}</div></div>`).join('')}
-            ${addBtn('goals', goalsList().length ? 'Add a goal' : 'Add a savings goal')}
-            <div data-live="goalsum">${LIVE.goalsum()}</div>
-            ${incomeM() > 0 ? '' : `<div class="mn-goalf"><label>Money for the month${`<input class="mn-in amt" data-key="_m" data-f="budget" inputmode="decimal" placeholder="€ (or add Income)" value="${esc(M().budget == null ? '' : M().budget)}" autocomplete="off">`}</label></div>`}
-          </div>
-          <div data-live="budget">${LIVE.budget()}</div>
-        </div>
+        <div class="mn-card a-goal">${'<h3>' + head('Goals', [['', 'goalT']]) + '</h3>'}<div class="mn-body">
+          ${rows('goals', goalsList(), g => `<div class="mn-item">${inp('goals', g, 'name', 'e.g. Holiday')}${inp('goals', g, 'amount', '€', 'num', 'amt')}${del('goals', g)}</div>`)}${addBtn('goals', 'Add a goal')}
+          <div data-live="goalsum2">${LIVE.goalsum2()}</div></div></div>
 
 
       </div>`;
@@ -9839,6 +9844,7 @@ const uiSound = (() => {
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-mn], [data-mk]'); if(!b) return;
     const a = b.dataset.mn;
+    if(a === 'cards'){ cardMenu = !cardMenu; render(); return; }
     if(b.dataset.mk){ const [y, m] = b.dataset.mk.split('-').map(Number); view = new Date(y, m - 1, 1); render(); return; }
     if(a === 'prev' || a === 'next'){ view = new Date(view.getFullYear(), view.getMonth() + (a === 'next' ? 1 : -1), 1); render(); }
     else if(a === 'now'){ view = new Date(); view.setDate(1); render(); }
@@ -9855,8 +9861,26 @@ const uiSound = (() => {
      All of it lives in data.money: owed [{id, dir 'in'|'out', name, amount, note}], loans [{id, name, amount, payment, months,
      start 'YYYY-MM', paid?}], owned [{id, name, value}], income [{id, name, amount}], bills [{id, name, amount, freq 'm'|'y'}],
      notes, calc1 / calc2 {name, rows [{id, label, val}]}. The tab on screen is per device (tpas2:money:tab). ---- */
+  // cards that can be switched off (data.money.hide = {loan: true, …}, synced); the hero always stays
+  const CARDS = [['goal', 'Goals', 4, 3], ['inc', 'Income', 4, 3], ['bill', 'Monthly / yearly expenses', 4, 3], ['loan', 'Loans', 3, 3], ['owed', 'I owe', 3, 3], ['own', 'Owned', 2, 3], ['note', 'Other money', 4, 3]];
+  const ROWS = [['goal', 'inc', 'bill'], ['loan', 'owed', 'own', 'note']];
+  let cardMenu = false;
+  const hidden = () => { const m = M(); if(!m.hide || typeof m.hide !== 'object') m.hide = {}; return m.hide; };
+  function arrange(){
+    const h = hidden(), grid = root.querySelector('.mn-tabgrid'); if(!grid) return;
+    CARDS.forEach(([k]) => { const c = grid.querySelector('.a-' + k); if(c) c.classList.toggle('mn-off', !!h[k]); });
+    // laptops: each row's visible cards share the 12 columns in proportion to their usual width
+    ROWS.forEach(row => { const vis = row.filter(k => !h[k]), tot = vis.reduce((n, k) => n + CARDS.find(c => c[0] === k)[2], 0); let used = 0;
+      vis.forEach((k, i) => { const w = CARDS.find(c => c[0] === k)[2], sp = i === vis.length - 1 ? 12 - used : Math.max(2, Math.round(w * 12 / tot)); used += sp; const c = grid.querySelector('.a-' + k); if(c) c.style.setProperty('--sp', sp); }); });
+    // tablets (6 columns): goals full width, the rest two per row, an odd one out full width
+    CARDS.forEach(([k], i) => { const c = grid.querySelector('.a-' + k); if(c) c.style.order = i + 1; });   // page order follows CARDS, whatever order they were built in
+    const rest = CARDS.map(c => c[0]).filter(k => !h[k]);
+    rest.forEach((k, i) => { const c = grid.querySelector('.a-' + k); if(c) c.style.setProperty('--sp2', i === rest.length - 1 && rest.length % 2 ? 6 : 3); });
+  }
+  function cardMenuHtml(){ const h = hidden();
+    return `<div class="mn-cardmenu"><small>Show these cards</small>${CARDS.map(([k, name]) => `<label><input type="checkbox" data-card="${k}"${h[k] ? '' : ' checked'}> ${name}</label>`).join('')}<small>A card you hide keeps its data.</small></div>`; }
   function topBar(extra){
-    return `<div class="mn-top"><h2>Money</h2>${extra || ''}</div>`;   // everything is on one page now (the tabs were removed on request)
+    return `<div class="mn-top"><h2>Money</h2>${extra || ''}<div class="mn-cardsbtn"><button type="button" data-mn="cards" aria-expanded="${cardMenu}">▦ Cards</button>${cardMenu ? cardMenuHtml() : ''}</div></div>`;   // everything is on one page now (the tabs were removed on request)
   }
   const num = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(/[€,\s]/g, '')); return isNaN(n) ? 0 : n; };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -9873,14 +9897,15 @@ const uiSound = (() => {
     const gone = from == null ? 0 : Math.max(0, now - from);
     const left = Math.max(0, amt - pay * gone);
     const monthsLeft = pay > 0 ? Math.ceil(left / pay - 1e-9) : 0;
-    return { pay, left, toPay: left, monthsLeft, done: amt > 0 ? (amt - left) / amt * 100 : 0, ends: monthsLeft ? idxName(now + monthsLeft) : '' };
+    return { pay, left, toPay: left, monthsLeft, rate: l.cur === 'GBP' ? WISH_GBP_EUR : 1, sym: l.cur === 'GBP' ? '£' : '€', done: amt > 0 ? (amt - left) / amt * 100 : 0, ends: monthsLeft ? idxName(now + monthsLeft) : '' };
   }
   const monthlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? incEur(b) / 12 : incEur(b)), 0);
   const yearlyBills = () => arr('bills').reduce((n, b) => n + (b.freq === 'y' ? incEur(b) : incEur(b) * 12), 0);
   const incEur = (x) => num(x.amount) * (x.cur === 'GBP' ? WISH_GBP_EUR : 1);   // pound income counts in euro at the wishlist rate
   const incomeM = () => arr('income').reduce((n, x) => n + incEur(x), 0);
-  const loansM = () => arr('loans').filter(l => loanInfo(l).left > 0).reduce((n, l) => n + Math.min(loanInfo(l).pay, loanInfo(l).left), 0);
-  const loansLeft = () => arr('loans').reduce((n, l) => n + loanInfo(l).toPay, 0);
+  // loan amounts are in the loan's own currency (€ or £); every total is in euro (pounds × WISH_GBP_EUR)
+  const loansM = () => arr('loans').filter(l => loanInfo(l).left > 0).reduce((n, l) => { const f = loanInfo(l); return n + Math.min(f.pay, f.left) * f.rate; }, 0);
+  const loansLeft = () => arr('loans').reduce((n, l) => { const f = loanInfo(l); return n + f.toPay * f.rate; }, 0);
   const owedSum = (dir) => arr('owed').filter(o => (o.dir || 'in') === dir).reduce((n, o) => n + num(o.amount), 0);
   const ownedSum = () => arr('owned').reduce((n, o) => n + num(o.value), 0);
   const cashNow = () => { const k = mk(new Date()); return on(false, () => computeMonthStats(k)).balance + on(true, () => computeMonthStats(k)).balance; };
@@ -9955,6 +9980,13 @@ const uiSound = (() => {
   const LIVE = {
     budget: () => budgetHtml(),
     goal: (id) => goalHtml(id), goalsum: () => goalSumHtml(),
+    // simple Goals card (on request): total of all goals, what Savings already holds, and what is still needed
+    goalT: () => eur(goalsList().reduce((n, g) => n + num(g.amount), 0), 2),
+    goalsum2: () => { const tot = goalsList().reduce((n, g) => n + num(g.amount), 0); if(!tot) return '';
+      const sv = Math.max(0, on(true, () => computeMonthStats(mk(view))).balance || 0), left = Math.max(0, tot - sv);
+      return `<div class="mn-gtot">${bar(sv / tot * 100, 'done')}<div class="mn-row"><span>Total of your goals</span><b>${eur(tot, 2)}</b></div>
+        <div class="mn-row"><span>In ${esc((data.etNames || {}).savings || 'Savings')}</span><b class="mn-pos">${eur(sv, 2)}</b></div>
+        <div class="mn-row big"><span>Still needed</span><b class="${left ? 'mn-neg' : 'mn-pos'}">${left ? eur(left, 2) : 'Nothing 🎉'}</b></div></div>`; },
     billConv: (id) => { const x = arr('bills').find(o => o.id === id); return x && num(x.amount) ? '≈ ' + eur(incEur(x), 2) + (x.freq === 'y' ? ' a year' : ' a month') : ''; },
     incConv: (id) => { const x = arr('income').find(o => o.id === id); return x && num(x.amount) ? '≈ ' + eur(incEur(x), 2) + ' a month' : ''; },
     otherT: () => { const sh = calcSheet('calc1'), memo = new Map(); let t = 0; calc('calc1').rows.forEach((r, i) => { if(String(r.val).trim() === '') return; try{ const v = sheetCellValue(sh, 'B' + (i + 1), new Set(), memo); if(typeof v === 'number') t += v; }catch(e){} }); return eur(t, 2); },
@@ -9968,7 +10000,7 @@ const uiSound = (() => {
     leftM: () => sgn(incomeM() - monthlyBills() - loansM()),
     loan: (id) => { const l = arr('loans').find(x => x.id === id); if(!l) return ''; const f = loanInfo(l);
       if(!f.pay || !num(l.amount)) return '<div class="mn-loanrow sm"><span>Type the amount and the monthly payment</span></div>';
-      return `${bar(f.done, 'done')}<div class="mn-loanrow">${f.left > 0 ? `<span><b>${eur(f.left, 2)}</b> left</span><span><b>${f.monthsLeft}</b> month${f.monthsLeft > 1 ? 's' : ''} · last ${f.ends}</span>` : '<span class="mn-pos"><b>Paid off 🎉</b></span>'}</div>`; },
+      return `${bar(f.done, 'done')}<div class="mn-loanrow">${f.left > 0 ? `<span><b>${f.sym === '£' ? '£' + eur(f.left, 2).slice(1) : eur(f.left, 2)}</b> left</span><span><b>${f.monthsLeft}</b> month${f.monthsLeft > 1 ? 's' : ''} · last ${f.ends}</span>` : '<span class="mn-pos"><b>Paid off 🎉</b></span>'}</div>`; },
   };
   // ---- the two formula boxes: a small sheet (A = label, B = value) run through the Business spreadsheet engine,
   //      so =B1+B2, =SUM(B1:B5), IF, ROUND…, ='Section 2'!B3 and =ETRACKER() / =SAVINGS() all work
@@ -9985,7 +10017,7 @@ const uiSound = (() => {
   function sectionsHtml(){
     const m = M();
     const owedList = (dir, who) => rows('owed', arr('owed').filter(o => (o.dir || 'in') === dir), o => `<div class="mn-item c3">${inp('owed', o, 'name', who)}${inp('owed', o, 'amount', '€', 'num', 'amt')}${inp('owed', o, 'note', 'What for', '', 'note')}${del('owed', o)}</div>`);
-    const loan = (l) => `<div class="mn-loanb"><div class="mn-loanh"><input class="mn-in mn-title" data-key="loans" data-id="${l.id}" data-f="name" placeholder="Loan name" value="${esc(l.name || '')}">${del('loans', l)}</div>
+    const loan = (l) => `<div class="mn-loanb"><div class="mn-loanh">${curBtn('loans', l)}<input class="mn-in mn-title" data-key="loans" data-id="${l.id}" data-f="name" placeholder="Loan name" value="${esc(l.name || '')}">${del('loans', l)}</div>
         <div class="mn-loanf two"><label>Amount left${inp('loans', l, 'amount', '€', 'num', 'amt')}</label><label>Each month${inp('loans', l, 'payment', '€', 'num', 'amt')}</label></div>
         <div data-live="loan" data-id="${l.id}">${LIVE.loan(l.id)}</div></div>`;
     const box = (k) => { const c = calc(k);
@@ -9996,7 +10028,7 @@ const uiSound = (() => {
       <div class="mn-card s4 a-inc">${'<h3>' + head('Income', [['', 'incM', 'mn-pos', '/mo'], ['', 'incY', '', '/yr']]) + '</h3>'}<div class="mn-body">
         ${rows('income', arr('income'), o => `<div class="mn-item inc">${curBtn('income', o)}${inp('income', o, 'name', 'e.g. Salary')}${inp('income', o, 'amount', 'a month', 'num', 'amt')}${del('income', o)}</div>`)}${addBtn('income', 'Add')}</div></div>
       <div class="mn-card s4 a-bill">${'<h3>' + head('Monthly / yearly expenses', [['', 'billsM', 'mn-neg', '/mo'], ['', 'billsY', '', '/yr']]) + '</h3>'}<div class="mn-body">
-        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${curBtn('bills', o)}${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', 'amount', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}${o.cur === 'GBP' ? `<div class="mn-conv" data-live="billConv" data-id="${o.id}">${LIVE.billConv(o.id)}</div>` : ''}</div>`)}${addBtn('bills', 'Add')}
+        ${rows('bills', arr('bills'), o => `<div class="mn-item bill">${curBtn('bills', o)}${inp('bills', o, 'name', 'e.g. Rent, insurance')}${inp('bills', o, 'amount', 'amount', 'num', 'amt')}<select class="mn-in mn-freq" data-key="bills" data-id="${o.id}" data-f="freq"><option value="m"${o.freq !== 'y' ? ' selected' : ''}>/mo</option><option value="y"${o.freq === 'y' ? ' selected' : ''}>/yr</option></select>${del('bills', o)}</div>`)}${addBtn('bills', 'Add')}
         <div class="mn-foot">Yearly ones count as ÷ 12 a month. Left each month after income, these and loans: <b data-live="leftM">${LIVE.leftM()}</b></div></div></div>
       <div class="mn-card s4 a-own">${'<h3>' + head('Owned', [['', 'owned', 'mn-pos']]) + '</h3>'}<div class="mn-body">
         ${rows('owned', arr('owned'), o => `<div class="mn-item">${inp('owned', o, 'name', 'e.g. Car, house')}${inp('owned', o, 'value', 'Worth €', 'num', 'amt')}${del('owned', o)}</div>`)}${addBtn('owned', 'Add')}</div></div>
@@ -10016,7 +10048,7 @@ const uiSound = (() => {
     renderOverview();
     const grid = root.querySelector('.mn-grid'); grid.classList.add('mn-tabgrid');
     grid.insertAdjacentHTML('beforeend', sectionsHtml());
-    paintCalc('calc1');
+    paintCalc('calc1'); arrange();
     page.scrollTop = keep;
   }
   const fitMode = () => false;   // the one-screen layout was turned off on request: the notes box grows again   // one screen: the notes box fills its card instead of growing
@@ -10028,6 +10060,12 @@ const uiSound = (() => {
     if(key === 'calc1' || key === 'calc2') return id === '_name' ? calc(key) : calc(key).rows.find(r => r.id === id);
     return arr(key).find(x => x.id === id);
   }
+  root.addEventListener('change', (e) => {
+    const c = e.target.closest('[data-card]'); if(!c) return;
+    const h = hidden(); if(c.checked) delete h[c.dataset.card]; else h[c.dataset.card] = true;
+    saveTasks(); arrange();
+  });
+  document.addEventListener('click', (e) => { if(cardMenu && !e.target.closest('.mn-cardsbtn')){ cardMenu = false; const m = root.querySelector('.mn-cardmenu'); if(m) m.remove(); const b = root.querySelector('[data-mn="cards"]'); if(b) b.setAttribute('aria-expanded', 'false'); } });
   root.addEventListener('input', (e) => {
     const el = e.target.closest('[data-f]'); if(!el || !root.contains(el)) return;
     const it = findItem(el.dataset.key, el.dataset.id); if(!it) return;
